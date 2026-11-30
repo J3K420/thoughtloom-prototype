@@ -743,6 +743,125 @@ button.room-card { cursor: pointer; width: 100%; }
 .room-composer input, .room-composer textarea { flex: 1 1 220px; min-width: 0; width: auto; }
 .room-composer textarea { min-height: var(--tap); }
 
+/* ---- 10b. Connec.to.me: 4 Lenses of Locality · Classic (IRC) room · Digital Bonfire · Same-Starting-Point guides ---- */
+.seg { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 3px; background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--r-pill); max-width: 100%; }
+.seg-btn { min-height: 34px; padding: 4px 13px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; line-height: 1.2; color: var(--text-muted); background: transparent; border: 0; border-radius: var(--r-pill); white-space: nowrap; transition: background 160ms var(--ease), color 160ms var(--ease); }
+.seg-btn:hover { color: var(--text); }
+.seg-btn.is-active { color: var(--on-brand); background: var(--brand); }
+.seg-btn:focus-visible, .lens-pill:focus-visible, .irc-act:focus-visible { outline: 2px solid var(--iris); outline-offset: 2px; }
+.room-topline { justify-content: space-between; }
+
+.lens-wrap { display: grid; justify-items: start; gap: 10px; min-width: 0; }
+.lobby-intro .lens-wrap { margin-top: 12px; }
+.lens-pill { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 36px; padding: 5px 14px 5px 10px; font-size: 0.84rem; font-weight: 500; color: var(--text-soft); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-pill); transition: border-color 160ms var(--ease), color 160ms var(--ease); }
+.lens-pill:hover, .lens-pill[aria-expanded="true"] { color: var(--text); border-color: var(--border-strong); }
+.lens-dots { display: grid; grid-template-columns: repeat(2, 7px); gap: 3px; flex: 0 0 auto; }
+.lens-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.lens-dot.is-on { background: var(--iris); border-color: var(--iris); }
+.lens-count { font-size: 0.74rem; color: var(--iris-text); white-space: nowrap; }
+.lens-caret { font-size: 0.7rem; color: var(--text-muted); }
+.lens-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; }
+.lens-cell { min-width: 0; padding: 10px 12px; color: var(--text-muted); background: var(--surface-sunken); border: 1px dashed var(--border); border-radius: var(--r-md); }
+.lens-cell.is-on { color: var(--text); background: color-mix(in srgb, var(--iris) 7%, var(--surface)); border: 1px solid color-mix(in srgb, var(--iris) 55%, var(--border)); }
+.lens-axis { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.lens-name { margin-top: 2px; font-family: var(--font-display); font-size: 1rem; line-height: 1.25; color: var(--text); }
+.lens-state { margin-top: 2px; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+.lens-cell.is-on .lens-state { color: var(--iris-text); }
+.lens-state span { font-weight: 400; color: var(--text-muted); }
+.lens-cell p { margin: 5px 0 0; font-size: 0.82rem; line-height: 1.45; overflow-wrap: anywhere; }
+.lens-foot { margin: 0; font-size: 0.76rem; color: var(--text-muted); }
+
+.irc-topic { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; padding: 9px 14px; font-size: 0.92rem; color: var(--text); background: var(--surface-sunken); border: 1px solid var(--border); border-left: 3px solid var(--iris); border-radius: var(--r-md); }
+.irc-topic-cmd { font-size: 0.74rem; color: var(--text-muted); }
+.irc-chan { font-size: 0.8rem; color: var(--iris-text); }
+.irc-topic-text { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.irc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 16px; align-items: start; min-width: 0; }
+.irc-main { display: grid; gap: 10px; min-width: 0; transition: opacity 600ms var(--ease); }
+.irc-log { min-width: 0; max-height: 460px; overflow-y: auto; padding: 10px 8px; font-family: var(--font-body); font-size: 0.94rem; line-height: 1.55; background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--r-md); overscroll-behavior: contain; }
+.irc-line { display: grid; grid-template-columns: 5.4ch minmax(0, 1fr); column-gap: 10px; padding: 1px 6px; border-radius: 6px; }
+.irc-line:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.irc-time { padding-top: 0.22em; font-size: 0.72rem; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.irc-body { min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+.irc-nick { font-weight: 600; color: var(--hue-text, var(--text-soft)); }
+.irc-line[data-hue="you"] { --hue-text: var(--brand); }
+.irc-line.is-system .irc-body { font-size: 0.86rem; font-style: italic; color: var(--text-muted); }
+.irc-line.is-action .irc-body { font-style: italic; color: var(--text-soft); }
+.irc-line.is-typing .irc-body { color: var(--iris-text); }
+.irc-acts { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: baseline; opacity: 0.6; transition: opacity 160ms var(--ease); }
+.irc-line:hover .irc-acts, .irc-acts:focus-within { opacity: 1; }
+@media (hover: none) { .irc-acts { opacity: 0.9; } }
+.irc-act { min-height: 28px; padding: 0 7px; font-family: var(--font-body); font-size: 0.74rem; font-weight: 500; line-height: 1; color: var(--text-muted); background: transparent; border: 1px solid transparent; border-radius: 6px; }
+.irc-act:hover, .irc-act.is-on { color: var(--text); border-color: var(--border); }
+.irc-strip { margin: 0; font-size: 0.74rem; letter-spacing: 0.02em; color: var(--text-muted); }
+.room-shell.is-classic .room-composer { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; padding-top: 10px; }
+.room-shell.is-classic .cx-input-row { flex-wrap: nowrap; }
+.room-shell.is-classic .cx-input-row input { flex: 1 1 auto; min-width: 0; }
+
+.fire-panel { display: grid; gap: 10px; min-width: 0; padding: 14px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.fire-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.fire-head .panel-title { margin: 0; font-size: 1.06rem; }
+.fire-stage { position: relative; height: 220px; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 50% 78%, color-mix(in srgb, var(--speaker-orange) 7%, var(--surface-sunken)), var(--surface-sunken)); border: 1px solid var(--border); border-radius: var(--r-md); }
+.fire-stage.is-rng { background: var(--surface-sunken); }
+.fire-canvas { display: block; width: 100%; height: 100%; }
+.fire-caption { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
+.fire-caption.is-rng strong { font-weight: 600; color: var(--text); }
+.fire-legend { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; white-space: nowrap; }
+.lg-live { width: 14px; border-top: 2px solid var(--brand); }
+.lg-ghost { width: 14px; border-top: 2px dashed var(--text-muted); }
+.fire-n { font-size: 0.72rem; white-space: nowrap; }
+.fire-fine { font-size: 0.74rem; font-style: italic; }
+.fire-zen { justify-self: start; }
+.roster-head { margin-top: 2px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.fire-roster { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.fire-roster li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 28px; font-size: 0.88rem; }
+.fire-roster li.is-you { --hue: var(--brand); }
+.presence-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hue, var(--brand)); opacity: 0.8; }
+.fire-roster li.is-speaking .presence-dot { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue, var(--brand)) 30%, transparent); }
+.roster-name { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; }
+.roster-mode { font-size: 0.74rem; color: var(--text-muted); }
+/* Zen: the room's chrome fades back so you can just sit by the fire. Esc or the button returns. */
+.top-bar, .circadian-rail, .surface-header, .room-shell.is-classic > *, .fire-panel > * { transition: opacity 600ms var(--ease); }
+body.cx-zen .top-bar, body.cx-zen .circadian-rail, body.cx-zen .surface-header, body.cx-zen .ambient-bar, body.cx-zen .reviewer-fab,
+body.cx-zen .room-shell.is-classic > :not(.irc-layout), body.cx-zen .irc-main, body.cx-zen .fire-panel > :not(.fire-stage):not(.fire-zen) { opacity: 0.08; }
+body.cx-zen .fire-panel { border-color: color-mix(in srgb, var(--speaker-orange) 35%, var(--border)); }
+
+.guides-panel { display: grid; gap: 12px; min-width: 0; margin-top: var(--gap); padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.guides-panel.is-open { border-color: color-mix(in srgb, var(--rules) 45%, var(--border)); }
+.guides-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+.guides-head-text { flex: 1 1 320px; min-width: 0; }
+.guides-head-text .panel-sub { margin: 4px 0 0; }
+.guides-eyebrow { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rules-text); }
+.guides-privacy { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 9px 12px; font-size: 0.85rem; color: var(--text-soft); background: color-mix(in srgb, var(--rules) 8%, var(--surface-sunken)); border: 1px solid color-mix(in srgb, var(--rules) 40%, var(--border)); border-radius: var(--r-md); }
+.guides-privacy-mark { color: var(--rules-text); }
+.guides-start { margin: 0; font-size: 0.88rem; color: var(--text-soft); }
+.guides-start .mono { margin-right: 6px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.guide-card { display: grid; align-content: start; gap: 10px; min-width: 0; padding: 14px 16px; background: var(--surface-raised); border: 1px solid var(--border); border-top: 3px solid var(--hue, var(--brand)); border-radius: var(--r-md); }
+.guide-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.guide-who .guide-dot { align-self: center; }
+.guide-who strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; }
+.guide-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--hue, var(--brand)); }
+.guide-facts { display: grid; gap: 8px; margin: 0; }
+.guide-facts dt { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.guide-facts dd { margin: 2px 0 0; font-size: 0.88rem; line-height: 1.45; color: var(--text); }
+.guide-overlap { font-size: 0.78rem; color: var(--iris-text); }
+.guide-stakes { margin: 4px 0 0; padding-left: 16px; font-size: 0.8rem; color: var(--text-soft); }
+.guide-actions .btn { white-space: normal; }
+.guides-note { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+
+@media (max-width: 959px) {
+  .irc-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .lens-cell { padding: 9px 10px; }
+  .lens-cell p { font-size: 0.78rem; }
+  .lens-state span { display: none; }
+  .irc-log { max-height: 400px; padding: 8px 4px; font-size: 0.92rem; }
+  .irc-line { grid-template-columns: 4.6ch minmax(0, 1fr); column-gap: 7px; padding: 1px 4px; }
+  .guides-panel { padding: 16px; }
+  .seg-btn { padding: 4px 10px; }
+}
+
 /* ============================================================ 11. Reviewer notes & toasts */
 /* A quiet pill in the corner until asked for. */
 .reviewer-fab {
@@ -2502,10 +2621,43 @@ button.room-card { cursor: pointer; width: 100%; }
     // Surface 5 — Connec.to.me: 1 open Main Lobby table + 3 topic rooms
     // (2 open after reviewing a Speakers piece, 1 open from the Whether Report).
     connectome: {
+      // 4 Lenses of Locality (a Rhizome member's 2x2: Temporal vs Spatial x Internal vs External).
+      bioregion: "Mossline Commons · Cascadia node",
+      localityLenses: [
+        { id: "spatial-external", axis: "Spatial · External", name: "Bioregion", plain: "Same place on the map" },
+        { id: "temporal-external", axis: "Temporal · External", name: "Live room", plain: "Same moment, together" },
+        { id: "temporal-internal", axis: "Temporal · Internal", name: "Same piece on our minds", plain: "Same thing we just read or heard" },
+        { id: "spatial-internal", axis: "Spatial · Internal", name: "Shared mental topography", plain: "Similar wiring, earlier on the path" }
+      ],
+      // Opt-in "Same Starting Point" guides: matched only on SHARED ledger stakes, never private thoughts.
+      yourStartingPoint: "First winter on a block storm rota · microgrid stake near 0.48 · unsure who holds the spare parts",
+      kindredGuides: [
+        {
+          id: "guide-ruth", name: "Ruth Okonkwo", hue: "orange", since: "two winters ago",
+          landmark: "Started where you are: first winter on a block storm rota, stake near even on islanding.",
+          shift: "Moved from “the co-op will handle it” to running the 48-hour sign-off rota herself.",
+          overlap: 3, overlapStakes: ["Right-to-island becomes ordinary code (Prediction)", "Thermal pre-warming beats battery size (Statement)", "Who holds the spare relay? (Question)"]
+        },
+        {
+          id: "guide-teo", name: "Teo Lindqvist", hue: "blue", since: "last spring",
+          landmark: "Same early stakes: doubted neighbors would co-own hardware; read Elena’s first microgrid sheet.",
+          shift: "Went from skeptic to keeper of the shared parts shelf — and logged every reversal on the ledger.",
+          overlap: 4, overlapStakes: ["Three neighbors can co-own one utility (Prediction)", "Shared shelf by Saturday (Prediction)", "Storm playbook names its owners (Statement)", "What breaks first in January? (Question)"]
+        },
+        {
+          id: "guide-amara", name: "Amara Vale", hue: "violet", since: "18 months ago",
+          landmark: "Shared starting landmark: new to the Commons, typing more than talking, unsure where to begin.",
+          shift: "Found her footing by asking one question a week in a small table before ever posting a stake.",
+          overlap: 3, overlapStakes: ["Summaries are drafts, not records (Statement)", "Corrections should travel as far as errors (Prediction)", "Which table do newcomers start at? (Question)"]
+        }
+      ],
       lobbyIntro: "Quiet tables gathered around today's Whether Report and Speakers in Focus. Reviewing a longform piece opens its table so everyone starts from shared ground.",
       rooms: [
         {
           id: "room-lobby",
+          channel: "#longtable",
+          ircTopic: "What did you change your mind about this week, and what changed it?",
+          fireAction: { author: "Soren", text: "pours cedar tea for the long table" },
           title: "Main Lobby · The Long Table",
           kind: "open-lobby",
           requiredPieceId: null,
@@ -2529,6 +2681,9 @@ button.room-card { cursor: pointer; width: 100%; }
         },
         {
           id: "room-microgrid",
+          channel: "#microgrid",
+          ircTopic: "Elena Vance · “Block-level microgrids & thermal mass” — who holds the spare relay when January breaks things?",
+          fireAction: { author: "Marcus Thorne", text: "sets a spare relay on the shared shelf" },
           title: "Block-Level Microgrids & Thermal Mass",
           kind: "content-gated",
           requiredPieceId: "piece-microgrid-essay",
@@ -2553,6 +2708,9 @@ button.room-card { cursor: pointer; width: 100%; }
         },
         {
           id: "room-civic-ai",
+          channel: "#seams",
+          ircTopic: "Kaito Sato · “Summaries that show their seams” — draft, not record: how does a correction find its readers?",
+          fireAction: { author: "Wren Halloran", text: "pours cedar tea and opens last Thursday’s minutes" },
           title: "Summaries That Show Their Seams",
           kind: "content-gated",
           requiredPieceId: "piece-civic-ai-summaries",
@@ -2576,6 +2734,9 @@ button.room-card { cursor: pointer; width: 100%; }
         },
         {
           id: "room-watershed",
+          channel: "#aldercreek",
+          ircTopic: "Whether Report · Alder Creek seed corridor — what could be growing in the gap between plots six and seven by spring?",
+          fireAction: { author: "Devon Okafor", text: "clicks the headlamp off so everyone can hear the creek" },
           title: "Alder Creek Seed Corridor · Walk & Talk",
           kind: "open-lobby",
           requiredPieceId: null,
@@ -3355,6 +3516,11 @@ button.room-card { cursor: pointer; width: 100%; }
   var cxTimers = [];
   var speakingMsgId = null;
   var replyTurn = 0;
+  var fire = { raf: 0, canvas: null, ctx: null, mode: 'presence', energy: 0.3, embers: [], spawnAcc: 0, pendingBurst: 0, t: 0, last: 0, w: 0, h: 0, seats: 5, colors: null, reduced: false,
+    walk: { live: new Array(48).fill(0), ghost: new Array(48).fill(0) }, rngAcc: 0, trials: 0, nAt: 0, warmed: false };
+  var zenOn = false, zenToken = 0;
+  var pendingTyper = null; // { roomId, name } while a simulated reply is being 'typed'
+  var typeBumpAt = 0;
 
   function ensureLeaveHook(app) {
     if (hookSet) return;
@@ -3364,6 +3530,8 @@ button.room-card { cursor: pointer; width: 100%; }
       stopPlayer();
       cxTimers.forEach(clearTimeout); cxTimers = [];
       if (speakingMsgId) { app.speech.cancel(); speakingMsgId = null; }
+      stopFire(); pendingTyper = null;
+      if (zenOn) setZen(false);
     });
   }
   function mountRoot(container, html) {
@@ -4066,11 +4234,155 @@ button.room-card { cursor: pointer; width: 100%; }
             '<button type="button" class="btn btn-ghost btn-sm reviewer-preview" data-cx-preview="' + esc(r.requiredPieceId) + '" title="For reviewers: see the unlocked table without reading first">Preview unlocked table</button></div>') +
         '</article>';
     }).join('');
-    return '<section class="panel-sunken lobby-intro"><p>' + esc(cx.lobbyIntro || '') + '</p></section><div class="lobby-grid">' + cards + '</div>';
+    return '<section class="panel-sunken lobby-intro"><p>' + esc(cx.lobbyIntro || '') + '</p>' + lensesHtml(app, null) + '</section><div class="lobby-grid">' + cards + '</div>' + guidesHtml(app);
   }
+  /* ---- 4 Lenses of Locality (Temporal vs Spatial × Internal vs External) ---- */
+  function lensState(app, r) {
+    var s = app.state, cx = app.data.connectome || {};
+    var open = r && app.isRoomOpen(r);
+    var piece = open && r.requiredPieceId ? app.findPiece(r.requiredPieceId) : null;
+    var topic = open ? app.findTopic(r.linkedTopicId) : null;
+    var why = {
+      'spatial-external': [true, (cx.bioregion || 'Your local node') + ' — everyone at these tables shares the same bioregion.'],
+      'temporal-external': r ? [true, 'Live in ' + (r.channel || 'this room') + ' right now — the same moment, typed, spoken or on video.'] : [false, 'Join a table to share the same moment live.'],
+      'temporal-internal': piece ? [true, 'Everyone here read or heard “' + excerpt(piece.title, 46) + '” first.']
+        : topic ? [true, 'Everyone came in from the same Whether Report topic · ' + topic.title + '.']
+        : [false, r ? 'An open wandering table — no shared piece behind it.' : 'Lights up inside a table anchored to a piece or a report topic.'],
+      'spatial-internal': s.guidesOptIn ? [true, 'You opted into Same-Starting-Point guides — matched on shared stakes only.']
+        : [false, 'Off until you opt into Same-Starting-Point guides' + (r ? ' in the lobby.' : ' below.')]
+    };
+    return app.arr(cx.localityLenses).map(function (l) {
+      var w = why[l.id] || [false, ''];
+      return { id: l.id, axis: l.axis, name: l.name, plain: l.plain, on: w[0], why: w[1] };
+    });
+  }
+  function lensesHtml(app, r) {
+    var s = app.state, esc = app.esc, L = lensState(app, r);
+    if (!L.length) return '';
+    var by = {}, n = 0;
+    L.forEach(function (l) { by[l.id] = l; if (l.on) n++; });
+    var order = ['spatial-external', 'temporal-external', 'spatial-internal', 'temporal-internal'].map(function (id) { return by[id]; }).filter(Boolean);
+    var dots = order.map(function (l) { return '<i class="lens-dot' + (l.on ? ' is-on' : '') + '"></i>'; }).join('');
+    var pill = '<button type="button" class="lens-pill" data-cx-lenses="1" aria-expanded="' + !!s.lensesOpen + '" aria-controls="cx-lens-grid">' +
+      '<span class="lens-dots" aria-hidden="true">' + dots + '</span><span class="lens-label">4 Lenses of Locality</span><span class="mono lens-count">' + n + '/4 active</span>' +
+      '<span class="lens-caret" aria-hidden="true">' + (s.lensesOpen ? '▴' : '▾') + '</span></button>';
+    if (!s.lensesOpen) return '<div class="lens-wrap">' + pill + '</div>';
+    var cells = order.map(function (l) {
+      return '<div class="lens-cell' + (l.on ? ' is-on' : '') + '" data-lens="' + esc(l.id) + '">' +
+        '<div class="lens-axis mono">' + esc(l.axis) + '</div>' +
+        '<div class="lens-name">' + esc(l.name) + '</div>' +
+        '<div class="lens-state">' + (l.on ? '● Active here' : '○ Not here') + ' <span>· ' + esc(l.plain) + '</span></div>' +
+        '<p>' + esc(l.why) + '</p></div>';
+    }).join('');
+    return '<div class="lens-wrap is-open">' + pill +
+      '<div class="lens-grid" id="cx-lens-grid" role="group" aria-label="4 Lenses of Locality">' + cells + '</div>' +
+      '<p class="lens-foot">Columns: Spatial · Temporal. Rows: External (out in the world) · Internal (in our heads). Ways of being near each other — not a score.</p></div>';
+  }
+
+  /* ---- Same Starting Point guides (Spatial · Internal) — opt-in, shared stakes only ---- */
+  var GUIDE_PRIVACY = 'Opt-in only · Uses Shared stakes, never Private thoughts · Mutual opt-in before any intro.';
+  function guidesHtml(app) {
+    var s = app.state, esc = app.esc, cx = app.data.connectome || {}, on = !!s.guidesOptIn;
+    var head = '<div class="guides-head"><div class="guides-head-text"><div class="guides-eyebrow mono">Spatial · Internal locality</div>' +
+      '<h3 class="panel-title">Same Starting Point · guides</h3>' +
+      '<p class="panel-sub">Neighbors in ' + esc((cx.bioregion || 'the Commons').split(' · ')[0]) + ' whose earlier shared stakes look like yours today — and who navigated a real shift since. A ritual you can open, not a feed.</p></div>' +
+      '<button type="button" class="btn btn-sm ' + (on ? 'btn-ghost' : 'btn-iris') + '" data-cx-guides="1" aria-pressed="' + on + '">' + (on ? 'Turn guides off' : 'Opt in to see guides') + '</button></div>';
+    var banner = '<p class="guides-privacy" role="note"><span class="guides-privacy-mark" aria-hidden="true">◐</span>' + esc(GUIDE_PRIVACY) + '</p>';
+    if (!on) return '<section class="guides-panel" aria-label="Same Starting Point guides">' + head + banner + '</section>';
+    var cards = app.arr(cx.kindredGuides).map(function (g) {
+      var req = !!(s.guideIntros || {})[g.id];
+      return '<article class="guide-card hue-' + esc(g.hue || 'violet') + '">' +
+        '<div class="guide-who"><span class="guide-dot" aria-hidden="true"></span><strong>' + esc(g.name) + '</strong><span class="panel-sub">walked it ' + esc(g.since || '') + '</span></div>' +
+        '<dl class="guide-facts">' +
+          '<div><dt>Shared starting landmark</dt><dd>' + esc(g.landmark) + '</dd></div>' +
+          '<div><dt>Shift they navigated</dt><dd>' + esc(g.shift) + '</dd></div>' +
+          '<div><dt>Shared-ledger overlap</dt><dd><span class="mono guide-overlap">' + esc(g.overlap) + ' shared stakes in common</span>' +
+            '<ul class="guide-stakes">' + app.arr(g.overlapStakes).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></dd></div>' +
+        '</dl>' +
+        '<div class="meta-row guide-actions">' +
+          '<button type="button" class="btn btn-sm ' + (req ? 'btn-ghost is-requested' : 'btn-primary') + '" data-cx-intro="' + esc(g.id) + '" aria-pressed="' + req + '">' + (req ? 'Requested — waits for their opt-in' : 'Request mutual intro') + '</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-cx-ask="' + esc(g.id) + '">Ask via FourThought draft</button>' +
+        '</div></article>';
+    }).join('');
+    return '<section class="guides-panel is-open" aria-label="Same Starting Point guides">' + head + banner +
+      '<p class="guides-start"><span class="mono">Your starting point</span> ' + esc(cx.yourStartingPoint || '') + '</p>' +
+      '<div class="guides-grid">' + cards + '</div>' +
+      '<p class="guides-note"><em>Mentorship lens (similar wiring) — separate from FourThought truth-weighing, where diverse views matter.</em></p></section>';
+  }
+
+  /* ---- Classic (IRC / AOL) room ---- */
+  function nickOf(name) { return String(name || '?').split(' ')[0]; }
+  function hueOf(app, r, name) {
+    if (name === 'You') return 'you';
+    var p = app.arr(r.participants).filter(function (x) { return x.name === name; })[0];
+    return (p && p.hue) || 'violet';
+  }
+  function chanOf(r) { return r.channel || '#' + String(r.id).replace(/^room-/, ''); }
+  function ircSys(esc, time, text) {
+    return '<div class="irc-line is-system"><span class="irc-time mono">' + esc(time || '') + '</span><span class="irc-body">' + esc(text) + '</span></div>';
+  }
+  function ircAction(esc, time, hue, nick, text) {
+    return '<div class="irc-line is-action" data-hue="' + esc(hue) + '"><span class="irc-time mono">' + esc(time || '') + '</span><span class="irc-body">* <span class="irc-nick">' + esc(nick) + '</span> ' + esc(text) + '</span></div>';
+  }
+  function classicLogHtml(app, r) {
+    var s = app.state, esc = app.esc, ch = chanOf(r), msgs = app.arr(s.roomMessages[r.id]);
+    var clipped = (s.roomClipped || {})[r.id] || [];
+    var t0 = msgs.length ? msgs[0].time : app.nowTime();
+    var lines = app.arr(r.participants).map(function (p) { return ircSys(esc, t0, '* ' + nickOf(p.name) + ' joined ' + ch); });
+    lines.push(ircSys(esc, t0, '* You joined ' + ch));
+    if (r.fireAction) lines.push(ircAction(esc, t0, hueOf(app, r, r.fireAction.author), nickOf(r.fireAction.author), r.fireAction.text));
+    msgs.forEach(function (m) {
+      var hue = hueOf(app, r, m.author);
+      if (m.action) { lines.push(ircAction(esc, m.time, hue, nickOf(m.author), m.text)); return; }
+      var ai = m.mode === 'ai-text', speaking = speakingMsgId === m.id, isClipped = clipped.indexOf(m.id) !== -1;
+      lines.push('<div class="irc-line' + (m.author === 'You' ? ' is-you' : '') + '" data-hue="' + esc(hue) + '">' +
+        '<span class="irc-time mono">' + esc(m.time) + '</span>' +
+        '<span class="irc-body"><span class="irc-nick" title="' + esc(m.author + ' · ' + (ai ? (m.voiceLabel || 'AI-voiced text') : (MODE_LABEL[m.mode] || m.mode))) + '">' + esc('<' + nickOf(m.author) + '>') + '</span> ' +
+        '<span class="irc-text">' + esc(m.text) + '</span>' +
+        '<span class="irc-acts">' +
+          (ai ? '<button type="button" class="irc-act' + (speaking ? ' is-on' : '') + '" data-cx-voice="' + esc(m.id) + '" title="' + (speaking ? 'Stop the AI voice' : 'Read aloud in AI voice') + '" aria-label="' + (speaking ? 'Stop reading aloud' : 'Read aloud in AI voice') + '">' + (speaking ? '■' : '🔊') + '</button>' : '') +
+          '<button type="button" class="irc-act" data-cx-clip="' + esc(m.id) + '" title="Clip this line to a FourThought draft"' + (isClipped ? ' aria-label="Clipped to drafts — clip again"' : '') + '>' + (isClipped ? '↳ drafted' : '↳ draft') + '</button>' +
+        '</span></span></div>');
+    });
+    if (pendingTyper && pendingTyper.roomId === r.id) lines.push('<div class="irc-line is-system is-typing"><span class="irc-time mono"></span><span class="irc-body">* ' + esc(nickOf(pendingTyper.name)) + ' is typing…</span></div>');
+    return lines.join('');
+  }
+  function quietStripHtml(app, r) {
+    var s = app.state, msgs = app.arr(s.roomMessages[r.id]).filter(function (m) { return !m.action; });
+    var voices = {}; msgs.forEach(function (m) { voices[m.author] = 1; });
+    var nv = Object.keys(voices).length;
+    var nq = msgs.filter(function (m) { return /\?/.test(m.text); }).length;
+    var nc = ((s.roomClipped || {})[r.id] || []).length;
+    return '<p class="irc-strip mono" aria-label="What has happened in this room">' + nv + ' voice' + (nv === 1 ? '' : 's') + ' · ' + nq + ' open question' + (nq === 1 ? '' : 's') + ' · ' + nc + ' clipped to drafts</p>';
+  }
+  function fireAsideHtml(app, r) {
+    var s = app.state, esc = app.esc, rng = s.bonfireMode === 'rng', msgs = app.arr(s.roomMessages[r.id]);
+    var seg = [['presence', 'Presence'], ['rng', 'RNG Experiment']].map(function (m) {
+      return '<button type="button" class="seg-btn' + (s.bonfireMode === m[0] ? ' is-active' : '') + '" data-cx-fire="' + m[0] + '" aria-pressed="' + (s.bonfireMode === m[0]) + '">' + m[1] + '</button>';
+    }).join('');
+    var lastBy = {}; msgs.forEach(function (m) { lastBy[m.author] = m.time; });
+    var roster = app.arr(r.participants).map(function (p) {
+      var speaking = p.speaking || (speakingMsgId && msgs.some(function (m) { return m.id === speakingMsgId && m.author === p.name; }));
+      return '<li class="hue-' + esc(p.hue || 'violet') + (speaking ? ' is-speaking' : '') + '"><span class="presence-dot" aria-hidden="true"></span><span class="roster-name">' + esc(p.name) + '</span><span class="roster-mode">' + esc(speaking ? 'speaking' : (MODE_LABEL[p.mode] || p.mode)) + '</span></li>';
+    }).join('') + '<li class="is-you"><span class="presence-dot" aria-hidden="true"></span><span class="roster-name">You</span><span class="roster-mode">' + esc(MODE_LABEL[s.roomMode]) + '</span></li>';
+    var caption = rng
+      ? '<p class="fire-caption is-rng"><strong>Experimental hardware RNG · chance baseline shown · not a chat grade</strong><br>' +
+        '<span class="fire-legend"><span class="lg-live" aria-hidden="true"></span>RNG walk</span> <span class="fire-legend"><span class="lg-ghost" aria-hidden="true"></span>/dev/random ghost baseline</span> ' +
+        '<span class="mono fire-n" id="cx-rng-n">n = ' + fire.trials.toLocaleString() + ' bits each</span><br>' +
+        '<span class="fire-fine">Simulated with the browser’s crypto RNG in this prototype — both rings are chance.</span></p>'
+      : '<p class="fire-caption">Embers brighten when someone speaks or types and settle when the room goes quiet. Presence only — never a score.</p>';
+    return '<aside class="fire-panel" aria-label="Around the fire">' +
+      '<div class="fire-head"><h3 class="panel-title">Around the fire</h3><div class="seg" role="group" aria-label="Bonfire mode">' + seg + '</div></div>' +
+      '<div class="fire-stage' + (rng ? ' is-rng' : '') + '"><canvas id="cx-fire" class="fire-canvas" role="img" aria-label="' + (rng ? 'Experimental random-walk ring beside a dashed grey chance-baseline ring' : 'Digital bonfire: embers that brighten with conversation') + '"></canvas></div>' +
+      caption +
+      '<button type="button" class="btn btn-sm btn-ghost fire-zen" data-cx-zen="1" aria-pressed="' + zenOn + '">' + (zenOn ? 'Leave Zen' : 'Zen · just sit by the fire') + '</button>' +
+      '<div class="roster-head mono">Who’s around the fire</div><ul class="fire-roster">' + roster + '</ul></aside>';
+  }
+
   function roomHtml(app, r) {
     var s = app.state, esc = app.esc, topic = app.findTopic(r.linkedTopicId);
     var msgs = app.arr(s.roomMessages[r.id]);
+    var classic = s.roomView !== 'cards';
     var shared = topic ? s.thoughts.filter(function (t) { return t.topic === topic.category && t.privacy !== 'private'; }).length : 0;
     var privN = topic ? s.thoughts.filter(function (t) { return t.topic === topic.category && t.privacy === 'private'; }).length : 0;
     var parts = app.arr(r.participants).map(function (p) {
@@ -4078,6 +4390,7 @@ button.room-card { cursor: pointer; width: 100%; }
       return '<span class="participant-chip speaker-' + esc(p.hue || 'violet') + (speaking ? ' is-speaking' : '') + ' hue-' + esc(p.hue || 'violet') + (speaking ? ' is-speaking' : '') + '"><strong>' + esc(p.name) + '</strong> <span class="badge">' + esc(MODE_LABEL[p.mode] || p.mode) + '</span>' + (speaking ? waveHtml(true) : '') + '</span>';
     }).join('') + '<span class="participant-chip is-you"><strong>You</strong> <span class="badge">' + esc(MODE_LABEL[s.roomMode]) + '</span></span>';
     var feed = msgs.map(function (m) {
+      if (m.action) return '<div class="room-msg is-action' + (m.author === 'You' ? ' is-you' : '') + '"><p><em>* ' + esc(m.author) + ' ' + esc(m.text) + '</em> <span class="mono panel-sub">' + esc(m.time) + '</span></p></div>';
       var ai = m.mode === 'ai-text', speaking = speakingMsgId === m.id;
       return '<div class="room-msg' + (ai ? ' is-ai-text' : '') + (m.author === 'You' ? ' is-you' : '') + '"><div class="meta-row"><strong>' + esc(m.author) + '</strong>' +
         '<span class="badge">' + esc(ai ? (m.voiceLabel || 'AI-voiced text') : (MODE_LABEL[m.mode] || m.mode)) + '</span>' + (ai ? waveHtml(speaking) : '') + '<span class="mono panel-sub">' + esc(m.time) + '</span></div>' +
@@ -4089,19 +4402,35 @@ button.room-card { cursor: pointer; width: 100%; }
       return '<button type="button" class="pill-btn' + (s.roomMode === m[0] ? ' is-active' : '') + '" data-cx-mode="' + m[0] + '" aria-pressed="' + (s.roomMode === m[0]) + '">' + m[1] + '</button>';
     }).join('');
     var hint = s.roomMode === 'ai-text' ? 'Type quietly; others hear it in your chosen AI voice.' : s.roomMode === 'audio' ? 'Simulated mic — your words post as a live caption.' : 'Simulated video tile — posts with your captioned frame.';
-    return '<section class="room-shell panel">' +
-      '<div class="meta-row"><button type="button" class="btn btn-sm btn-ghost" data-cx-lobby="1">← Lobby</button><span class="mono panel-sub">' + esc(r.liveCount || 0) + ' here now</span></div>' +
+    var views = [['classic', 'Classic (IRC)'], ['cards', 'Cards']].map(function (v) {
+      return '<button type="button" class="seg-btn' + ((classic ? 'classic' : 'cards') === v[0] ? ' is-active' : '') + '" data-cx-view="' + v[0] + '" aria-pressed="' + ((classic ? 'classic' : 'cards') === v[0]) + '">' + v[1] + '</button>';
+    }).join('');
+    var header =
+      '<div class="meta-row room-topline"><button type="button" class="btn btn-sm btn-ghost" data-cx-lobby="1">← Lobby</button>' +
+        '<div class="seg" role="group" aria-label="Room view">' + views + '</div>' +
+        '<span class="mono panel-sub">' + esc(r.liveCount || 0) + ' here now</span></div>' +
       '<h2 class="panel-title">' + esc(r.title) + '</h2>' +
       (topic ? '<div class="meta-row"><span class="panel-sub">From the Whether Report · ' + esc(topic.title) + '</span><button type="button" class="btn btn-sm btn-ghost" data-cx-topic="1">Back to topic</button></div>' : '') +
-      '<div class="participant-strip">' + parts + '</div>' +
-      (r.irlPrompt ? '<div class="irl-card panel-sunken"><div class="panel-sub">Take it to the table · lunch or dinner IRL</div><p>' + esc(r.irlPrompt) + '</p>' +
-        '<button type="button" class="btn btn-sm btn-ghost" data-cx-irl="1">Save as a question → draft</button></div>' : '') +
-      '<div class="room-feed" aria-live="polite">' + (feed || '<p class="panel-sub">Quiet so far — open with a question.</p>') + '</div>' +
-      '<div class="room-composer"><div class="meta-row" role="group" aria-label="How you join">' + modes + '</div>' +
-        '<div class="meta-row"><label class="sr-only" for="cx-input">Message</label><input id="cx-input" type="text" autocomplete="off" placeholder="Add to the conversation…" value="' + esc(cxInput) + '">' +
-        '<button type="button" class="btn btn-primary" data-cx-post="1">Post</button></div><p class="panel-sub">' + esc(hint) + '</p></div>' +
-      '<p class="panel-sub">Iris context for this room: ' + shared + ' shared thought' + (shared === 1 ? '' : 's') + ' on this topic' + (privN ? ' · your ' + privN + ' private thought' + (privN === 1 ? ' is' : 's are') + ' never included' : ' · private thoughts never included') + '.</p>' +
-      '</section>';
+      lensesHtml(app, r);
+    var irl = r.irlPrompt ? '<div class="irl-card panel-sunken"><div class="panel-sub">Take it to the table · lunch or dinner IRL</div><p>' + esc(r.irlPrompt) + '</p>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-cx-irl="1">Save as a question → draft</button></div>' : '';
+    var composer = '<div class="room-composer"><div class="meta-row" role="group" aria-label="How you join">' + modes + '</div>' +
+        '<div class="meta-row cx-input-row"><label class="sr-only" for="cx-input">Message</label><input id="cx-input" type="text" autocomplete="off" placeholder="' +
+        (classic ? 'Message ' + esc(chanOf(r)) + ' — try /me pours cedar tea' : 'Add to the conversation…') + '" value="' + esc(cxInput) + '">' +
+        '<button type="button" class="btn btn-primary" data-cx-post="1">Post</button></div><p class="panel-sub">' + esc(hint) + (classic ? ' Type <span class="mono">/me &lt;action&gt;</span> for an action line.' : '') + '</p></div>';
+    var iris = '<p class="panel-sub">Iris context for this room: ' + shared + ' shared thought' + (shared === 1 ? '' : 's') + ' on this topic' + (privN ? ' · your ' + privN + ' private thought' + (privN === 1 ? ' is' : 's are') + ' never included' : ' · private thoughts never included') + '.</p>';
+    if (!classic) {
+      return '<section class="room-shell panel">' + header +
+        '<div class="participant-strip">' + parts + '</div>' + irl +
+        '<div class="room-feed" aria-live="polite">' + (feed || '<p class="panel-sub">Quiet so far — open with a question.</p>') + '</div>' +
+        composer + iris + '</section>';
+    }
+    return '<section class="room-shell panel is-classic">' + header +
+      '<div class="irc-topic"><span class="mono irc-topic-cmd">/topic</span><span class="irc-chan mono">' + esc(chanOf(r)) + '</span><span class="irc-topic-text">' + esc(r.ircTopic || r.title) + '</span></div>' +
+      '<div class="irc-layout"><div class="irc-main">' +
+        '<div class="irc-log" role="log" aria-live="polite" aria-label="' + esc(chanOf(r)) + ' chat log">' + classicLogHtml(app, r) + '</div>' +
+        quietStripHtml(app, r) + composer +
+      '</div>' + fireAsideHtml(app, r) + '</div>' + irl + iris + '</section>';
   }
   function speakMsg(app, r, m) {
     if (speakingMsgId === m.id) { app.speech.cancel(); speakingMsgId = null; app.render(); return; }
@@ -4126,33 +4455,240 @@ button.room-card { cursor: pointer; width: 100%; }
     return { id: app.uid('m'), author: p.name, mode: p.mode, voiceLabel: p.mode === 'ai-text' ? 'AI-voiced text' : undefined, time: app.nowTime(), text: lines[(replyTurn - 1) % lines.length] };
   }
 
+  /* ---- Digital Bonfire: one canvas loop at most; state survives re-renders, the loop never does ---- */
+  var RNG_POINTS = 48;
+  function prefersReducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+  function rngBits(n) {
+    var out = new Uint8Array(n);
+    try { window.crypto.getRandomValues(out); } catch (e) { for (var i = 0; i < n; i++) out[i] = Math.random() * 256; }
+    return out;
+  }
+  function stopFire() {
+    if (fire.raf) cancelAnimationFrame(fire.raf);
+    fire.raf = 0; fire.canvas = null; fire.ctx = null;
+  }
+  function fireColors(canvas) {
+    var cs = window.getComputedStyle(canvas);
+    function v(n, fb) { var x = cs.getPropertyValue(n).trim(); return x || fb; }
+    return {
+      brand: v('--brand', '#78bfa2'), iris: v('--iris', '#82e4d8'), sage: v('--brand-light', '#a8e6cf'), // not --valence-pos: the fire stays clear of Verity/Valence tokens
+      ember: v('--speaker-orange', '#ffa463'), ghost: v('--text-muted', '#b9c6b4'), seat: v('--border-strong', '#637b6b'),
+      light: document.documentElement.getAttribute('data-theme') === 'light'
+    };
+  }
+  function sizeFire() {
+    var c = fire.canvas, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = c.clientWidth || 300, h = c.clientHeight || 220;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    fire.w = w; fire.h = h; fire.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawnEmber(burst) {
+    var cols = ['ember', 'ember', 'brand', 'sage', 'iris'];
+    fire.embers.push({
+      x: (Math.random() - 0.5) * (burst ? 36 : 22), y: 0,
+      vx: (Math.random() - 0.5) * (burst ? 40 : 14), vy: -(18 + Math.random() * 30 + (burst ? 40 : 0) + fire.energy * 30),
+      life: 0, ttl: 1.6 + Math.random() * 2.2, r: 0.8 + Math.random() * (burst ? 2.2 : 1.6), c: cols[(Math.random() * cols.length) | 0], ph: Math.random() * 6.28
+    });
+  }
+  function stepRng() {
+    ['live', 'ghost'].forEach(function (k) {
+      var walk = fire.walk[k], bits = rngBits(RNG_POINTS);
+      for (var i = 0; i < RNG_POINTS; i++) walk[i] = walk[i] * 0.97 + ((bits[i] & 1) ? 1 : -1);
+    });
+    fire.trials += RNG_POINTS;
+  }
+  function stepFire(dt) {
+    fire.t += dt;
+    fire.energy += (0.22 - fire.energy) * Math.min(1, dt * 0.35);
+    if (fire.mode === 'rng') {
+      fire.rngAcc += dt;
+      while (fire.rngAcc > 0.12) { fire.rngAcc -= 0.12; stepRng(); }
+      return;
+    }
+    fire.spawnAcc += dt * (5 + fire.energy * 26);
+    while (fire.spawnAcc > 1) { fire.spawnAcc -= 1; spawnEmber(false); }
+    while (fire.pendingBurst > 0) { fire.pendingBurst--; spawnEmber(true); }
+    for (var i = fire.embers.length - 1; i >= 0; i--) {
+      var e = fire.embers[i];
+      e.life += dt; e.vy *= (1 - dt * 0.25); e.x += (e.vx + Math.sin(fire.t * 2 + e.ph) * 8) * dt; e.y += e.vy * dt;
+      if (e.life > e.ttl) fire.embers.splice(i, 1);
+    }
+    if (fire.embers.length > 260) fire.embers.splice(0, fire.embers.length - 260);
+  }
+  function drawFire() {
+    var ctx = fire.ctx, w = fire.w, h = fire.h, C = fire.colors;
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    if (fire.mode === 'rng') { drawRng(ctx, w, h, C); return; }
+    var cx = w / 2, cy = h * 0.7, E = fire.energy;
+    // warm ground glow
+    var g = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(w, h) * 0.62);
+    g.addColorStop(0, hexA(C.ember, (C.light ? 0.22 : 0.26) + E * 0.22));
+    g.addColorStop(0.45, hexA(C.sage, C.light ? 0.08 : 0.1));
+    g.addColorStop(1, hexA(C.sage, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    // seats around the fire (one per person here)
+    var seats = fire.seats || 5, R = Math.min(w * 0.4, h * 0.42);
+    for (var s = 0; s < seats; s++) {
+      var a = Math.PI * (0.08 + 0.84 * (seats === 1 ? 0.5 : s / (seats - 1)));
+      var sx = cx + Math.cos(a + Math.PI) * R * -1, sy = cy + Math.sin(a) * R * 0.32;
+      ctx.globalAlpha = 0.85; ctx.fillStyle = C.seat;
+      ctx.beginPath(); ctx.ellipse(sx, sy, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // stones ring
+    ctx.globalAlpha = C.light ? 0.55 : 0.6; ctx.strokeStyle = C.seat; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 4, 34, 10, 0, 0, Math.PI * 2); ctx.stroke();
+    // two crossed logs
+    ctx.globalAlpha = C.light ? 0.75 : 0.85; ctx.strokeStyle = C.seat; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - 28, cy + 6); ctx.lineTo(cx + 22, cy - 3); ctx.moveTo(cx - 22, cy - 3); ctx.lineTo(cx + 28, cy + 6); ctx.stroke();
+    ctx.lineCap = 'butt';
+    // flame tongues: teardrops that flicker and grow with presence
+    for (var k = 0; k < 5; k++) {
+      var fl = 0.72 + 0.22 * Math.sin(fire.t * (4.3 + k * 0.9) + k * 2.1) + 0.06 * Math.sin(fire.t * 11 + k);
+      var fh = (k === 2 ? 46 : 32 - Math.abs(k - 2) * 5) * (0.85 + E * 0.75) * fl, fw = k === 2 ? 13 : 9;
+      var bx = cx + (k - 2) * 7, by = cy - 1, tipx = bx + Math.sin(fire.t * 2.3 + k) * 4;
+      var lg = ctx.createLinearGradient(bx, by, bx, by - fh);
+      lg.addColorStop(0, hexA(C.ember, C.light ? 0.78 : 0.85));
+      lg.addColorStop(0.55, hexA(k % 2 ? C.sage : C.brand, C.light ? 0.5 : 0.55));
+      lg.addColorStop(1, hexA(C.iris, 0));
+      ctx.globalAlpha = 1; ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.moveTo(bx - fw, by);
+      ctx.quadraticCurveTo(bx - fw * 0.9, by - fh * 0.55, tipx, by - fh);
+      ctx.quadraticCurveTo(bx + fw * 0.9, by - fh * 0.55, bx + fw, by);
+      ctx.quadraticCurveTo(bx, by + fw * 0.5, bx - fw, by); ctx.fill();
+    }
+    // embers
+    for (var i = 0; i < fire.embers.length; i++) {
+      var e = fire.embers[i], f = 1 - e.life / e.ttl;
+      ctx.globalAlpha = Math.max(0, Math.min(1, f * (C.light ? 0.9 : 0.95)));
+      ctx.fillStyle = C[e.c];
+      ctx.beginPath(); ctx.arc(cx + e.x, cy - 8 + e.y, e.r * (0.6 + f * 0.6), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawRng(ctx, w, h, C) {
+    var r = Math.min(w * 0.18, h * 0.3), cy = h * 0.5;
+    [['live', w * 0.28], ['ghost', w * 0.72]].forEach(function (pair) {
+      var k = pair[0], cx = pair[1], walk = fire.walk[k], pts = [];
+      for (var i = 0; i < RNG_POINTS; i++) {
+        var a = (i / RNG_POINTS) * Math.PI * 2 - Math.PI / 2, rad = r * (1 + 0.035 * walk[i]);
+        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+      }
+      // reference circle (pure chance expectation)
+      ctx.globalAlpha = 0.35; ctx.strokeStyle = C.seat; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      if (k === 'ghost') {
+        ctx.globalAlpha = 0.85; ctx.strokeStyle = C.ghost; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); pts.forEach(function (p, j) { if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke();
+      } else {
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 0.45; ctx.strokeStyle = C.brand; ctx.lineWidth = 1.2;
+        ctx.beginPath(); pts.forEach(function (p, j) { if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke();
+        pts.forEach(function (p, j) {
+          ctx.globalAlpha = 0.9; ctx.fillStyle = j % 3 === 0 ? C.iris : j % 3 === 1 ? C.brand : C.sage;
+          ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      ctx.setLineDash([]);
+    });
+    ctx.globalAlpha = 1;
+    var n = document.getElementById('cx-rng-n');
+    if (n && fire.t - fire.nAt > 0.5) { fire.nAt = fire.t; n.textContent = 'n = ' + fire.trials.toLocaleString() + ' bits each'; }
+  }
+  function hexA(hex, a) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+    if (!m) return hex;
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+  }
+  function fireLoop(t) {
+    fire.raf = 0;
+    if (!fire.canvas || !fire.canvas.isConnected) { stopFire(); return; }
+    var dt = Math.min(0.05, Math.max(0, (t - fire.last) / 1000)); fire.last = t;
+    stepFire(dt); drawFire();
+    fire.raf = requestAnimationFrame(fireLoop);
+  }
+  function startFire(app, canvas, seats) {
+    stopFire();
+    var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return;
+    fire.canvas = canvas; fire.ctx = ctx; fire.mode = app.state.bonfireMode === 'rng' ? 'rng' : 'presence';
+    fire.seats = seats; fire.colors = fireColors(canvas); fire.reduced = prefersReducedMotion();
+    sizeFire();
+    if (fire.mode === 'presence' && !fire.warmed) { // pre-warm once so the first frame is never empty; keep any pending spark
+      var keepE = fire.energy, keepB = fire.pendingBurst; fire.pendingBurst = 0;
+      for (var i = 0; i < 90; i++) stepFire(1 / 30);
+      fire.energy = keepE; fire.pendingBurst = keepB; fire.warmed = true;
+    }
+    if (fire.mode === 'rng' && fire.trials === 0) for (var j = 0; j < 30; j++) stepRng();
+    drawFire();
+    if (fire.reduced) return; // static frame only; bumps redraw once
+    fire.last = performance.now();
+    fire.raf = requestAnimationFrame(fireLoop);
+  }
+  function bumpFire(x, burst) {
+    fire.energy = Math.min(1, fire.energy + x);
+    fire.pendingBurst += burst || 0;
+    if (fire.reduced && fire.ctx && fire.canvas && fire.canvas.isConnected) { stepFire(0.25); drawFire(); }
+  }
+  function setZen(on) {
+    zenOn = !!on;
+    document.body.classList.toggle('cx-zen', zenOn);
+    var b = document.querySelector('[data-cx-zen]');
+    if (b) { b.textContent = zenOn ? 'Leave Zen' : 'Zen · just sit by the fire'; b.setAttribute('aria-pressed', String(zenOn)); }
+  }
+
   function renderConnectome(container, app) {
     ensureLeaveHook(app);
+    stopFire();
     var s = app.state;
     var r = s.activeRoomId ? app.findRoom(s.activeRoomId) : null;
     if (r && !app.isRoomOpen(r)) { s.gatedFocusRoomId = r.id; s.activeRoomId = null; r = null; }
+    var classic = !!r && s.roomView !== 'cards';
+    if (!classic && zenOn) setZen(false);
     var root = mountRoot(container, r ? roomHtml(app, r) : lobbyHtml(app));
+    document.body.classList.toggle('cx-zen', classic && zenOn);
     if (!r && s.gatedFocusRoomId) {
       var card = root.querySelector('#room-card-' + s.gatedFocusRoomId);
       if (card && card.scrollIntoView) setTimeout(function () { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* */ } }, 60);
     }
+    var log = root.querySelector('.irc-log');
+    if (log) log.scrollTop = log.scrollHeight;
+    var canvas = root.querySelector('#cx-fire');
+    if (canvas && r) startFire(app, canvas, app.arr(r.participants).length + 1);
     var input = root.querySelector('#cx-input');
     if (input) {
-      input.addEventListener('input', function () { cxInput = input.value; });
+      input.addEventListener('input', function () {
+        cxInput = input.value;
+        var now = Date.now();
+        if (now - typeBumpAt > 240) { typeBumpAt = now; bumpFire(0.05, 1); } // typing warms the fire; never re-renders
+      });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); post(); } });
     }
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zenOn) setZen(false); });
     function post() {
       if (!r) return;
       var text = cxInput.trim(); if (!text) { app.showToast('Type a message first.'); return; }
+      var me = /^\/me\s+(.+)$/i.exec(text), action = false;
+      if (me) { action = true; text = me[1].trim(); }
+      else if (/^\/\S*/.test(text)) { app.showToast('Only /me <action> works in this room — e.g. /me pours cedar tea'); return; }
       cxInput = '';
       var msg = { id: app.uid('m'), author: 'You', mode: s.roomMode, voiceLabel: s.roomMode === 'ai-text' ? 'AI-voiced text · your voice' : undefined, time: app.nowTime(), text: text };
+      if (action) msg.action = true;
       (s.roomMessages[r.id] = s.roomMessages[r.id] || []).push(msg);
       app.markDone('connectome');
-      if (s.roomMode === 'ai-text') speakMsg(app, r, msg); else app.render();
+      bumpFire(action ? 0.35 : 0.5, action ? 8 : 14);
+      var others = app.arr(r.participants);
       var roomId = r.id;
+      if (!action && others.length) pendingTyper = { roomId: roomId, name: others[replyTurn % others.length].name };
+      if (!action && s.roomMode === 'ai-text') speakMsg(app, r, msg); else app.render();
+      if (action) return; // an action line is its own small ritual — no canned reply
       cxTimers.push(setTimeout(function () {
+        pendingTyper = null;
         var reply = simulatedReply(app, r, text); if (!reply) return;
         s.roomMessages[roomId].push(reply);
+        bumpFire(0.4, 10);
         if (s.activePhase === 'connectome' && s.activeRoomId === roomId) app.render();
       }, 1800));
     }
@@ -4166,20 +4702,42 @@ button.room-card { cursor: pointer; width: 100%; }
         if (!app.markPieceReviewed(a)) app.render();
         if (room) s.gatedFocusRoomId = room.id;
       }
-      else if (b.getAttribute('data-cx-lobby')) { s.activeRoomId = null; if (speakingMsgId) { app.speech.cancel(); speakingMsgId = null; } app.render(); }
+      else if (b.getAttribute('data-cx-lobby')) { stopFire(); setZen(false); pendingTyper = null; s.activeRoomId = null; if (speakingMsgId) { app.speech.cancel(); speakingMsgId = null; } app.render(); }
       else if (b.getAttribute('data-cx-topic') && r) { s.expandedTopicId = r.linkedTopicId; s.whetherRecency = 'all'; app.setPhase('whether'); }
       else if ((a = b.getAttribute('data-cx-mode'))) { s.roomMode = a; app.render(); }
+      else if ((a = b.getAttribute('data-cx-view'))) { s.roomView = a === 'cards' ? 'cards' : 'classic'; app.render(); }
+      else if ((a = b.getAttribute('data-cx-fire'))) { s.bonfireMode = a === 'rng' ? 'rng' : 'presence'; app.render(); }
+      else if (b.getAttribute('data-cx-lenses')) { s.lensesOpen = !s.lensesOpen; app.render(); }
+      else if (b.getAttribute('data-cx-zen')) {
+        setZen(!zenOn);
+        if (zenOn) {
+          var panel = root.querySelector('.fire-panel');
+          if (panel && panel.scrollIntoView) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { /* */ } }
+          var mine = ++zenToken;
+          cxTimers.push(setTimeout(function () { if (zenOn && mine === zenToken) setZen(false); }, 20000));
+        }
+      }
+      else if (b.getAttribute('data-cx-guides')) { s.guidesOptIn = !s.guidesOptIn; app.render(); }
+      else if ((a = b.getAttribute('data-cx-intro'))) { s.guideIntros = s.guideIntros || {}; s.guideIntros[a] = !s.guideIntros[a]; app.render(); }
+      else if ((a = b.getAttribute('data-cx-ask'))) {
+        var cx = app.data.connectome || {};
+        var g = app.arr(cx.kindredGuides).filter(function (x) { return x.id === a; })[0]; if (!g) return;
+        app.addDraft({ type: 'question', text: 'For ' + g.name + ', who started where I am (' + (cx.yourStartingPoint || 'a similar starting point') + '): what was the first thing that actually shifted for you, and what would you check first in my place?', sourceSurface: 'connectome', sourceLabel: 'Connec.to.me · Same Starting Point · ' + g.name });
+      }
       else if (b.getAttribute('data-cx-post')) post();
       else if (r && b.getAttribute('data-cx-irl')) {
         var tp = app.findTopic(r.linkedTopicId);
         app.addDraft({ type: 'question', text: r.irlPrompt.replace(/^[^:]*:\s*/, ''), sourceSurface: 'connectome', sourceLabel: 'Connec.to.me · ' + r.title + ' · IRL prompt', topic: tp ? tp.category : '' });
       }
       else if (r && (a = b.getAttribute('data-cx-voice'))) {
-        var m = app.arr(s.roomMessages[r.id]).filter(function (x) { return x.id === a; })[0]; if (m) speakMsg(app, r, m);
+        var m = app.arr(s.roomMessages[r.id]).filter(function (x) { return x.id === a; })[0]; if (m) { bumpFire(0.3, 6); speakMsg(app, r, m); }
       }
       else if (r && (a = b.getAttribute('data-cx-clip'))) {
         var m2 = app.arr(s.roomMessages[r.id]).filter(function (x) { return x.id === a; })[0]; if (!m2) return;
         var tp2 = app.findTopic(r.linkedTopicId);
+        s.roomClipped = s.roomClipped || {};
+        var cl = s.roomClipped[r.id] = s.roomClipped[r.id] || [];
+        if (cl.indexOf(m2.id) === -1) cl.push(m2.id);
         app.addDraft({ type: 'statement', text: (m2.author === 'You' ? '' : '“' + m2.text + '” — ' + m2.author + ', in ' + r.title + '. My take: ') || m2.text, creditedPerson: m2.author === 'You' ? '' : m2.author, sourceSurface: 'connectome', sourceLabel: 'Connec.to.me · ' + r.title + ' · ' + m2.author + ' @ ' + m2.time, topic: tp2 ? tp2.category : '' });
       }
     });
@@ -4486,6 +5044,12 @@ button.room-card { cursor: pointer; width: 100%; }
     activeRoomId: null,
     gatedFocusRoomId: null,
     roomMode: 'ai-text',
+    roomView: 'classic',          // "classic" (IRC/AOL log + bonfire) | "cards" (original feed)
+    bonfireMode: 'presence',      // "presence" | "rng"
+    lensesOpen: false,            // 4 Lenses of Locality widget expanded
+    guidesOptIn: false,           // Same-Starting-Point guides: OFF every load (ritual, not compulsion)
+    guideIntros: {},              // { [guideId]: true } mutual-intro requests (wait for their opt-in)
+    roomClipped: {},              // { [roomId]: messageId[] } clipped to FourThought drafts
     roomMessages: roomMessages,
     reviewerDrawerOpen: false,
     reviewerNotes: savedNotes,
