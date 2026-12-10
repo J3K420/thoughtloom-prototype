@@ -425,6 +425,8 @@ button.oracle-card, .oracle-card[role="button"] { cursor: pointer; font: inherit
     repeating-linear-gradient(-45deg, color-mix(in srgb, var(--brand) 13%, transparent) 0 1px, transparent 1px 11px),
     var(--surface-sunken); }
 .oracle-card-art.oracle-card-back { background: transparent; color: var(--verity-true-text); }
+.oracle-card.is-back .oracle-card-art { flex: 1 1 0; min-height: 0; aspect-ratio: auto; } /* art shrinks so the caption always fits inside the card */
+.oracle-card.is-back .oracle-back-caption { flex: 0 0 auto; margin: 0; text-align: center; text-wrap: balance; }
 .oracle-prompt { font-family: var(--font-display); font-size: 1rem; color: var(--text); }
 .oracle-card:not(.is-drawn):hover { transform: translateY(-4px) rotateX(3deg) rotateY(-4deg); }
 /* Metallic sheen: sweeps once on draw, again on hover. */
@@ -961,6 +963,8 @@ button.room-card { cursor: pointer; width: 100%; }
 .fire-legend { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; white-space: nowrap; }
 .lg-live { width: 14px; border-top: 2px solid var(--brand); }
 .lg-ghost { width: 14px; border-top: 2px dashed var(--text-muted); }
+.lg-glow { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, rgba(79, 70, 229, 0.9), rgba(67, 56, 202, 0) 72%); }
+.fire-roster + .fire-zen { margin-top: 4px; }
 .fire-n { font-size: 0.72rem; white-space: nowrap; }
 .fire-fine { font-size: 0.74rem; font-style: italic; }
 .fire-zen { justify-self: start; }
@@ -1689,7 +1693,8 @@ input[type="time"]:focus-visible { outline: 2px solid var(--focus); outline-offs
 .grounding-bottom > * { min-width: 0; }
 .grounding-bottom .meditation-timer > * { max-width: 720px; }
 .grounding-bottom .meditation-timer .med-transcript, .grounding-bottom .meditation-timer .gr-details { width: 100%; }
-.med-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; width: 100%; text-align: left; }
+.med-controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(96px, 0.65fr) minmax(0, 1.1fr); gap: 10px 14px; width: 100%; text-align: left; }
+.med-field-duration select { padding-right: 8px; }
 .med-field { display: flex; flex-direction: column; gap: 4px; margin: 0; min-width: 0; }
 .med-field .panel-sub { margin: 0; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .med-field select { min-height: 42px; padding: 8px 12px; }
@@ -2061,6 +2066,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .ms-add { padding: 14px 18px; }
 .ms-add-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .ms-add-row .panel-sub { margin: 0; }
+.ms-add-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .ms-add-title { margin: 0 0 2px; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
 .ms-add-form { display: grid; gap: 10px; max-width: 640px; min-width: 0; }
 .ms-add-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -4475,7 +4481,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         '<div class="oracle-card-art oracle-card-back"><svg viewBox="0 0 240 320" role="img" aria-label="Oracle card back"><rect x="8" y="8" width="224" height="304" rx="18" fill="none" stroke="currentColor" stroke-opacity=".5"/>' +
         '<circle cx="120" cy="160" r="54" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="120" cy="160" r="30" fill="none" stroke="currentColor" stroke-opacity=".35"/>' +
         '<path d="M120 96v128M56 160h128M75 115l90 90M165 115l-90 90" stroke="currentColor" stroke-opacity=".25"/></svg></div>' +
-        '<p class="panel-sub">' + (decks.length ? 'Face down. Your exact words + today’s seed choose the card — no feed, no algorithmic nudge.' : 'The oracle deck file did not load, so there is nothing to draw.') + '</p></div>';
+        '<p class="panel-sub oracle-back-caption">' + (decks.length ? 'Face down. Your exact words + today’s seed choose the card.' : 'The oracle deck file did not load, so there is nothing to draw.') + '</p></div>';
     }
 
     var reflect = pull && card ? '<div class="gr-reflect">' +
@@ -4507,12 +4513,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var medControls = '<div class="med-controls">' +
       '<label class="med-field"><span class="panel-sub">Practice</span><select id="med-mode"' + (m.running ? ' disabled' : '') + '>' +
         meds(app).map(function (x) { return medOpt(x.id, x.title + (x.mode === 'guided' ? ' (Guided)' : ''), med ? med.id : ''); }).join('') + '</select></label>' +
-      '<label class="med-field"><span class="panel-sub">Duration</span><select id="med-duration"' + (m.running || m.started ? ' disabled' : '') + '>' +
+      '<label class="med-field med-field-duration"><span class="panel-sub">Duration</span><select id="med-duration"' + (m.running || m.started ? ' disabled' : '') + '>' +
         DURATIONS.map(function (d) { return medOpt(d, d + ' min', m.minutes); }).join('') + '</select></label>' +
-      (med && med.mode === 'ambient' ? '<label class="med-field"><span class="panel-sub">Soundscape</span><select id="med-sound"' + (m.running ? ' disabled' : '') + '>' +
-        medOpt('fifths', '432 Hz warm fifths', m.sound) + medOpt('rain', 'Soft rain / breath', m.sound) + '</select></label>' : '') +
       '<label class="med-field"><span class="panel-sub">Breath pattern</span><select id="med-breath"' + (m.running ? ' disabled' : '') + '>' +
         BREATH_PATTERNS.map(function (b) { return medOpt(b[0], b[1], bpat); }).join('') + '</select></label>' +
+      (med && med.mode === 'ambient' ? '<label class="med-field"><span class="panel-sub">Soundscape</span><select id="med-sound"' + (m.running ? ' disabled' : '') + '>' +
+        medOpt('fifths', '432 Hz warm fifths', m.sound) + medOpt('rain', 'Soft rain / breath', m.sound) + '</select></label>' : '') +
       '</div>' +
       (bpat === 'ascending' ? '<p class="panel-sub med-breath-help">Six cycles that lengthen by a second each: Inhale 4 → Hold 4 → Exhale 5 → Hold 4, up to Inhale 9 → Hold 9 → Exhale 10 → Hold 9 (about 2 min 42 s). Then simply breathe normally.</p>' : '');
     var modeExtra = '';
@@ -5325,7 +5331,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   var speakingMsgId = null;
   var replyTurn = 0;
   var fire = { raf: 0, canvas: null, ctx: null, mode: 'presence', energy: 0.3, embers: [], spawnAcc: 0, pendingBurst: 0, t: 0, last: 0, w: 0, h: 0, seats: 5, colors: null, reduced: false,
-    walk: { live: new Array(48).fill(0), ghost: new Array(48).fill(0) }, rngAcc: 0, trials: 0, nAt: 0, warmed: false };
+    walk: { live: new Array(48).fill(0), ghost: new Array(48).fill(0) }, dev: 0, devForce: null, rngAcc: 0, trials: 0, nAt: 0, warmed: false };
   var zenOn = false, zenToken = 0;
   var pendingTyper = null; // { roomId, name } while a simulated reply is being 'typed'
   var typeBumpAt = 0;
@@ -6865,19 +6871,19 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       return '<li class="hue-' + esc(p.hue || 'violet') + (speaking ? ' is-speaking' : '') + '"><span class="presence-dot" aria-hidden="true"></span><span class="roster-name">' + esc(p.name) + '</span><span class="roster-mode">' + esc(speaking ? 'speaking' : (MODE_LABEL[p.mode] || p.mode)) + '</span></li>';
     }).join('') + '<li class="is-you"><span class="presence-dot" aria-hidden="true"></span><span class="roster-name">You</span><span class="roster-mode">' + esc(MODE_LABEL[s.roomMode]) + '</span></li>';
     var caption = rng
-      ? '<p class="fire-caption is-rng"><strong>Experimental hardware RNG · chance baseline shown · not a chat grade</strong><br>' +
-        '<span class="fire-legend"><span class="lg-live" aria-hidden="true"></span>RNG walk</span> <span class="fire-legend"><span class="lg-ghost" aria-hidden="true"></span>/dev/random ghost baseline</span> ' +
+      ? '<p class="fire-caption is-rng"><strong>Experimental hardware RNG · chance baseline shown</strong><br>' +
+        '<span class="fire-legend"><span class="lg-live" aria-hidden="true"></span>RNG walk</span> <span class="fire-legend"><span class="lg-ghost" aria-hidden="true"></span>/dev/random ghost baseline</span> <span class="fire-legend"><span class="lg-glow" aria-hidden="true"></span>indigo glow = gap between them</span> ' +
         '<span class="mono fire-n" id="cx-rng-n">n = ' + fire.trials.toLocaleString() + ' bits each</span><br>' +
         '<span class="fire-fine">Simulated with the browser’s crypto RNG in this prototype — both rings are chance.</span></p>'
-      : '<p class="fire-caption">Embers brighten when someone speaks or types and settle when the room goes quiet. Presence only — never a score.</p>';
+      : '<p class="fire-caption">Embers brighten when someone speaks or types and settle when the room goes quiet.</p>';
     return '<aside class="fire-panel" aria-label="Around the fire">' +
       '<div class="fire-head"><h3 class="panel-title">Around the fire</h3><div class="seg" role="group" aria-label="Bonfire mode">' + seg + '</div></div>' +
-      '<div class="fire-stage' + (rng ? ' is-rng' : '') + '"><canvas id="cx-fire" class="fire-canvas" role="img" aria-label="' + (rng ? 'Experimental random-walk ring beside a dashed grey chance-baseline ring' : 'Digital bonfire: embers that brighten with conversation') + '"></canvas></div>' +
-      zenAudioHtml() +
+      '<div class="fire-stage' + (rng ? ' is-rng' : '') + '"><canvas id="cx-fire" class="fire-canvas" role="img" aria-label="' + (rng ? 'Experimental random-walk ring overlaid on a dashed grey chance-baseline ring, with an indigo center glow that brightens as the two diverge' : 'Digital bonfire: embers that brighten with conversation') + '"></canvas></div>' +
       caption +
-      '<p class="fire-silence" title="Sitting in silence around the fire"><span class="fire-silence-dot" aria-hidden="true"></span><span class="fire-silence-text">' + esc(silenceText(r)) + '</span></p>' +
+      '<div class="roster-head mono">Who’s around the fire</div><ul class="fire-roster">' + roster + '</ul>' +
       '<button type="button" class="btn btn-sm btn-ghost fire-zen" data-cx-zen="1" aria-pressed="' + zenOn + '">' + esc(zenLabel(r)) + '</button>' +
-      '<div class="roster-head mono">Who’s around the fire</div><ul class="fire-roster">' + roster + '</ul></aside>';
+      '<p class="fire-silence" title="Sitting in silence around the fire"><span class="fire-silence-dot" aria-hidden="true"></span><span class="fire-silence-text">' + esc(silenceText(r)) + '</span></p>' +
+      zenAudioHtml() + '</aside>';
   }
 
   function roomHtml(app, r) {
@@ -7264,6 +7270,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
   /* ---- Digital Bonfire: one canvas loop at most; state survives re-renders, the loop never does ---- */
   var RNG_POINTS = 48;
+  var RNG_CHANCE_RMS = Math.sqrt(2 / (1 - 0.97 * 0.97)); // expected RMS gap of two independent 0.97-decay ±1 walks
   function prefersReducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
   function rngBits(n) {
     var out = new Uint8Array(n);
@@ -7303,6 +7310,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       for (var i = 0; i < RNG_POINTS; i++) walk[i] = walk[i] * 0.97 + ((bits[i] & 1) ? 1 : -1);
     });
     fire.trials += RNG_POINTS;
+    // RMS radial gap between the two rings, measured against what pure chance gives (~5.8 walk units),
+    // so the glow rests near zero and only swells when the walks drift apart more than chance; eased so it breathes.
+    var L = fire.walk.live, G = fire.walk.ghost, ss = 0;
+    for (var k = 0; k < RNG_POINTS; k++) ss += (L[k] - G[k]) * (L[k] - G[k]);
+    var target = fire.devForce !== null ? fire.devForce : Math.max(0, Math.min(1, (Math.sqrt(ss / RNG_POINTS) - RNG_CHANCE_RMS) / 2.4));
+    fire.dev += (target - fire.dev) * (fire.devForce !== null ? 1 : 0.15);
   }
   function stepFire(dt) {
     fire.t += dt;
@@ -7375,31 +7388,39 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     ctx.globalAlpha = 1;
   }
   function drawRng(ctx, w, h, C) {
-    var r = Math.min(w * 0.18, h * 0.3), cy = h * 0.5;
-    [['live', w * 0.28], ['ghost', w * 0.72]].forEach(function (pair) {
-      var k = pair[0], cx = pair[1], walk = fire.walk[k], pts = [];
+    // Both rings share one center so the live walk reads directly against the chance baseline.
+    var cx = w / 2, cy = h / 2, r = Math.min(w * 0.3, h * 0.34), D = Math.max(0, Math.min(1, fire.dev));
+    function ring(k) {
+      var walk = fire.walk[k], pts = [];
       for (var i = 0; i < RNG_POINTS; i++) {
         var a = (i / RNG_POINTS) * Math.PI * 2 - Math.PI / 2, rad = r * (1 + 0.035 * walk[i]);
         pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
       }
-      // reference circle (pure chance expectation)
-      ctx.globalAlpha = 0.35; ctx.strokeStyle = C.seat; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-      if (k === 'ghost') {
-        ctx.globalAlpha = 0.85; ctx.strokeStyle = C.ghost; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
-        ctx.beginPath(); pts.forEach(function (p, j) { if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke();
-      } else {
-        ctx.setLineDash([]);
-        ctx.globalAlpha = 0.45; ctx.strokeStyle = C.brand; ctx.lineWidth = 1.2;
-        ctx.beginPath(); pts.forEach(function (p, j) { if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.stroke();
-        pts.forEach(function (p, j) {
-          ctx.globalAlpha = 0.9; ctx.fillStyle = j % 3 === 0 ? C.iris : j % 3 === 1 ? C.brand : C.sage;
-          ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-      ctx.setLineDash([]);
+      return pts;
+    }
+    function path(pts) { ctx.beginPath(); pts.forEach(function (p, j) { if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); }
+    // deep indigo center glow: barely there near baseline, fuller as the rings diverge (not a Verity/Valence hue)
+    var a0 = (C.light ? 0.07 : 0.09) + D * (C.light ? 0.5 : 0.62), gr = r * (0.55 + 0.45 * D);
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, gr);
+    g.addColorStop(0, 'rgba(79, 70, 229, ' + a0.toFixed(3) + ')');
+    g.addColorStop(0.55, 'rgba(67, 56, 202, ' + (a0 * 0.45).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(67, 56, 202, 0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, gr, 0, Math.PI * 2); ctx.fill();
+    // reference circle (pure chance expectation)
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = C.seat; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    // /dev/random ghost baseline: dashed grey
+    ctx.globalAlpha = 0.85; ctx.strokeStyle = C.ghost; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+    path(ring('ghost')); ctx.stroke();
+    // live RNG walk on top
+    var live = ring('live');
+    ctx.setLineDash([]); ctx.globalAlpha = 0.55; ctx.strokeStyle = C.brand; ctx.lineWidth = 1.3;
+    path(live); ctx.stroke();
+    live.forEach(function (p, j) {
+      ctx.globalAlpha = 0.9; ctx.fillStyle = j % 3 === 0 ? C.iris : j % 3 === 1 ? C.brand : C.sage;
+      ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, Math.PI * 2); ctx.fill();
     });
-    ctx.globalAlpha = 1;
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
     var n = document.getElementById('cx-rng-n');
     if (n && fire.t - fire.nAt > 0.5) { fire.nAt = fire.t; n.textContent = 'n = ' + fire.trials.toLocaleString() + ' bits each'; }
   }
@@ -7574,7 +7595,14 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   window.CognicistDay = {
     renderSpeakers: renderSpeakers, renderFourThought: renderFourThought, renderConnectome: renderConnectome,
     // Table mic + Zen hooks (pure helpers for the audit; the UI calls the same functions)
-    offerNextMic: offerNextMic, _pickWeightedSpark: pickWeightedSpark, testMicWeight: testMicWeight, _zenAudioState: zenAudioState
+    offerNextMic: offerNextMic, _pickWeightedSpark: pickWeightedSpark, testMicWeight: testMicWeight, _zenAudioState: zenAudioState,
+    // RNG glow hook for the audit: pin the ring gap (0..1) or pass null to return to the live walk; redraws once.
+    _rngDev: function (v) {
+      fire.devForce = v === null || v === undefined ? null : Math.max(0, Math.min(1, Number(v) || 0));
+      if (fire.devForce !== null) fire.dev = fire.devForce;
+      if (fire.ctx && fire.canvas && fire.canvas.isConnected) drawFire();
+      return fire.dev;
+    }
   };
 })();
 
@@ -8456,9 +8484,353 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
 </script>
 <script>
+/* ---- src/room-photos.js ---- */
+/* Generated by tools/import_room_photos.py from dpax's public Drive folder. Do not edit by hand.
+ * Default My Space room photos; files live in dist/rooms/ beside the HTML. */
+window.COGNICIST_ROOM_PHOTOS = [
+ {
+  "id": "room-01",
+  "name": "Garden Cloister",
+  "image": "rooms/room-01.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-02",
+  "name": "Cloister Walk",
+  "image": "rooms/room-02.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-03",
+  "name": "Sunlit Cloister",
+  "image": "rooms/room-03.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-04",
+  "name": "Hammock Grove",
+  "image": "rooms/room-04.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-05",
+  "name": "Stillwater Zendo",
+  "image": "rooms/room-05.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-06",
+  "name": "Breath Room",
+  "image": "rooms/room-06.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-07",
+  "name": "Lotus Hall",
+  "image": "rooms/room-07.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-08",
+  "name": "Cushion Circle",
+  "image": "rooms/room-08.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-09",
+  "name": "Quiet Mind Room",
+  "image": "rooms/room-09.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-10",
+  "name": "Incense Alcove",
+  "image": "rooms/room-10.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-11",
+  "name": "Pebble Zendo",
+  "image": "rooms/room-11.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-12",
+  "name": "Dawn Sit Room",
+  "image": "rooms/room-12.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-13",
+  "name": "Silent Garden Hall",
+  "image": "rooms/room-13.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-14",
+  "name": "Fern Hall",
+  "image": "rooms/room-14.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-15",
+  "name": "Canopy Hall",
+  "image": "rooms/room-15.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-16",
+  "name": "Stone Atrium",
+  "image": "rooms/room-16.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-17",
+  "name": "Moss Lounge",
+  "image": "rooms/room-17.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-18",
+  "name": "Vine Courtyard",
+  "image": "rooms/room-18.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-19",
+  "name": "Rain Garden Room",
+  "image": "rooms/room-19.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-20",
+  "name": "Palm Terrace",
+  "image": "rooms/room-20.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-21",
+  "name": "Orchid Alcove",
+  "image": "rooms/room-21.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-22",
+  "name": "Banyan Hall",
+  "image": "rooms/room-22.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-23",
+  "name": "Cloud Forest Den",
+  "image": "rooms/room-23.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-24",
+  "name": "Lantern Grove",
+  "image": "rooms/room-24.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-25",
+  "name": "Monstera Nook",
+  "image": "rooms/room-25.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-26",
+  "name": "Tidepool Terrace",
+  "image": "rooms/room-26.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-27",
+  "name": "Sunwell Cloister",
+  "image": "rooms/room-27.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-28",
+  "name": "Quiet Canopy",
+  "image": "rooms/room-28.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-29",
+  "name": "Liana Loft",
+  "image": "rooms/room-29.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-30",
+  "name": "Green Chapel",
+  "image": "rooms/room-30.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-31",
+  "name": "Dewdrop Den",
+  "image": "rooms/room-31.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-32",
+  "name": "Wild Ginger Room",
+  "image": "rooms/room-32.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-33",
+  "name": "Rootwood Lounge",
+  "image": "rooms/room-33.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-34",
+  "name": "Kapok Court",
+  "image": "rooms/room-34.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-35",
+  "name": "Bromeliad Bay",
+  "image": "rooms/room-35.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-36",
+  "name": "Riverstone Room",
+  "image": "rooms/room-36.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-37",
+  "name": "Shade House",
+  "image": "rooms/room-37.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-38",
+  "name": "Mist Garden",
+  "image": "rooms/room-38.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-39",
+  "name": "Bamboo Hall",
+  "image": "rooms/room-39.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-40",
+  "name": "Firefly Porch",
+  "image": "rooms/room-40.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-41",
+  "name": "Cedar & Fern Room",
+  "image": "rooms/room-41.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-42",
+  "name": "Hidden Spring",
+  "image": "rooms/room-42.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-43",
+  "name": "Leafspill Studio",
+  "image": "rooms/room-43.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-44",
+  "name": "Overgrown Atrium",
+  "image": "rooms/room-44.webp",
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "id": "room-45",
+  "name": "Heron Room",
+  "image": "rooms/room-45.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-46",
+  "name": "Mossy Hollow",
+  "image": "rooms/room-46.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-47",
+  "name": "Sun-Dapple Lounge",
+  "image": "rooms/room-47.webp",
+  "w": 1100,
+  "h": 1100
+ },
+ {
+  "id": "room-48",
+  "name": "Hollow Grove",
+  "image": "rooms/room-48.webp",
+  "w": 1100,
+  "h": 1100
+ }
+];
+
+</script>
+<script>
 /* ---- src/surfaces-myspace.js ---- */
-/* Cognicist prototype · My Space (Round 3 · Wave 3D)
- * A room carousel (starter illustrations + the owner's own photos), tap-anywhere favorite-media pins,
+/* Cognicist prototype · My Space (Round 3 · Wave 3D; Round 4: default room photos)
+ * A room carousel (3 random default photos from window.COGNICIST_ROOM_PHOTOS, illustrated fallback, + the owner's own photos), tap-anywhere favorite-media pins,
  * and a shared Chalkboard that is always the last stop. Everything lives in localStorage['cognicist_myspace_v1'].
  * Owner mode edits everything; Visitor preview can only read pins and add new chalk strokes.
  */
@@ -8652,7 +9024,21 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   }
   function svgUri(svg) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
   var ART_CACHE = {};
+  /* ---------- default room photos (window.COGNICIST_ROOM_PHOTOS, files in dist/rooms/) ---------- */
+  function poolList() {
+    var a = window.COGNICIST_ROOM_PHOTOS;
+    return Array.isArray(a) ? a.filter(function (p) { return p && typeof p.id === 'string' && typeof p.image === 'string' && /^rooms\/[a-z0-9-]+\.webp$/i.test(p.image); }) : [];
+  }
+  function poolPhoto(pid) { var a = poolList(); for (var i = 0; i < a.length; i++) if (a[i].id === pid) return a[i]; return null; }
+  // Fisher-Yates: n unique photos, preferring ones not in `avoid` (ids).
+  function pickPool(n, avoid) {
+    var a = poolList(), fresh = [], used = [];
+    a.forEach(function (p) { (avoid && avoid.indexOf(p.id) !== -1 ? used : fresh).push(p); });
+    function shuffle(x) { for (var i = x.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
+    return shuffle(fresh).concat(shuffle(used)).slice(0, n);
+  }
   function roomSrc(room) {
+    if (room.art === 'pool') { var pp = poolPhoto(room.pid); if (pp) return pp.image; }
     if (room.art === 'reading') return ART_CACHE.reading || (ART_CACHE.reading = svgUri(SVG_READING));
     if (room.art === 'garden') return ART_CACHE.garden || (ART_CACHE.garden = svgUri(SVG_GARDEN));
     if (room.art === 'photo') { var p = safePhoto(room.src); if (p) return p; }
@@ -8662,6 +9048,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     if (room.art === 'reading') return 'Illustrated reading nook: a bookshelf and record shelf, a warm floor lamp, rain on the window, an armchair and a cup of tea.';
     if (room.art === 'garden') return 'Illustrated garden studio: a wooden workbench with a sketchpad, seed jars, a potted fern and a little radio below a bright window.';
     if (room.art === 'photo') return 'Your photo of ' + room.name + '.';
+    if (room.art === 'pool' && poolPhoto(room.pid)) return 'Starter room photo: ' + room.name + ', a lush garden sanctuary.';
     return 'A blank tinted room called ' + room.name + '.';
   }
 
@@ -8682,8 +9069,23 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     return [{ c: '#a8e6cf', w: 'chalk', by: 'owner', pts: outline }, { c: '#a8e6cf', w: 'fine', by: 'owner', pts: rib }, stem]
       .concat(veins).concat([{ c: '#f3f6ee', w: 'fine', by: 'owner', pts: swirl }]);
   }
+  // Starter pins for the three random photo rooms (2 each, spread so the tags never collide).
+  var POOL_PINS = [
+    [{ id: 'pin-sweetgrass', x: 28, y: 62, name: 'Braiding Sweetgrass', url: 'https://milkweed.org/book/braiding-sweetgrass', kind: 'book', note: 'Robin Wall Kimmerer · the reciprocity chapter.' },
+     { id: 'pin-pattern', x: 72, y: 34, name: 'A Pattern Language', url: 'https://www.patternlanguage.com/', kind: 'book', note: 'Alexander et al. · pattern 179, alcoves.' }],
+    [{ id: 'pin-mossline', x: 64, y: 30, name: 'Mossline Evening Ambient Mix', url: '', kind: 'music', note: 'The rainy-night record for winding down.' },
+     { id: 'pin-cascadia', x: 34, y: 66, name: 'Cascadia Permaculture Field Guide', url: '', kind: 'book', note: 'Seed-saving notes for next spring.' }],
+    [{ id: 'pin-civic', x: 30, y: 38, name: 'Calm Civic Tech Essay', url: '', kind: 'essay', note: 'Sketching a slower kind of civic software.' },
+     { id: 'pin-birdsong', x: 70, y: 64, name: 'Dawn Chorus Field Recording', url: '', kind: 'music', note: 'Twelve minutes of birdsong for slow mornings.' }]
+  ];
+  function poolRoom(photo, i) {
+    return { id: 'room-pool-' + photo.id + '-' + Date.now().toString(36) + i, name: String(photo.name || 'Garden Room').slice(0, 40), art: 'pool', pid: photo.id,
+      pins: (POOL_PINS[i] || []).map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; return q; }) };
+  }
   function seedModel() {
-    return {
+    var picks = pickPool(3);
+    if (picks.length) return { v: 1, viewer: 'owner', active: 0, rooms: picks.map(poolRoom), chalk: { strokes: seedStrokes() }, _seeded: true };
+    return { // fallback when no default photos shipped: the illustrated starter rooms
       v: 1, viewer: 'owner', active: 0,
       rooms: [
         { id: 'room-reading-nook', name: 'Reading Nook', art: 'reading', pins: [
@@ -8711,7 +9113,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       var m = JSON.parse(raw);
       if (!m || m.v !== 1 || !Array.isArray(m.rooms) || !m.rooms.length) return seedModel();
       m.rooms = m.rooms.filter(function (r) { return r && typeof r.id === 'string' && typeof r.name === 'string'; }).map(function (r) {
-        return { id: r.id, name: r.name.slice(0, 40) || 'Room', art: /^(reading|garden|photo|blank)$/.test(r.art) ? r.art : 'blank', tint: r.tint, src: r.art === 'photo' ? safePhoto(r.src) : undefined,
+        return { id: r.id, name: r.name.slice(0, 40) || 'Room', art: /^(reading|garden|photo|blank|pool)$/.test(r.art) ? r.art : 'blank', tint: r.tint, src: r.art === 'photo' ? safePhoto(r.src) : undefined,
+          pid: r.art === 'pool' && typeof r.pid === 'string' ? r.pid : undefined,
           pins: (Array.isArray(r.pins) ? r.pins : []).filter(validPin).map(function (p) {
             return { id: p.id, x: clampN(p.x, 0, 100), y: clampN(p.y, 0, 100), name: String(p.name).slice(0, 80), url: safeHref(p.url), kind: KINDS.some(function (k) { return k[0] === p.kind; }) ? p.kind : 'link', note: String(p.note || '').slice(0, 140) };
           }) };
@@ -8904,7 +9307,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     if (!ui.adding) {
       return '<section class="panel ms-add" aria-label="Add a room"><div class="ms-add-row"><div><h3 class="ms-add-title">Add a room</h3>' +
         '<p class="panel-sub">Upload a photo of a place you love, or start a blank tinted room.</p></div>' +
-        '<button type="button" class="btn btn-primary" id="ms-add" data-ms="add">+ Add room</button></div></section>';
+        '<div class="ms-add-btns">' + (poolList().length ? '<button type="button" class="btn btn-ghost" id="ms-shuffle" data-ms="shuffle" title="Swap your starter rooms for 3 other random photos">⤮ Shuffle starter rooms</button>' : '') +
+        '<button type="button" class="btn btn-primary" id="ms-add" data-ms="add">+ Add room</button></div></div></section>';
     }
     return '<section class="panel ms-add" aria-label="Add a room"><form class="ms-add-form" id="ms-add-form" data-ms-form="add" novalidate>' +
       '<h3 class="ms-add-title">New room</h3>' +
@@ -9048,6 +9452,27 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     return downscale(file).then(function (r) { return addRoom({ src: r.src }) ? r : null; }, function (e) {
       ui.busy = false; ui.addErr = e.message || 'That photo could not be read.'; paint(); return null;
     });
+  }
+
+  // Re-roll the starter rooms (default photos or the old illustrations) to 3 new random photos.
+  // Pins and any name the owner chose stay; only default names follow the new photo.
+  function shuffleStarters() {
+    if (!isOwner() || !poolList().length) return;
+    var before = JSON.stringify(M.rooms), prevIdx = ui.idx;
+    var starters = [], current = [];
+    M.rooms.forEach(function (r, i) { if (/^(pool|reading|garden)$/.test(r.art)) { starters.push(i); if (r.art === 'pool') current.push(r.pid); } });
+    var picks = pickPool(3, current);
+    picks.forEach(function (ph, j) {
+      if (j < starters.length) {
+        var r = M.rooms[starters[j]], old = r.art === 'pool' ? poolPhoto(r.pid) : null;
+        var defaultName = (old && r.name === old.name) || (r.art === 'reading' && r.name === 'Reading Nook') || (r.art === 'garden' && r.name === 'Garden Studio');
+        r.art = 'pool'; r.pid = ph.id; if (defaultName) r.name = String(ph.name).slice(0, 40);
+      } else M.rooms.splice(starters.length ? starters[starters.length - 1] + 1 + (j - starters.length) : M.rooms.length, 0, poolRoom(ph, j));
+    });
+    resetTransient();
+    if (!saveOrWarn(function () { M.rooms = JSON.parse(before); }, 'This browser’s storage is full, so the shuffle could not be kept.')) { paint('ms-shuffle'); return; }
+    paint('ms-shuffle');
+    toast('Starter rooms shuffled', 'Undo', function () { M.rooms = JSON.parse(before); ui.idx = Math.min(prevIdx, M.rooms.length); resetTransient(); save(); paint(); });
   }
 
   /* ---------- chalkboard drawing ---------- */
@@ -9211,6 +9636,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     else if (k === 'delete') { ui.confirmDel = true; paint('ms-delete-yes'); }
     else if (k === 'delete-no') { ui.confirmDel = false; paint('ms-delete'); }
     else if (k === 'delete-yes') deleteRoom();
+    else if (k === 'shuffle') shuffleStarters();
     else if (k === 'add') { ui.adding = true; ui.addErr = ''; paint('ms-add-name'); }
     else if (k === 'add-cancel') { ui.adding = false; ui.addName = ''; ui.addErr = ''; ui.busy = false; paint('ms-add'); }
     else if (k === 'color') { ui.color = b.getAttribute('data-c'); ui.eraser = false; paint(); }
@@ -9265,7 +9691,11 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
   function renderMySpace(c, app) {
     A = app; C = c;
-    if (!M) { M = load(); ui.idx = clampN(M.active, 0, M.rooms.length) | 0; }
+    if (!M) {
+      M = load();
+      if (M._seeded) { delete M._seeded; save(); } // keep this visitor's random 3 across reloads
+      ui.idx = clampN(M.active, 0, M.rooms.length) | 0;
+    }
     if (ui.idx > M.rooms.length) ui.idx = M.rooms.length;
     c.innerHTML = html();
     var root = c.querySelector('.ms-root');
