@@ -1340,6 +1340,59 @@ body.cx-zen .fire-silence { color: var(--text); }
 .q-ms-form .q-form-error { grid-column: 1 / -1; }
 .gantt-ms-detail .q-badge { --tone: var(--text-soft); --tone-text: var(--text); }
 
+/* Round 5 · Wave 5C: date range filter, Hide + Hidden bar, card reorder tools, tap-to-add on Eras / Sagas, ◆ label popover */
+.q-datefilter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; min-width: 0; }
+.q-df-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.q-df-field input { min-height: 40px; width: 150px; max-width: 100%; padding: 6px 10px; font: inherit; font-size: 0.86rem; letter-spacing: 0; text-transform: none; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-pill); }
+.q-datefilter.is-filtered .q-df-field input { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.q-df-field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.q-df-clear { min-height: 40px; }
+.q-card-head .q-card-tools { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+.q-card-grip { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 32px; color: var(--text-muted); cursor: grab; font-size: 0.9rem; user-select: none; -webkit-user-drag: element; }
+.q-card-grip:hover { color: var(--text); }
+.q-hide { min-height: 32px; padding: 4px 10px; font-size: 0.78rem; }
+@media (hover: hover) { .q-card-tools { opacity: 0.6; transition: opacity 140ms var(--ease); } .q-card-head:hover .q-card-tools, .q-card-tools:focus-within { opacity: 1; } }
+.quest-card.is-card-dragging { opacity: 0.5; }
+.quest-card.is-cdrop-before { box-shadow: 0 -3px 0 0 var(--brand); }
+.quest-card.is-cdrop-after { box-shadow: 0 3px 0 0 var(--brand); }
+.quest-card.is-flash { outline: 2px solid var(--brand); outline-offset: 3px; }
+.q-task.is-flash { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.quest-card.is-tappable > .q-card-head { cursor: pointer; }
+.q-title-btn { display: inline; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; overflow-wrap: anywhere; }
+.q-title-btn:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--tone) 70%, transparent); text-underline-offset: 3px; }
+.q-title-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.q-title-btn::after { content: ' +'; font-family: var(--font-mono); font-size: 0.7em; color: var(--text-muted); }
+.quest-card.is-adding > .q-title .q-title-btn::after { content: ' −'; }
+.q-addtask-inline { padding: 6px; margin: 4px 0 10px; border: 1px dashed color-mix(in srgb, var(--tone) 55%, var(--border)); border-radius: 10px; background: color-mix(in srgb, var(--tone) 6%, transparent); }
+.q-hidden-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; min-width: 0;
+  background: var(--surface-sunken); border: 1px dashed var(--border-strong); border-radius: var(--r-md);
+}
+.q-hidden-label { font-size: 0.76rem; font-weight: 600; color: var(--text-soft); }
+.q-hidden-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.q-unhide { max-width: 100%; min-height: 32px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; font: inherit; font-size: 0.8rem; color: var(--text); }
+.q-unhide:hover { border-color: var(--brand); }
+.q-unhide-kind { font-size: 0.64rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.q-all-hidden { margin: 0; }
+.q-gantt { position: relative; }
+.gantt-pop {
+  position: absolute; z-index: 40; width: 300px; max-width: calc(100% - 4px); padding: 12px 14px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--surface-raised); color: var(--text); border: 1px solid var(--border-strong); border-top: 3px solid var(--brand);
+  border-radius: var(--r-md); box-shadow: var(--shadow-2, var(--shadow-1)), 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+.gantt-pop[hidden] { display: none; }
+.gantt-pop-arrow { position: absolute; top: -9px; left: var(--arrow-x, 50%); width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); background: var(--brand); border-radius: 2px 0 0 0; }
+.gantt-pop-head { display: flex; align-items: center; gap: 6px; }
+.gantt-pop-type { --tone: var(--text-soft); --tone-text: var(--text); }
+.gantt-pop-type.is-task { --tone: var(--brand); --tone-text: var(--brand-light); }
+[data-theme="light"] .gantt-pop-type.is-task { --tone-text: var(--brand); }
+.gantt-pop-x { margin-left: auto; }
+.gantt-pop-title { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.gantt-pop-date { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.gantt-pop-link { margin: 0; font-size: 0.8rem; overflow-wrap: anywhere; }
+.gantt-pop-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
 @media (max-width: 900px) {
   .q-ms-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .q-ms-form .q-ms-title { grid-column: 1 / -1; }
@@ -1366,6 +1419,12 @@ body.cx-zen .fire-silence { color: var(--text); }
   .q-task > label { flex-basis: calc(100% - 60px); }
   .q-shared-list { grid-template-columns: minmax(0, 1fr); }
   .gantt-legend .gantt-key-note { display: none; }
+  .q-datefilter { width: 100%; }
+  .q-df-field { flex: 1 1 0; }
+  .q-df-field input { width: 100%; }
+  .q-df-clear { flex: 1 1 100%; }
+  .q-card-head .q-card-tools { width: 100%; justify-content: flex-end; margin-left: 0; }
+  .q-hidden-bar .q-unhide-all { margin-left: auto; }
 }
 
 /* Sky banner: live date + greeting, the true Moon phase and its question, the next lunar + solar events. */
@@ -1841,12 +1900,10 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .top-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
 [data-theme="light"] .top-tab { box-shadow: inset 0 -7px 9px -8px rgba(60, 40, 10, 0.22); }
 [data-theme="light"] .top-tab.is-active { box-shadow: 0 -3px 8px -4px rgba(60, 40, 10, 0.18); }
-.top-actions .top-settings { margin-bottom: 4px; }
 @media (max-width: 639px) {
   .top-actions { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
   .top-tabs { flex: 1 1 auto; padding: 0 2px; }
   .top-tab { padding-left: 10px; padding-right: 10px; font-size: 0.8rem; gap: 4px; }
-  .top-actions .top-settings { flex: 0 0 auto; padding-left: 10px; padding-right: 10px; }
 }
 
 /* Grounding: Inner state check-in prompt + one-row Draw / Today's seed */
@@ -1897,7 +1954,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 @media (max-width: 639px) {
   /* phone: Settings collapses to its gear so all three tabs stay fully visible */
   .top-settings-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .top-actions .top-settings { min-width: var(--tap); justify-content: center; }
+  .top-tabs .top-settings { min-width: var(--tap); justify-content: center; }
 }
 
 /* ============================================================ 16. Round 3 · Wave 3B — Sources / Format multi-select dropdowns, compact selects, connected thought batches */
@@ -1962,7 +2019,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .ms-lede { margin: 0; font-family: var(--font-display); font-size: 1.02rem; color: var(--text-soft); }
 .ms-viewer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
 .ms-viewer-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
-.ms-carousel { display: grid; gap: 12px; padding: 16px 18px 18px; }
+.ms-carousel { display: grid; gap: 12px; padding: 16px 18px 18px; overflow-x: clip; } /* clip: the swipe slide-in never widens the page */
 .ms-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-width: 0; }
 .ms-bar-title { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex: 1 1 200px; }
 .ms-room-title { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--text); overflow-wrap: anywhere; min-width: 0; }
@@ -1984,11 +2041,15 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .ms-stage { position: relative; min-width: 0; }
 .ms-photo {
   position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: var(--r-md);
-  background: var(--surface-sunken); border: 1px solid var(--border); box-shadow: var(--shadow-1); user-select: none; -webkit-user-select: none;
+  background: #000; border: 1px solid var(--border); box-shadow: var(--shadow-1); user-select: none; -webkit-user-select: none;
+  touch-action: pan-y; /* Wave 5B: horizontal finger swipes reach pointer events (rooms), vertical still scrolls the page */
 }
 .ms-photo.is-owner { cursor: crosshair; }
+.ms-photo.is-editing { cursor: grab; touch-action: none; outline: 2px dashed var(--brand-light); outline-offset: 3px; }
+.ms-photo.is-editing:active { cursor: grabbing; }
+.ms-photo.is-editing .ms-pin { pointer-events: none; opacity: 0.55; }
 .ms-photo:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.ms-img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ms-img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform-origin: 50% 50%; } /* inline size keeps the photo's own aspect (Wave 5B) */
 .ms-pin {
   position: absolute; width: 44px; height: 44px; margin: 0; padding: 0; transform: translate(-50%, -50%);
   display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; cursor: pointer; z-index: 2;
@@ -2038,9 +2099,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .ms-field .inline-select { display: flex; }
 .ms-req, .ms-opt { font-weight: 500; font-size: 0.74rem; color: var(--text-muted); margin-left: 4px; }
 /* nav + room chips */
-.ms-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-.ms-nav { flex: 0 0 auto; }
-.ms-hint { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+.ms-hint { margin: 0; min-width: 0; text-align: center; font-size: 0.82rem; color: var(--text-muted); overflow-wrap: anywhere; }
 .ms-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-width: 0; }
 .ms-chip {
   min-height: 36px; max-width: 100%; padding: 5px 13px; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
@@ -2103,7 +2162,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   .ms-tools { width: 100%; }
   .ms-tools .btn { flex: 1 1 auto; }
   .ms-form-grid { grid-template-columns: minmax(0, 1fr); }
-  .ms-hint { display: none; }
+  .ms-hint-extra { display: none; }
   .ms-chalk-owner { margin-left: 0; width: 100%; }
   .ms-chalk-owner .btn { flex: 1 1 auto; }
   .ms-board-frame { padding: 8px 8px 0; }
@@ -2130,6 +2189,157 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   .ms-body.is-chalk .ms-chalk-tools .seg { align-self: flex-start; }
 }
 @media (max-width: 639px) { .ms-pin-tag { display: none; } }
+/* Round 5 · Wave 5B — room photo editor, previous-photo reserve, hide list from visitors, swipe between rooms */
+.ms-board-frame { touch-action: pan-y; } /* the frame border is the Chalkboard's swipe strip; the canvas keeps touch-action: none */
+.ms-tools .btn.is-active, .ms-editor .btn.is-active { color: var(--on-brand); background: var(--brand); border-color: var(--brand); }
+.ms-editor { gap: 12px; }
+.ms-editor-note { margin: 0; font-size: 0.84rem; }
+.ms-slider label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ms-slider input[type="range"] { width: 100%; min-width: 0; min-height: 32px; accent-color: var(--brand); }
+.ms-out { font-size: 0.78rem; color: var(--text-soft); }
+.ms-editor-change { display: grid; gap: 8px; min-width: 0; padding-top: 10px; border-top: 1px dashed var(--border); }
+.ms-editor-sub { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--text-soft); }
+.ms-pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; max-height: 216px; overflow-y: auto; padding: 2px; min-width: 0; }
+.ms-pool-pick { display: block; aspect-ratio: 1; padding: 0; overflow: hidden; background: #000; border: 2px solid transparent; border-radius: var(--r-md); cursor: pointer; min-width: 0; }
+.ms-pool-pick img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ms-pool-pick:hover { border-color: var(--border-strong); }
+.ms-pool-pick.is-active { border-color: var(--brand); }
+.ms-pool-pick:focus-visible, .ms-prev-photo:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ms-prev-photo {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 8px; font: inherit; text-align: left; color: var(--text);
+  background: var(--surface-sunken); border: 1px dashed var(--border-strong); border-radius: var(--r-md); cursor: pointer;
+}
+.ms-prev-photo:hover { border-color: var(--brand); border-style: solid; }
+.ms-prev-thumb { flex: 0 0 auto; width: 88px; aspect-ratio: 16 / 10; overflow: hidden; background: #000; border-radius: 6px; }
+.ms-prev-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.ms-prev-text { display: grid; gap: 2px; min-width: 0; }
+.ms-prev-text strong { font-size: 0.86rem; }
+.ms-prev-text span { font-size: 0.8rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-pins-vis { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.ms-hidden-badge { color: var(--text-soft); border-style: solid; font-size: 0.74rem; }
+.ms-hide-toggle { min-height: 36px; padding: 5px 11px; }
+.ms-pins-discover { margin: 0; font-style: italic; }
+.ms-stage.is-enter-next { animation: ms-enter-next 260ms var(--ease) both; }
+.ms-stage.is-enter-prev { animation: ms-enter-prev 260ms var(--ease) both; }
+@keyframes ms-enter-next { from { opacity: 0.35; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes ms-enter-prev { from { opacity: 0.35; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ms-stage.is-enter-next, .ms-stage.is-enter-prev { animation: none; } }
+
+/* ============================================================ 22. Round 5 · Wave 5A — six connected top tabs, Settings pinned last */
+.top-actions { min-width: 0; max-width: 100%; }
+.top-tabs .top-icon { flex: 0 0 auto; width: 1.05em; height: 1.05em; }
+.top-tabs .top-settings { order: 999; } /* pinned last even if a future tab is appended after it in the DOM */
+.top-tabs .top-settings span[aria-hidden] { font-size: 1.05em; }
+@media (max-width: 1100px) {
+  .top-bar { flex-direction: column; align-items: stretch; }
+  .top-actions { width: 100%; }
+  /* tabs wrap onto a second row instead of scrolling out of sight; each row keeps its own folder base line */
+  .top-tabs { flex: 1 1 auto; flex-wrap: wrap; overflow: visible; row-gap: 6px; box-shadow: none; }
+  .top-tab, .top-tab.is-active, .top-tab[aria-current="page"] { margin-top: 0; padding-top: 9px; padding-bottom: 9px; border-bottom: 1px solid var(--border-strong); }
+  .top-tab.is-active, .top-tab[aria-current="page"] { border-bottom-color: var(--brand); }
+}
+@media (max-width: 639px) {
+  .top-tabs { gap: 4px; padding: 0; }
+  .top-tab { flex: 1 1 auto; justify-content: center; padding-left: 9px; padding-right: 9px; }
+  .top-tabs .top-settings { flex: 0 0 auto; }
+}
+
+/* Speakers In Focus · dual-channel mixer (Channel 1 radio + Channel 2 track) */
+.mixer-head { justify-content: space-between; align-items: baseline; }
+.mixer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.mixer-ch { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-sunken); }
+.mixer-ch.is-playing { border-color: color-mix(in srgb, var(--brand) 55%, var(--border)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent); }
+.mixer-kicker { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.mixer-name { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+.mixer-desc { margin: 0; }
+.mixer-meta { overflow-wrap: anywhere; }
+.mixer-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: auto; padding-top: 6px; }
+.mixer-play { min-width: 92px; }
+.mixer-vol { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 140px; min-width: 0; }
+.mixer-vol input[type="range"] { flex: 1 1 auto; min-width: 0; width: 100%; }
+.mixer-val { min-width: 4.2em; text-align: right; font-size: 0.8rem; color: var(--text-muted); }
+@media (max-width: 760px) { .mixer-grid { grid-template-columns: minmax(0, 1fr); } }
+.ambient-sep { flex: 0 0 1px; align-self: stretch; margin: 6px 2px; background: var(--border-strong); }
+@media (max-width: 639px) { .ambient-track-ch, .ambient-btn-label { display: none; } }
+
+/* Tonight's Livestream · retro CRT television (pure CSS cabinet + canvas broadcast) */
+.crt-section { --cab-hi: #5a3a22; --cab-lo: #2a170c; --cab-edge: #1a0d06; --deck: #20140c; --deck-text: #e9d2ae; --knob-hi: #4a4038; --knob-lo: #15110e; }
+[data-theme="light"] .crt-section { --cab-hi: #d9c49c; --cab-lo: #b39566; --cab-edge: #8a6d44; --deck: #cdb488; --deck-text: #3b2a16; --knob-hi: #f1e6d0; --knob-lo: #a8916c; }
+.crt-section { display: block; }
+.crt-section > .meta-row { justify-content: space-between; align-items: baseline; }
+.crt-tv { max-width: 860px; margin: 12px auto 4px; }
+.crt-cabinet { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 14px; padding: 16px; border-radius: 22px;
+  background: linear-gradient(160deg, var(--cab-hi), var(--cab-lo)); border: 2px solid var(--cab-edge);
+  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.18), inset 0 -6px 14px rgba(0, 0, 0, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.6); }
+.crt-bezel { padding: 14px; border-radius: 26px; background: radial-gradient(ellipse at 50% 40%, #2b2520, #0d0b09 75%); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.6), inset 0 3px 10px rgba(255, 255, 255, 0.06), 0 1px 0 rgba(255, 240, 210, 0.15); min-width: 0; }
+.crt-screen { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 9% / 12%; background: radial-gradient(ellipse at 50% 45%, #1d1a14 0%, #0b0a08 70%, #050404 100%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 190, 110, 0.15); }
+.crt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.crt-canvas[hidden], .crt-lineup[hidden] { display: none; }
+.crt-glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, 0.09), transparent 42%),
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.55) 100%); }
+.crt-tv.is-on .crt-screen { box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.85), 0 0 26px -6px rgba(255, 170, 80, 0.35); }
+/* lineup projected on the dark glass in a phosphor title face */
+.crt-lineup { position: absolute; inset: 0; overflow: auto; padding: 6% 7%; scrollbar-width: thin;
+  font-family: "VT323", "Lucida Console", "Cascadia Mono", Consolas, ui-monospace, monospace; color: #ffcf8a; text-shadow: 0 0 6px rgba(255, 170, 70, 0.65), 0 0 1px #ffe6c0; }
+.crt-lineup-head { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px dashed rgba(255, 207, 138, 0.45);
+  font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.crt-lineup-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.crt-row { display: grid; gap: 3px; }
+.crt-when { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.crt-time { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: #ffe3b3; }
+.crt-remind { font: inherit; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: #ffcf8a; background: rgba(255, 170, 70, 0.08);
+  border: 1px solid rgba(255, 207, 138, 0.55); border-radius: 4px; padding: 3px 8px; min-height: 28px; cursor: pointer; text-shadow: inherit; }
+.crt-remind:hover, .crt-remind[aria-pressed="true"] { background: rgba(255, 170, 70, 0.22); color: #fff1d6; }
+.crt-remind:focus-visible { outline: 2px solid #ffcf8a; outline-offset: 2px; }
+.crt-show { font-size: 0.95rem; line-height: 1.3; }
+.crt-artist { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.crt-title { opacity: 0.9; }
+.crt-tag { justify-self: start; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+.crt-empty { margin: 0; }
+/* control deck: grille, rotary knobs, tactile pushbuttons */
+.crt-deck { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 14px; background: var(--deck); color: var(--deck-text);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4); min-width: 0; }
+.crt-grille { height: 52px; border-radius: 8px; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0 2px, transparent 2px 6px), linear-gradient(var(--cab-lo), var(--cab-edge)); }
+.crt-knobs { display: flex; justify-content: space-between; gap: 6px; }
+.crt-knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.crt-knob { --rot: 0deg; position: relative; width: 48px; height: 48px; border-radius: 50%; padding: 0; cursor: grab; touch-action: none;
+  border: 2px solid rgba(0, 0, 0, 0.55); background: radial-gradient(circle at 35% 30%, var(--knob-hi), var(--knob-lo) 72%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  background-image: radial-gradient(circle at 35% 30%, var(--knob-hi), var(--knob-lo) 72%), repeating-conic-gradient(rgba(0, 0, 0, 0.18) 0 6deg, transparent 6deg 12deg); }
+.crt-knob:active { cursor: grabbing; }
+.crt-knob-tick { position: absolute; left: 50%; top: 4px; width: 4px; height: 15px; margin-left: -2px; border-radius: 2px; background: #f4c27a; transform-origin: 50% 20px; transform: rotate(var(--rot)); transition: transform 140ms var(--ease); box-shadow: 0 0 4px rgba(244, 194, 122, 0.6); }
+.crt-knob:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.crt-knob-power[aria-checked="true"] .crt-knob-tick { background: #ffde9e; }
+.crt-knob-label { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.crt-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.crt-push { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 8px; font: inherit; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--deck-text); background: linear-gradient(var(--knob-hi), var(--knob-lo)); border: 1px solid rgba(0, 0, 0, 0.55); border-radius: 7px; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2); transition: transform 80ms var(--ease), box-shadow 80ms var(--ease); }
+[data-theme="dark"] .crt-push, .crt-push { color: #f1e2c8; }
+[data-theme="light"] .crt-push { color: #2f2210; }
+.crt-push:active, .crt-push[aria-pressed="true"] { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(0, 0, 0, 0.35); }
+.crt-push:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.crt-push:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.crt-led { width: 8px; height: 8px; border-radius: 50%; background: #4a1d14; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6); }
+.crt-tv.is-on .crt-led { background: #ff5a3c; box-shadow: 0 0 8px #ff5a3c; }
+@media (max-width: 760px) {
+  .crt-cabinet { grid-template-columns: minmax(0, 1fr); padding: 12px; border-radius: 18px; }
+  .crt-bezel { padding: 10px; border-radius: 20px; }
+  .crt-deck { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .crt-grille { display: none; }
+  .crt-knobs { flex: 1 1 180px; justify-content: space-around; }
+  .crt-buttons { flex: 1 1 180px; }
+}
+@media (max-width: 480px) {
+  /* phone: the glass grows with the lineup so every show stays readable without scrolling inside the screen */
+  .crt-screen { aspect-ratio: auto; min-height: 250px; }
+  .crt-lineup { position: relative; inset: auto; overflow: visible; padding: 18px 16px; }
+  .crt-time { letter-spacing: 0.04em; }
+}
+@media (prefers-reduced-motion: reduce) { .crt-knob-tick, .crt-push { transition: none; } }
 
 </style>
 </head>
@@ -2276,7 +2486,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
     // 5 circadian surfaces, in order.
     phases: [
-      { id: "grounding",   step: 1, time: "7:00 AM",  slot: "Morning ritual",        label: "Morning Grounding Ritual", shortLabel: "Morning Grounding Ritual", subtitle: "Check in with the Moon and yourself, set an intention, pull a card, take a quiet breath, and close with a moment of gratitude." },
+      { id: "grounding",   step: 1, time: "7:00 AM",  slot: "Morning ritual",        label: "ARC Morning Grounding Ritual", shortLabel: "ARC Morning Grounding Ritual", subtitle: "Check in with the Moon and yourself, set an intention, pull a card, take a quiet breath, and close with a moment of gratitude." },
       { id: "whether",     step: 2, time: "7:30 AM",  slot: "Morning briefing",      label: "Whether Report",    shortLabel: "Whether Report",      subtitle: "What changed overnight, what’s still genuinely open, and a calm morning listen with Iris." },
       { id: "speakers",    step: 3, time: "8:15 AM",  slot: "Commute · Breaks · PM", label: "Speakers In Focus", shortLabel: "Speakers In Focus",     subtitle: "Longform voices from today’s report, shaped into playlists for the pockets of your day." },
       { id: "fourthought", step: 4, time: "12:15 PM", slot: "Lunch & Exchange",      label: "FourThought Ritual", shortLabel: "FourThought Ritual",  subtitle: "Your personal ledger — drafts from today, how your thinking moves over time, and what your ideas built on." },
@@ -3368,7 +3578,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 </script>
 <script>
 /* ---- src/surfaces-morning.js ---- */
-/* Cognicist prototype — Surface 1 (Morning Grounding Ritual) + Surface 2 (Whether Report).
+/* Cognicist prototype — Surface 1 (ARC Morning Grounding Ritual) + Surface 2 (Whether Report).
  * Surface 1 uses only the real Mind Gardening (54) + Garden of Iris (139) decks and
  * persists to localStorage key cognicist_grounding_v1 (this device only).
  * Exposes window.CognicistMorning.renderGrounding / renderWhether. Uses helpers only via `app`. */
@@ -3428,11 +3638,11 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     return root;
   }
 
-  /* =================== Surface 1: Morning Grounding Ritual (real, daily-usable) =================== */
+  /* =================== Surface 1: ARC Morning Grounding Ritual (real, daily-usable) =================== */
   var STORE_KEY = 'cognicist_grounding_v1';
   var CHECKIN_PROMPT = 'What is your body telling you? What dream fragments linger? Capture them here to return to later in FourThought';
   var openReceipts = {};
-  var DURATIONS = [1, 3, 5, 7, 10, 15, 20];
+  var DURATIONS = [1, 3, 5, 7, 10, 15, 20, 45, 60];
   var BREATH = [['Inhale', 4], ['Hold', 4], ['Exhale', 6]]; // 4-4-6, 14 s cycle
   var BREATH_PATTERNS = [['446', '4-4-6 calming breath'], ['ascending', 'Ascending breath'], ['off', 'Off (no pacer)']];
   /* Ascending: cycle c (1..6) = Inhale c+3 → Hold c+3 → Exhale c+4 → Hold c+3, then "Breathe normally" (162 s in all). */
@@ -3756,7 +3966,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     m.breath = dm.breath === 'ascending' || dm.breath === 'off' ? dm.breath : '446';
     m.running = false; m.completed = false; m.secondsLeft = m.minutes * 60; // never restore a running sit
     var ui = d.ui || {};
-    G.ui.historyOpen = !!ui.historyOpen; G.ui.sitsOpen = !!ui.sitsOpen; G.ui.exampleOpen = !!ui.exampleOpen; G.ui.checkinOpen = !!ui.checkinOpen;
+    // Round 5: Pull history and Need an example? always start closed (never restored open from storage).
+    G.ui.historyOpen = false; G.ui.sitsOpen = !!ui.sitsOpen; G.ui.exampleOpen = false; G.ui.checkinOpen = !!ui.checkinOpen;
     if (d.day === today) {
       if (typeof d.seed === 'string' && d.seed) s.salt = d.seed;
       var p = d.pull;
@@ -4363,6 +4574,15 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       pick(/\bai\b|civic|summar|model|sensemak|council|data/, 'civic') ||
       pick(/seed|water|food|garden|crop|farm|soil|salmon|creek/, 'water') || ch[0] || 'Energy & Resilience';
   }
+  var GRAT_WINDOW_MS = 24 * 60 * 60 * 1000;
+  // Numeric save time: `ts` since Round 5; older records fall back to the base-36 time in their id ('grat-<ms36>').
+  function gratitudeTs(r) {
+    var t = Number(r && r.ts);
+    if (isFinite(t) && t > 0) return t;
+    var m = /^grat-([0-9a-z]+)$/.exec(String(r && r.id || ''));
+    t = m ? parseInt(m[1], 36) : NaN;
+    return isFinite(t) && t > 0 ? t : 0;
+  }
   function gratitudeText(r) { return 'Moment of gratitude: ' + r.person + ' — ' + r.contribution + '.' + (r.enabled ? ' It enabled: ' + r.enabled + '.' : ''); }
   // Gratitude goes to FourThought *drafts* (never published from here): the user sets Verity / Valence / Time / Space /
   // Privacy there. Authorship stays truthful: "Recorded by You, crediting [Name]", never a post in their name.
@@ -4371,12 +4591,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var person = f.person.trim(), contribution = f.contribution.trim(), enabled = f.enabled.trim();
     if (!person || !contribution) { app.showToast('Add who you are thanking and what they contributed.'); return; }
     var d = new Date();
-    var rec = { id: 'grat-' + d.getTime().toString(36), person: person, contribution: contribution, enabled: enabled, day: app.localDateKey(d), time: app.nowTime() };
+    var rec = { id: 'grat-' + d.getTime().toString(36), ts: d.getTime(), person: person, contribution: contribution, enabled: enabled, day: app.localDateKey(d), time: app.nowTime() };
     s.gratitudeForm = { person: '', contribution: '', enabled: '' };
     G.gratitude.unshift(rec);
     persist(app); // addDraft re-renders, so the record is saved first
     var dr = app.addDraft({ type: 'reflection', text: gratitudeText(rec) + ' (Recorded by You, crediting ' + person + '.)', creditedPerson: person,
-      topic: guessTopic(app, contribution + ' ' + enabled), sourceSurface: 'grounding', sourceLabel: 'Moment of gratitude · crediting ' + person });
+      topic: guessTopic(app, contribution + ' ' + enabled), privacy: 'private', sourceSurface: 'grounding', sourceLabel: 'Moment of gratitude · crediting ' + person });
     if (dr) { rec.draftId = dr.id; persist(app); }
   }
   function deleteGratitude(app, id) {
@@ -4395,7 +4615,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function groundingMarkdown(app) {
     var s = app.state, G = g(app), today = app.localDateKey(), pull = s.cardPull;
     var card = pull ? findCard(app, pull.cardId) : null;
-    var out = ['# Morning Grounding Ritual · ' + app.liveDateLabel(), '', '_Exported ' + today + ' ' + app.nowTime() + ' from the Cognicist prototype (saved on this device only)._', ''];
+    var out = ['# ARC Morning Grounding Ritual · ' + app.liveDateLabel(), '', '_Exported ' + today + ' ' + app.nowTime() + ' from the Cognicist prototype (saved on this device only)._', ''];
     try { var sky = lunarInfo(new Date()); out.push('_Moon: ' + sky.name + ', ' + Math.round(sky.illumination * 100) + '% lit — “' + sky.prompt + '”_', ''); } catch (e) { /* sky is optional */ }
     var ck = G.checkin || { text: '' };
     if ((ck.text || '').trim()) out.push('## Inner state check-in', '', '> ' + ck.text.trim().replace(/\n+/g, '\n> '), '');
@@ -4569,7 +4789,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       return '<button type="button" class="pill-btn" data-grat-fill="' + i + '">' + esc(gp.person) + '</button>';
     }).join('');
     var gf = s.gratitudeForm;
-    var savedGrat = G.gratitude.map(function (r) {
+    // Today's card lists only the past 24 hours; older records stay in storage, export and FourThought.
+    var savedGrat = G.gratitude.filter(function (r) { var t = gratitudeTs(r); return t > 0 && Date.now() - t <= GRAT_WINDOW_MS; }).map(function (r) {
       var linked = r.thoughtId && app.findThought(r.thoughtId);
       var inDrafts = r.draftId && s.drafts.some(function (x) { return x.id === r.draftId; });
       return '<li><div class="gr-log-main"><span class="mono gr-log-when">' + esc(shortDate(r.day)) + ' · ' + esc(r.time) + '</span>' +
@@ -4587,7 +4808,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       '<div class="gr-sky-main">' + (sky ? moonSvg(sky, 58) : '') +
         '<div class="gr-sky-text"><span class="gr-day" id="gr-live-date">' + esc(dayLabel) + '</span>' +
         (sky ? '<span class="gr-sky-phase"><strong>' + esc(sky.name) + '</strong> · ' + Math.round(sky.illumination * 100) + '% lit · ' + (sky.waxing ? 'waxing' : 'waning') + ' · day ' + Math.floor(sky.age) + ' of ' + sky.period.toFixed(1) + '</span>' : '') +
-        (G.newDayNote ? '<span class="panel-sub gr-newday">New day: fresh seed, card face down. Yesterday’s pull is in your history.</span>' : '') + '</div></div>' +
+        '</div></div>' +
       (sky ? '<div class="gr-sky-prompt" data-lunar-bucket="' + esc(sky.bucket) + '"><span class="gr-sky-kicker mono">The Moon asks</span><em class="gr-sky-q">' + esc(sky.prompt) + '</em>' +
         '<button type="button" class="btn btn-sm btn-ghost" data-gr="lunar-intent">Use as intention</button></div>' : '') +
       (sky ? '<div class="gr-sky-events">' + [
@@ -4822,7 +5043,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         G.sits = G.sits.filter(function (x) { return x.id !== a; }); persist(app); app.render();
       } else if ((a = b.getAttribute('data-grat-fill')) !== null) {
         var gp = app.arr(app.data.gratitudePrompts)[Number(a)];
-        if (gp) { s.gratitudeForm = { person: gp.person || '', contribution: gp.contribution || '', enabled: gp.enabled || '' }; app.render(); }
+        if (gp) { s.gratitudeForm = { person: gp.person || '', contribution: gp.contribution || '', enabled: gp.enabled || '' }; G.ui.exampleOpen = false; persistSoon(app); app.render(); }
       } else if (b.getAttribute('data-grat') === 'save') saveGratitude(app);
       else if ((a = b.getAttribute('data-grat-del'))) deleteGratitude(app, a);
       else if ((a = b.getAttribute('data-grat-view'))) { s.selectedThoughtId = a; app.setPhase('fourthought'); }
@@ -5321,9 +5542,9 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   'use strict';
 
   var hookSet = false;
-  var playerTimer = null;
-  var playerPos = {};
-  var playerPlaying = null; // pieceId
+  // Channel 2 (track) playback lives in app.js (app.trackPlay / trackPause / trackPosOf) so it survives re-renders, keeps
+  // playing in the bottom mini-bar on other surfaces, and never stops the radio channel.
+  var tv = { raf: 0, canvas: null, ctx: null, t: 0, last: 0, app: null, drag: null };
   var reactDraft = '';
   var thanksText = {};
   var cxInput = '';
@@ -5346,7 +5567,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     hookSet = true;
     app.onLeave(function () {
       hookSet = false;
-      stopPlayer();
+      app.onTrackTick(null);
+      stopTvLoop(); app.audio.stop('live');
       cxTimers.forEach(clearTimeout); cxTimers = [];
       if (speakingMsgId) { app.speech.cancel(); speakingMsgId = null; }
       stopFire(); pendingTyper = null;
@@ -5434,7 +5656,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function slotById(app, id) { return slots(app).filter(function (s) { return s.id === id; })[0] || null; }
   function items(app) { return app.arr((app.data.speakers || {}).items); }
 
-  function stopPlayer() { if (playerTimer) { clearInterval(playerTimer); playerTimer = null; } playerPlaying = null; }
+  function isTrackPlaying(app, id) { return !!(app.state.track.playing && app.state.track.pieceId === id); }
 
   function slotSelectHtml(app, piece, loc) {
     var esc = app.esc, def = piece.recommendedSlot && slotById(app, piece.recommendedSlot) ? piece.recommendedSlot : app.state.activeSlotId;
@@ -5523,7 +5745,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         (sl ? '<span class="chip">' + esc(sl.label) + '</span>' : '') + '<span class="mono panel-sub">' + esc(pl.valueCount || 0) + ' found it valuable</span></div>' +
         '<p>' + esc(pl.description) + '</p>' +
         (resolved.length ? '<ul class="playlist-items">' + resolved.map(function (p) { return '<li>' + esc(p.title) + ' <span class="panel-sub">· ' + esc(p.speakerName) + '</span></li>'; }).join('') + '</ul>' : '') +
-        '<div class="meta-row"><button type="button" class="btn btn-sm btn-iris" data-pl-adopt="' + esc(pl.id) + '">Adopt into ' + esc(sl ? sl.label : 'my slot') + '</button>' +
+        '<div class="meta-row"><button type="button" class="btn btn-sm btn-iris" data-pl-adopt="' + esc(pl.id) + '">Add to ' + esc(sl ? sl.label : 'my slot') + '</button>' +
         '<button type="button" class="btn btn-sm btn-ghost" data-pl-stake="' + esc(pl.id) + '">Stake a thought on its value → draft</button>' + thanks + '</div></article>';
     }).join('');
   }
@@ -5531,7 +5753,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var s = app.state, esc = app.esc, ui = app.ui;
     var passages = app.arr(p.passages);
     var total = Math.max(60, (Number(p.durationMin) || 10) * 60);
-    var pos = playerPos[p.id] || 0;
+    var pos = app.trackPosOf(p.id);
     var reviewed = s.reviewedPieceIds.indexOf(p.id) !== -1;
     var engaged = app.arr(s.engagedPassages[p.id]);
     var room = app.findRoom(p.linkedRoomId);
@@ -5557,7 +5779,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       pieceMeta(app, p) +
       '<h2 class="panel-title">' + esc(p.title) + '</h2><p>' + esc(p.dek) + '</p>' +
       (p.provenanceNote ? '<p class="panel-sub">' + esc(p.provenanceNote) + '</p>' : '') +
-      '<div class="audio-scrub meta-row"><button type="button" class="btn btn-sm btn-iris" data-rd-play="' + esc(p.id) + '">' + (playerPlaying === p.id ? '❚❚ Pause' : '▶ Play') + '</button>' +
+      '<div class="audio-scrub meta-row"><button type="button" class="btn btn-sm btn-iris" data-rd-play="' + esc(p.id) + '" id="rd-play">' + (isTrackPlaying(app, p.id) ? '❚❚ Pause' : '▶ Play') + '</button>' +
         '<label class="sr-only" for="rd-scrub">Playback position</label><input id="rd-scrub" type="range" min="0" max="' + total + '" step="1" value="' + Math.round(pos) + '">' +
         '<span class="mono" id="rd-time">' + fmtSec(pos) + ' / ' + fmtSec(total) + '</span><span class="panel-sub">Audio preview · scrub or tap any timestamp below</span></div>' +
       (passages.length ? '<div class="passage-list">' + pHtml + '</div>' : '<p class="panel-sub">This piece has no tagged passages yet — the full text opens in the speaker’s own space.</p>') +
@@ -5569,8 +5791,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
             '<span class="panel-sub">Read ' + engaged.length + ' of ' + passages.length + ' passages' + (passages.length >= 2 ? ' · tapping two opens the table automatically' : '') + '</span>') +
       '</div></section>';
   }
-  function updatePlayerDom(p) {
-    var total = Math.max(60, (Number(p.durationMin) || 10) * 60), pos = playerPos[p.id] || 0;
+  function updatePlayerDom(app, p) {
+    var total = Math.max(60, (Number(p.durationMin) || 10) * 60), pos = app.trackPosOf(p.id);
     var sc = document.getElementById('rd-scrub'); if (sc && document.activeElement !== sc) sc.value = String(Math.round(pos));
     var t = document.getElementById('rd-time'); if (t) t.textContent = fmtSec(pos) + ' / ' + fmtSec(total);
     var blocks = document.querySelectorAll('.passage-block[data-ts]'), cur = null;
@@ -5592,14 +5814,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var headline = all.filter(function (p) { return p.tier === 'headline'; })[0];
     var highlighted = all.filter(function (p) { return p.tier === 'highlighted'; }).slice(0, 5);
     var active = s.activePieceId ? app.findPiece(s.activePieceId) : null;
-    if (!active && playerPlaying) stopPlayer();
     var radio = sp.ambientRadio || {};
     var fmtOpts = FILTER_FORMATS.map(function (f) { return [f, FORMAT_LABEL[f], all.filter(function (p) { return p.tier === 'archive' && p.format === f; }).length]; });
-    var lineup = app.arr(sp.livestreamLineup).map(function (l, i) {
-      var on = !!s.livestreamReminders[i];
-      return '<div class="livestream-item"><div class="mono panel-sub">' + esc(l.day) + '</div><strong>' + esc(l.artist) + '</strong><p>' + esc(l.title) + '</p>' +
-        '<div class="meta-row"><span class="chip">' + esc(l.tag) + '</span><button type="button" class="btn btn-sm btn-ghost" data-ls-remind="' + i + '" aria-pressed="' + on + '">' + (on ? 'Reminder set ✓' : 'Gentle reminder') + '</button></div></div>';
-    }).join('');
 
     var root = mountRoot(container,
       (active ? readerHtml(app, active) : '') +
@@ -5613,10 +5829,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
           '<ul class="archive-list" id="sp-archive-results">' + archiveRowsHtml(app) + '</ul></section>' +
       '</div>' +
       '<section class="community-playlists"><h2 class="panel-title">Community-curated playlists</h2><div class="grid-3">' + communityPlaylistsHtml(app) + '</div></section>' +
-      '<section class="panel livestream-strip"><div class="meta-row"><h2 class="panel-title">Tonight’s livestream lineup · 5–8 PM PST</h2></div><div class="livestream-row">' + (lineup || '<p class="panel-sub">No livestreams tonight.</p>') + '</div></section>' +
-      '<section class="panel-sunken radio-panel"><div class="meta-row"><strong>' + esc(radio.title || '9–5 Regenerative Radio') + '</strong><span class="panel-sub">' + esc(radio.track || '') + ' · ' + esc(radio.curator || '') + '</span>' +
-        '<button type="button" class="btn btn-sm ' + (s.ambientPlaying ? 'btn-ghost' : 'btn-iris') + '" data-sp-radio="1" aria-pressed="' + s.ambientPlaying + '">' + (s.ambientPlaying ? '❚❚ Pause radio' : '▶ Play through the workday') + '</button></div>' +
-        '<p class="panel-sub">Soft regenerative soundscape that stays with you in the bar below as you move through the day.</p></section>');
+      mixerHtml(app, radio) +
+      crtHtml(app));
 
     var search = root.querySelector('#sp-archive-search');
     search.addEventListener('input', function () {
@@ -5634,17 +5848,23 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       el.addEventListener('input', function () { thanksText[el.getAttribute('data-thanks-for')] = el.value; });
     });
     var scrub = root.querySelector('#rd-scrub');
-    if (scrub && active) scrub.addEventListener('input', function () { playerPos[active.id] = Number(scrub.value); updatePlayerDom(active); });
-    if (active) updatePlayerDom(active);
+    if (scrub && active) scrub.addEventListener('input', function () { app.trackSeek(active.id, Number(scrub.value)); updatePlayerDom(app, active); updateMixerDom(app); });
+    if (active) updatePlayerDom(app, active);
+    app.onTrackTick(function (id) { if (active && id === active.id) updatePlayerDom(app, active); updateMixerDom(app); });
+    root.addEventListener('input', function (e) {
+      var ch = e.target && e.target.getAttribute && e.target.getAttribute('data-mx-vol');
+      if (ch) { app.audio.setVolume(ch, Number(e.target.value) / 100); updateMixerDom(app); }
+    });
+    bindTv(app, root);
 
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || b.disabled) return;
       var a;
       if ((a = b.getAttribute('data-sp-open'))) {
-        if (s.activePieceId !== a) { stopPlayer(); reactDraft = ''; }
+        if (s.activePieceId !== a) reactDraft = '';
         s.activePieceId = a; s.selectedPassageId = null; app.render();
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { /* */ }
-      } else if (b.getAttribute('data-sp-close')) { stopPlayer(); s.activePieceId = null; s.selectedPassageId = null; app.render(); }
+      } else if (b.getAttribute('data-sp-close')) { s.activePieceId = null; s.selectedPassageId = null; app.render(); }
       else if ((a = b.getAttribute('data-sp-add'))) {
         var sel = b.parentNode.querySelector('select'), slot = sel ? sel.value : s.activeSlotId;
         if (!s.playlists[slot]) s.playlists[slot] = [];
@@ -5656,10 +5876,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         s.playlists[s.activeSlotId] = app.arr(s.playlists[s.activeSlotId]).filter(function (x) { return x !== a; }); app.render();
       } else if ((a = b.getAttribute('data-sp-room'))) { app.jumpToRoom(a); }
       else if (b.getAttribute('data-sp-radio')) { app.toggleAmbient(); }
+      else if (b.getAttribute('data-mx-track')) { app.trackToggle(); }
+      else if ((a = b.getAttribute('data-tv'))) { tvAction(app, a); }
       else if ((a = b.getAttribute('data-ls-remind')) !== null) {
         s.livestreamReminders[a] = !s.livestreamReminders[a];
+        b.setAttribute('aria-pressed', String(!!s.livestreamReminders[a])); b.textContent = s.livestreamReminders[a] ? 'Reminder set ✓' : 'Gentle reminder';
         if (s.livestreamReminders[a]) app.showToast('We’ll nudge you softly at showtime — once, no follow-ups.');
-        app.render();
       } else if ((a = b.getAttribute('data-pl-adopt'))) {
         var pl = app.arr(sp.communityPlaylists).filter(function (x) { return x.id === a; })[0]; if (!pl) return;
         var target = slotById(app, pl.slotId) ? pl.slotId : s.activeSlotId;
@@ -5667,7 +5889,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         var added = 0;
         app.arr(pl.itemIds).forEach(function (id) { if (app.findPiece(id) && s.playlists[target].indexOf(id) === -1) { s.playlists[target].push(id); added++; } });
         s.activeSlotId = target;
-        app.showToast('Adopted “' + pl.title + '” · ' + added + ' piece' + (added === 1 ? '' : 's') + ' added. Reorder or remove anything.');
+        app.showToast('Added “' + pl.title + '” · ' + added + ' piece' + (added === 1 ? '' : 's') + ' added. Reorder or remove anything.');
         app.render();
       } else if ((a = b.getAttribute('data-pl-stake'))) {
         var pl2 = app.arr(sp.communityPlaylists).filter(function (x) { return x.id === a; })[0]; if (!pl2) return;
@@ -5681,24 +5903,14 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         app.showToast('Thank-you sent privately to ' + (pl3 ? pl3.curator : 'the curator') + '.');
         app.render();
       } else if (active && (a = b.getAttribute('data-rd-play'))) {
-        if (playerPlaying === active.id) { stopPlayer(); app.render(); return; }
-        stopPlayer();
-        playerPlaying = active.id;
-        var total = Math.max(60, (Number(active.durationMin) || 10) * 60);
-        if ((playerPos[active.id] || 0) >= total) playerPos[active.id] = 0;
-        playerTimer = setInterval(function () {
-          playerPos[active.id] = Math.min(total, (playerPos[active.id] || 0) + 6);
-          updatePlayerDom(active);
-          if (playerPos[active.id] >= total) { stopPlayer(); if (s.activePhase === 'speakers') app.render(); }
-        }, 250);
-        app.render();
+        app.trackToggle(active.id); // Channel 2 only: the radio keeps playing
       } else if (active && (a = b.getAttribute('data-rd-seek')) !== null) {
-        playerPos[active.id] = Number(a); updatePlayerDom(active);
+        app.trackSeek(active.id, Number(a)); updatePlayerDom(app, active); updateMixerDom(app);
       } else if (active && (a = b.getAttribute('data-rd-select'))) {
         if (s.selectedPassageId !== a) reactDraft = '';
         s.selectedPassageId = s.selectedPassageId === a ? null : a;
         var ps = app.arr(active.passages).filter(function (x) { return x.id === a; })[0];
-        if (ps && !playerPlaying) playerPos[active.id] = tsToSec(ps.timestamp);
+        if (ps && !s.track.playing) app.trackSeek(active.id, tsToSec(ps.timestamp));
         if (!(s.selectedPassageId && engagePassage(app, active, a))) app.render();
       } else if (active && (a = b.getAttribute('data-rd-stake'))) {
         var p2 = app.arr(active.passages).filter(function (x) { return x.id === a; })[0]; if (!p2) return;
@@ -5710,6 +5922,262 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       } else if ((a = b.getAttribute('data-rd-review'))) { app.markPieceReviewed(a); }
     });
   }
+
+  /* ---------- Dual-channel mixer: Channel 1 radio + Channel 2 track, both on independent gain channels ---------- */
+  function pctLabel(v) { var n = Math.round(v * 100); return n <= 0 ? 'Muted' : n + '%'; }
+  function mixerHtml(app, radio) {
+    var s = app.state, esc = app.esc, ti = app.trackInfo(), rv = app.audio.vol.radio, tvv = app.audio.vol.track;
+    var trackTitle = ti.title ? esc(ti.title) : 'Queue a piece with “+ Add”';
+    return '<section class="panel mixer-panel" aria-labelledby="mx-title"><div class="meta-row mixer-head"><h2 class="panel-title" id="mx-title">Audio mixer</h2>' +
+      '<span class="panel-sub">Two channels · play together or alone</span></div><div class="mixer-grid">' +
+      '<div class="mixer-ch ch-radio' + (s.ambientPlaying ? ' is-playing' : '') + '" id="mx-ch-radio"><div class="mono mixer-kicker">Channel 1 · Radio</div>' +
+        '<strong class="mixer-name">' + esc(radio.title || 'Mossline 9–5 Regenerative Radio') + '</strong>' +
+        '<p class="panel-sub mixer-desc">Soft regenerative soundscape that stays with you in the bar below as you move through the day.</p>' +
+        '<span class="panel-sub mixer-meta">' + esc(radio.track || '') + ' · ' + esc(radio.curator || '') + '</span>' +
+        '<div class="mixer-controls"><button type="button" class="btn btn-sm ' + (s.ambientPlaying ? 'btn-ghost' : 'btn-iris') + ' mixer-play" id="mx-radio-play" data-sp-radio="1" aria-pressed="' + s.ambientPlaying + '" aria-label="' + (s.ambientPlaying ? 'Pause' : 'Play') + ' Channel 1 radio">' + (s.ambientPlaying ? '❚❚ Pause' : '▶ Play') + '</button>' +
+        '<label class="mixer-vol"><span class="panel-sub">Volume</span><input type="range" id="mx-radio-vol" data-mx-vol="radio" min="0" max="100" step="1" value="' + Math.round(rv * 100) + '" aria-label="Channel 1 radio volume"></label>' +
+        '<span class="mono mixer-val" id="mx-radio-vol-val">' + pctLabel(rv) + '</span></div></div>' +
+      '<div class="mixer-ch ch-track' + (ti.playing ? ' is-playing' : '') + '" id="mx-ch-track"><div class="mono mixer-kicker">Channel 2 · Audio track / playlist</div>' +
+        '<strong class="mixer-name" id="mx-track-title">' + trackTitle + '</strong>' +
+        '<p class="panel-sub mixer-desc">' + (ti.title ? esc(ti.slot) + ' · ' + esc(ti.speaker) : 'Your time-slot playlist plays here, under or instead of the radio.') + '</p>' +
+        '<span class="panel-sub mono mixer-meta" id="mx-track-time">' + fmtSec(ti.pos) + ' / ' + fmtSec(ti.total) + '</span>' +
+        '<div class="mixer-controls"><button type="button" class="btn btn-sm ' + (ti.playing ? 'btn-ghost' : 'btn-iris') + ' mixer-play" id="mx-track-play" data-mx-track="1" aria-pressed="' + ti.playing + '"' + (ti.pieceId ? '' : ' disabled') + ' aria-label="' + (ti.playing ? 'Pause' : 'Play') + ' Channel 2 track">' + (ti.playing ? '❚❚ Pause' : '▶ Play') + '</button>' +
+        '<label class="mixer-vol"><span class="panel-sub">Volume</span><input type="range" id="mx-track-vol" data-mx-vol="track" min="0" max="100" step="1" value="' + Math.round(tvv * 100) + '" aria-label="Channel 2 track volume"></label>' +
+        '<span class="mono mixer-val" id="mx-track-vol-val">' + pctLabel(tvv) + '</span></div></div>' +
+      '</div></section>';
+  }
+  function updateMixerDom(app) {
+    var ti = app.trackInfo(), el;
+    if ((el = document.getElementById('mx-track-time'))) el.textContent = fmtSec(ti.pos) + ' / ' + fmtSec(ti.total);
+    if ((el = document.getElementById('mx-radio-vol-val'))) el.textContent = pctLabel(app.audio.vol.radio);
+    if ((el = document.getElementById('mx-track-vol-val'))) el.textContent = pctLabel(app.audio.vol.track);
+  }
+
+  /* ---------- Tonight's Livestream: retro CRT television ---------- */
+  function tvState(app) { var s = app.state; return s.tv || (s.tv = { on: false, channel: 0, volume: 0.6, muted: false, paused: false, showLineup: false }); }
+  function lineupList(app) { return app.arr((app.data.speakers || {}).livestreamLineup); }
+  function knobRot(v, min, max) { return Math.round(-135 + 270 * (max > min ? (v - min) / (max - min) : 0)); }
+  function crtLineupHtml(app) {
+    var s = app.state, esc = app.esc, list = lineupList(app);
+    if (!list.length) return '<p class="crt-empty">No livestreams tonight.</p>';
+    return '<ol class="crt-lineup-list">' + list.map(function (l, i) {
+      var on = !!s.livestreamReminders[i];
+      // "Tonight · 5:00–6:00 PST" → "5:00–6:00 PST": the screen header already says tonight, so the reminder fits beside the time
+      return '<li class="crt-row livestream-item"><div class="crt-when"><span class="crt-time">' + esc(String(l.day || '').replace(/^Tonight\s*·\s*/i, '')) + '</span>' +
+        '<button type="button" class="crt-remind" id="crt-remind-' + i + '" data-ls-remind="' + i + '" aria-pressed="' + on + '">' + (on ? 'Reminder set ✓' : 'Gentle reminder') + '</button></div>' +
+        '<div class="crt-show"><strong class="crt-artist">' + esc(l.artist) + '</strong> <span class="crt-title">' + esc(l.title) + '</span></div>' +
+        '<span class="crt-tag">' + esc(l.tag) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function crtHtml(app) {
+    var t = tvState(app), list = lineupList(app), n = Math.max(1, list.length), ch = list[t.channel] || {};
+    var showLineup = !t.on || t.showLineup;
+    function knob(id, kind, label, val, min, max, text) {
+      return '<div class="crt-knob-wrap"><div class="crt-knob" id="' + id + '" data-knob="' + kind + '" role="slider" tabindex="0" aria-label="' + label + '" aria-valuemin="' + min + '" aria-valuemax="' + max + '" aria-valuenow="' + val + '" aria-valuetext="' + app.esc(text) + '" style="--rot:' + knobRot(val, min, max) + 'deg"><span class="crt-knob-tick" aria-hidden="true"></span></div>' +
+        '<span class="crt-knob-label mono" aria-hidden="true">' + label.replace(/^TV /, '') + '</span></div>';
+    }
+    var vol = Math.round(t.volume * 100);
+    return '<section class="panel crt-section" aria-labelledby="crt-heading"><div class="meta-row"><h2 class="panel-title" id="crt-heading">Tonight’s Livestream · 5–8 PM PST</h2>' +
+      '<span class="panel-sub" id="crt-status" aria-live="polite">' + (t.on ? 'Live · channel ' + (t.channel + 1) + ' of ' + n : 'TV off · tonight’s lineup on screen') + '</span></div>' +
+      '<div class="crt-tv' + (t.on ? ' is-on' : '') + (t.paused ? ' is-paused' : '') + (t.muted ? ' is-muted' : '') + '" id="crt-tv">' +
+        '<div class="crt-cabinet"><div class="crt-bezel"><div class="crt-screen" id="crt-screen">' +
+          '<div class="crt-lineup" id="crt-lineup"' + (showLineup ? '' : ' hidden') + '><div class="crt-lineup-head"><span>Tonight on Mossline</span><span>5–8 PM PST</span></div>' + crtLineupHtml(app) + '</div>' +
+          '<canvas class="crt-canvas" id="crt-canvas"' + (showLineup ? ' hidden' : '') + ' aria-label="Livestream broadcast: ' + app.esc((ch.artist || '') + ' — ' + (ch.title || '')) + '" role="img"></canvas>' +
+          '<div class="crt-glass" aria-hidden="true"></div></div></div>' +
+        '<div class="crt-deck"><div class="crt-grille" aria-hidden="true"></div><div class="crt-knobs">' +
+          '<div class="crt-knob-wrap"><button type="button" class="crt-knob crt-knob-power" id="crt-knob-power" data-tv="power" role="switch" aria-checked="' + t.on + '" aria-label="TV power" style="--rot:' + (t.on ? 45 : -45) + 'deg"><span class="crt-knob-tick" aria-hidden="true"></span></button><span class="crt-knob-label mono" aria-hidden="true">Power</span></div>' +
+          knob('crt-knob-channel', 'channel', 'TV channel', t.channel, 0, Math.max(0, n - 1), 'Channel ' + (t.channel + 1) + ': ' + (ch.artist || '')) +
+          knob('crt-knob-volume', 'volume', 'TV volume', vol, 0, 100, vol <= 0 ? 'Muted' : vol + '%') +
+        '</div><div class="crt-buttons">' +
+          '<button type="button" class="crt-push crt-push-power" id="crt-btn-power" data-tv="power" aria-pressed="' + t.on + '"><span class="crt-led" aria-hidden="true"></span>Power</button>' +
+          '<button type="button" class="crt-push" id="crt-btn-play" data-tv="play" aria-pressed="' + (t.on && !t.paused) + '"' + (t.on ? '' : ' disabled') + '>' + (t.paused ? '▶ Play' : '❚❚ Pause') + '</button>' +
+          '<button type="button" class="crt-push" id="crt-btn-mute" data-tv="mute" aria-pressed="' + t.muted + '">' + (t.muted ? 'Unmute' : 'Mute') + '</button>' +
+          '<button type="button" class="crt-push" id="crt-btn-lineup" data-tv="lineup" aria-pressed="' + showLineup + '"' + (t.on ? '' : ' disabled') + '>Lineup</button>' +
+        '</div></div></div></div></section>';
+  }
+  // In-place sync: TV controls never call app.render(), so the canvas, focus and the broadcast keep running.
+  function syncTv(app) {
+    var t = tvState(app), list = lineupList(app), n = Math.max(1, list.length), ch = list[t.channel] || {};
+    var box = document.getElementById('crt-tv'); if (!box) return;
+    var showLineup = !t.on || t.showLineup, vol = Math.round(t.volume * 100), el;
+    box.classList.toggle('is-on', t.on); box.classList.toggle('is-paused', !!t.paused); box.classList.toggle('is-muted', !!t.muted);
+    if ((el = document.getElementById('crt-lineup'))) el.hidden = !showLineup;
+    if ((el = document.getElementById('crt-canvas'))) { el.hidden = showLineup; el.setAttribute('aria-label', 'Livestream broadcast: ' + (ch.artist || '') + ' — ' + (ch.title || '')); }
+    if ((el = document.getElementById('crt-status'))) el.textContent = t.on ? (t.paused ? 'Paused · ' : 'Live · ') + 'channel ' + (t.channel + 1) + ' of ' + n : 'TV off · tonight’s lineup on screen';
+    if ((el = document.getElementById('crt-knob-power'))) { el.setAttribute('aria-checked', String(t.on)); el.style.setProperty('--rot', (t.on ? 45 : -45) + 'deg'); }
+    if ((el = document.getElementById('crt-knob-channel'))) { el.setAttribute('aria-valuenow', t.channel); el.setAttribute('aria-valuetext', 'Channel ' + (t.channel + 1) + ': ' + (ch.artist || '')); el.style.setProperty('--rot', knobRot(t.channel, 0, Math.max(0, n - 1)) + 'deg'); }
+    if ((el = document.getElementById('crt-knob-volume'))) { el.setAttribute('aria-valuenow', vol); el.setAttribute('aria-valuetext', vol <= 0 ? 'Muted' : vol + '%'); el.style.setProperty('--rot', knobRot(vol, 0, 100) + 'deg'); }
+    if ((el = document.getElementById('crt-btn-power'))) el.setAttribute('aria-pressed', String(t.on));
+    if ((el = document.getElementById('crt-btn-play'))) { el.disabled = !t.on; el.setAttribute('aria-pressed', String(t.on && !t.paused)); el.textContent = t.paused ? '▶ Play' : '❚❚ Pause'; }
+    if ((el = document.getElementById('crt-btn-mute'))) { el.setAttribute('aria-pressed', String(!!t.muted)); el.textContent = t.muted ? 'Unmute' : 'Mute'; }
+    if ((el = document.getElementById('crt-btn-lineup'))) { el.disabled = !t.on; el.setAttribute('aria-pressed', String(showLineup)); }
+    // live audio channel: quiet, only while the set is on and playing
+    app.audio.setVolume('live', t.volume); app.audio.setMuted('live', !!t.muted);
+    if (t.on && !t.paused) { if (!app.audio.isOn('live')) app.audio.startDrone('live', [174.61, 261.63, 349.23], 0.022, 'live'); }
+    else app.audio.stop('live');
+    if (t.on && !showLineup) startTvLoop(app); else stopTvLoop();
+  }
+  function tvAction(app, a) {
+    var t = tvState(app), n = Math.max(1, lineupList(app).length);
+    if (a === 'power') { t.on = !t.on; t.paused = false; t.showLineup = false; if (t.on) tv.t = 0; }
+    else if (a === 'play' && t.on) t.paused = !t.paused;
+    else if (a === 'mute') t.muted = !t.muted;
+    else if (a === 'lineup' && t.on) t.showLineup = !t.showLineup;
+    else if (a === 'channel') { t.channel = (t.channel + 1) % n; tv.t = 0; }
+    syncTv(app);
+  }
+  function setKnob(app, kind, v) {
+    var t = tvState(app), n = Math.max(1, lineupList(app).length);
+    if (kind === 'channel') { var c = ((Math.round(v) % n) + n) % n; if (c !== t.channel) { t.channel = c; tv.t = 0; } }
+    else t.volume = Math.max(0, Math.min(1, Math.round(v) / 100));
+    syncTv(app);
+  }
+  function bindTv(app, root) {
+    var t = tvState(app);
+    root.querySelectorAll('[data-knob]').forEach(function (k) {
+      var kind = k.getAttribute('data-knob');
+      k.addEventListener('keydown', function (e) {
+        var cur = kind === 'channel' ? t.channel : Math.round(t.volume * 100), step = kind === 'channel' ? 1 : 5, n = Math.max(1, lineupList(app).length), v = null;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowRight') v = cur + step;
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') v = cur - step;
+        else if (e.key === 'PageUp') v = cur + step * 4;
+        else if (e.key === 'PageDown') v = cur - step * 4;
+        else if (e.key === 'Home') v = 0;
+        else if (e.key === 'End') v = kind === 'channel' ? n - 1 : 100;
+        else if (e.key === 'Enter' || e.key === ' ') v = kind === 'channel' ? cur + 1 : (cur > 0 ? 0 : 60);
+        if (v === null) return;
+        e.preventDefault();
+        if (kind === 'volume') v = Math.max(0, Math.min(100, v));
+        setKnob(app, kind, v);
+      });
+      // drag up/down (or around) to turn; a tap without movement steps the channel or nudges the volume by 10
+      k.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); try { k.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        try { k.focus({ preventScroll: true }); } catch (err) { k.focus(); }
+        var r = k.getBoundingClientRect();
+        tv.drag = { id: e.pointerId, y: e.clientY, x: e.clientX, moved: false, start: kind === 'channel' ? t.channel : Math.round(t.volume * 100), right: e.clientX >= r.left + r.width / 2 };
+      });
+      k.addEventListener('pointermove', function (e) {
+        var d = tv.drag; if (!d || d.id !== e.pointerId) return;
+        var delta = (d.y - e.clientY) + (e.clientX - d.x) * 0.5;
+        if (Math.abs(delta) > 4) d.moved = true;
+        if (d.moved) setKnob(app, kind, kind === 'channel' ? d.start + Math.round(delta / 28) : Math.max(0, Math.min(100, d.start + delta * 0.8)));
+      });
+      function end(e) {
+        var d = tv.drag; if (!d || d.id !== e.pointerId) return;
+        tv.drag = null;
+        if (!d.moved && e.type === 'pointerup') setKnob(app, kind, kind === 'channel' ? t.channel + 1 : Math.max(0, Math.min(100, Math.round(t.volume * 100) + (d.right ? 10 : -10))));
+      }
+      k.addEventListener('pointerup', end); k.addEventListener('pointercancel', end);
+    });
+    syncTv(app); // re-acquire the canvas after any re-render; resumes the broadcast if the set was left on
+  }
+  function stopTvLoop() { if (tv.raf) { cancelAnimationFrame(tv.raf); tv.raf = 0; } tv.canvas = null; tv.ctx = null; }
+  function startTvLoop(app) {
+    var c = document.getElementById('crt-canvas'); if (!c) { stopTvLoop(); return; }
+    if (tv.raf) { cancelAnimationFrame(tv.raf); tv.raf = 0; }
+    tv.canvas = c; tv.ctx = c.getContext('2d'); tv.app = app; tv.last = 0;
+    var reduced = false; try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduced = false; }
+    var t = tvState(app);
+    if (reduced || t.paused) { drawTv(app, tv.t); return; } // one still frame, no loop
+    function frame(now) {
+      if (!tv.canvas || tv.canvas !== c || !c.isConnected) { tv.raf = 0; return; }
+      var dt = tv.last ? Math.min(0.1, (now - tv.last) / 1000) : 0; tv.last = now; tv.t += dt;
+      drawTv(app, tv.t);
+      tv.raf = requestAnimationFrame(frame);
+    }
+    tv.raf = requestAnimationFrame(frame);
+  }
+  function drawTv(app, time) {
+    var c = tv.canvas, x = tv.ctx; if (!c || !x) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(c.clientWidth * dpr), chh = Math.round(c.clientHeight * dpr);
+    if (!cw || !chh) return;
+    if (c.width !== cw || c.height !== chh) { c.width = cw; c.height = chh; }
+    var w = cw, h = chh, t = tvState(app), list = lineupList(app), show = list[t.channel] || { artist: 'Mossline', title: 'Evening broadcast', tag: '' };
+    var u = Math.min(w, h) / 100; // scene unit
+    var hue = [28, 205, 275][t.channel % 3]; // studio tint per show: ember, river blue, dusk violet
+    // back wall
+    var bg = x.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, 'hsl(' + hue + ',40%,15%)'); bg.addColorStop(1, 'hsl(' + (hue + 8) + ',42%,6%)');
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    // warm lamp pool upper-right
+    var lamp = x.createRadialGradient(w * 0.78, h * 0.22, 0, w * 0.78, h * 0.22, w * 0.45);
+    lamp.addColorStop(0, 'hsla(38,90%,62%,0.32)'); lamp.addColorStop(1, 'hsla(38,90%,40%,0)');
+    x.fillStyle = lamp; x.fillRect(0, 0, w, h);
+    // fireside glow, flickering
+    var flick = 0.78 + 0.12 * Math.sin(time * 7.1) + 0.07 * Math.sin(time * 13.3 + 1.7) + 0.05 * Math.sin(time * 3.2);
+    var fx = w * 0.7, fy = h * 0.86;
+    var glow = x.createRadialGradient(fx, fy, 0, fx, fy, w * 0.42 * flick);
+    glow.addColorStop(0, 'hsla(30,100%,60%,' + (0.55 * flick).toFixed(3) + ')'); glow.addColorStop(0.5, 'hsla(18,95%,40%,0.18)'); glow.addColorStop(1, 'hsla(18,95%,30%,0)');
+    x.fillStyle = glow; x.fillRect(0, 0, w, h);
+    // flames
+    for (var i = 0; i < 6; i++) {
+      var ph = time * (2.3 + i * 0.37) + i * 1.9, fw = u * (4 + (i % 3) * 1.4), fh = u * (10 + 5 * Math.sin(ph) + 3 * Math.sin(ph * 2.3));
+      var bx = fx + (i - 2.5) * u * 3.2, sway = Math.sin(ph * 1.3) * u * 1.6;
+      var fl = x.createLinearGradient(bx, fy, bx, fy - fh);
+      fl.addColorStop(0, 'hsla(22,100%,55%,0.9)'); fl.addColorStop(0.6, 'hsla(40,100%,62%,0.7)'); fl.addColorStop(1, 'hsla(50,100%,80%,0)');
+      x.fillStyle = fl; x.beginPath(); x.moveTo(bx - fw / 2, fy);
+      x.quadraticCurveTo(bx - fw / 2 + sway, fy - fh * 0.55, bx + sway * 1.4, fy - fh);
+      x.quadraticCurveTo(bx + fw / 2 + sway, fy - fh * 0.55, bx + fw / 2, fy); x.closePath(); x.fill();
+    }
+    // logs
+    x.fillStyle = 'hsl(20,30%,10%)'; x.beginPath(); x.ellipse(fx, fy + u * 1.5, u * 13, u * 2.2, 0, 0, Math.PI * 2); x.fill();
+    // speaker silhouette with warm rim light, gently breathing, against a soft studio spotlight
+    var sx = w * 0.3, sy = h * 0.92, br = Math.sin(time * 1.4) * u * 0.4;
+    var spot = x.createRadialGradient(sx, sy - u * 38, 0, sx, sy - u * 34, u * 42);
+    spot.addColorStop(0, 'hsla(' + (hue + 12) + ',55%,48%,0.55)'); spot.addColorStop(1, 'hsla(' + hue + ',55%,30%,0)');
+    x.fillStyle = spot; x.fillRect(0, 0, w, h);
+    x.fillStyle = 'hsl(' + hue + ',25%,6%)';
+    x.beginPath(); x.moveTo(sx - u * 17, sy); x.quadraticCurveTo(sx - u * 15, sy - u * 26 - br, sx, sy - u * 28 - br); x.quadraticCurveTo(sx + u * 15, sy - u * 26 - br, sx + u * 17, sy); x.closePath(); x.fill();
+    x.beginPath(); x.arc(sx, sy - u * 37 - br, u * 8.5, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = 'hsla(32,100%,62%,' + (0.35 + 0.2 * flick).toFixed(3) + ')'; x.lineWidth = Math.max(1, u * 0.7);
+    x.beginPath(); x.arc(sx, sy - u * 37 - br, u * 8.5, -0.9, 0.9); x.stroke();
+    // microphone on a stand
+    x.strokeStyle = 'hsl(30,10%,22%)'; x.lineWidth = Math.max(1, u * 0.8);
+    x.beginPath(); x.moveTo(sx + u * 14, sy); x.lineTo(sx + u * 14, sy - u * 24); x.lineTo(sx + u * 9, sy - u * 30); x.stroke();
+    x.fillStyle = 'hsl(30,12%,26%)'; x.beginPath(); x.ellipse(sx + u * 8, sy - u * 31.5, u * 2, u * 3.2, -0.7, 0, Math.PI * 2); x.fill();
+    // audio spectrum, bottom strip
+    var bars = 24, bw = w * 0.3 / bars, base = h * 0.3, left = w * 0.64; // VU strip under the CH bug, clear of the speaker
+    for (var b = 0; b < bars; b++) {
+      var lv = 0.35 + 0.3 * Math.sin(time * 3.1 + b * 0.55) + 0.2 * Math.sin(time * 5.7 + b * 1.3) + 0.15 * Math.sin(time * 1.3 + b * 0.2);
+      if (t.muted) lv *= 0.25;
+      var bh = Math.max(u * 0.6, lv * u * 9 * (0.5 + t.volume));
+      x.fillStyle = 'hsla(' + (36 + b) + ',95%,' + (52 + lv * 12).toFixed(0) + '%,0.85)';
+      x.fillRect(left + b * bw, base - bh, bw * 0.62, bh);
+    }
+    // ● LIVE bug
+    var blink = 0.55 + 0.45 * Math.abs(Math.sin(time * 2.2));
+    x.fillStyle = 'rgba(0,0,0,0.45)'; roundRect(x, w * 0.04, h * 0.06, u * 21, u * 8, u * 1.6); x.fill();
+    x.fillStyle = 'rgba(255,64,48,' + blink.toFixed(3) + ')'; x.beginPath(); x.arc(w * 0.04 + u * 4.4, h * 0.06 + u * 4, u * 1.9, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#ffe9c7'; x.font = '700 ' + Math.round(u * 4.6) + 'px ui-monospace, "Cascadia Mono", Consolas, monospace'; x.textBaseline = 'middle';
+    x.fillText('LIVE', w * 0.04 + u * 8, h * 0.06 + u * 4.2);
+    x.textAlign = 'right'; x.fillStyle = 'rgba(255,233,199,0.75)'; x.font = '600 ' + Math.round(u * 3.6) + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
+    x.fillText('CH ' + (t.channel + 1) + (t.muted ? ' · MUTE' : ''), w * 0.96, h * 0.06 + u * 4.2); x.textAlign = 'left';
+    // lower-third banner
+    var by = h * 0.82, bhh = h * 0.15;
+    var band = x.createLinearGradient(0, by, w, by); band.addColorStop(0, 'rgba(20,10,4,0.86)'); band.addColorStop(1, 'rgba(20,10,4,0.55)');
+    x.fillStyle = band; x.fillRect(0, by, w, bhh);
+    x.fillStyle = 'hsl(36,95%,58%)'; x.fillRect(0, by, u * 1.4, bhh);
+    x.fillStyle = '#ffe9c7'; x.font = '700 ' + Math.round(u * 5) + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
+    x.fillText(String(show.artist || '').toUpperCase(), u * 4, by + bhh * 0.34);
+    x.fillStyle = 'rgba(255,226,184,0.82)'; x.font = '500 ' + Math.round(u * 3.7) + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
+    var title = String(show.title || ''), maxW = w - u * 8;
+    while (title.length > 4 && x.measureText(title).width > maxW) title = title.slice(0, -2);
+    if (title !== String(show.title || '')) title = title.replace(/\s*\S*$/, '') + '…';
+    x.fillText(title, u * 4, by + bhh * 0.72);
+    // rolling refresh bar
+    var ry = ((time * 0.18) % 1.2 - 0.1) * h;
+    var roll = x.createLinearGradient(0, ry - h * 0.06, 0, ry + h * 0.06);
+    roll.addColorStop(0, 'rgba(255,240,210,0)'); roll.addColorStop(0.5, 'rgba(255,240,210,0.05)'); roll.addColorStop(1, 'rgba(255,240,210,0)');
+    x.fillStyle = roll; x.fillRect(0, ry - h * 0.06, w, h * 0.12);
+    if (t.paused) {
+      x.fillStyle = 'rgba(0,0,0,0.45)'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#ffe9c7'; x.textAlign = 'center'; x.font = '700 ' + Math.round(u * 7) + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
+      x.fillText('❚❚ PAUSED', w / 2, h * 0.45); x.textAlign = 'left';
+    }
+    x.textBaseline = 'alphabetic';
+  }
+  function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
 
   /* =================== Surface 4: FourThought =================== */
   var TYPE_COLOR = { reflection: 'var(--speaker-violet)', statement: 'var(--speaker-blue)', prediction: 'var(--iris)', question: 'var(--speaker-orange)' };
@@ -7610,8 +8078,10 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 <script>
 /* ---- src/surfaces-quests.js ---- */
 /* Cognicist One-Day Prototype — Quests & Tasks surface (Wave 3, upgraded in Round 2 · Wave C).
- * Three timescales: Era (years) → Saga (a season) → Quest (weeks, with checkable tasks).
- * Scopes: Community · Personal · Connections · Global, filtered by two multi-select checkbox dropdowns (Scope / Scale).
+ * Three timescales: Era (years) → Saga (a season) → Quest (weeks, Main or Side, with checkable tasks).
+ * Filters: Scope (Personal · Connections · Community · Global) and Scale (Era · Saga · Main Quest · Side Quest) checkbox
+ * dropdowns plus a Start / End date range. Round 5 · Wave 5C: Hide any card for now (Hidden bar restores it), tap an Era /
+ * Saga to add a task inline, ↑↓ / drag to reorder sibling cards (saved), and a ◆ label popover on the Gantt.
  * Two views of the same list in folder tabs: To Do List, and a Gantt timeline (pure HTML/CSS, internally scrollable,
  * zoomable Years ↔ Months ↔ Weeks ↔ Days, with a Moon-phase strip and ◆ milestones).
  * Tasks can be edited, deleted and reordered; a natural-language due date in a task's text ("by Dec 14", "next Monday")
@@ -7625,20 +8095,24 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DAY = 86400000;
+  var WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var SCALE_RANK = { era: 0, saga: 1, quest: 2 };
-  var SCOPE_RANK = { community: 0, personal: 1, connections: 2, global: 3 };
-  var SCOPES = [['community', 'Community'], ['personal', 'Personal'], ['connections', 'Connections'], ['global', 'Global']];
-  var SCALES = [['era', 'Era'], ['saga', 'Saga'], ['quest', 'Quest']];
+  var SCOPE_RANK = { personal: 0, connections: 1, community: 2, global: 3 };
+  var SCOPES = [['personal', 'Personal'], ['connections', 'Connections'], ['community', 'Community'], ['global', 'Global']];
+  // Filter keys. Stored quests keep scale 'quest' + kind 'main' | 'side'; scaleKey() maps them onto these four.
+  var SCALES = [['era', 'Era'], ['saga', 'Saga'], ['main-quest', 'Main Quest'], ['side-quest', 'Side Quest']];
   var ZOOMS = ['years', 'months', 'weeks', 'days'];
   var ZOOM_LABEL = { years: 'Years', months: 'Months', weeks: 'Weeks', days: 'Days' };
   var ui = {
-    scopes: { community: true, personal: true, connections: true, global: true },
-    scales: { era: true, saga: true, quest: true },
+    scopes: { personal: true, connections: true, community: true, global: true },
+    scales: { era: true, saga: true, 'main-quest': true, 'side-quest': true },
+    dateFrom: '', dateTo: '', hidden: [], addOpen: {}, msPop: null,
     view: 'hierarchy', zoom: 'months', dd: null, sharedOpen: false,
     formOpen: false, formError: '', selectedId: null, selectedMs: null, form: null,
     msOpen: false, msForm: null, msError: '', editing: null, ganttScroll: null, zoomAnchor: null, win: null
   };
   var drag = { questId: null, taskId: null };
+  var cdrag = { id: null, parent: null };
   var gesture = { acc: 0, last: 0, pinch: 0 };
   var appRef = null, docBound = false;
 
@@ -7657,6 +8131,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var sameYear = new Date(a).getUTCFullYear() === new Date(b).getUTCFullYear();
     return fmtDay(a, !sameYear) + ' → ' + fmtDay(b, true);
   }
+  function fmtLong(ms) { var d = new Date(ms); return WEEKDAYS[d.getUTCDay()] + ', ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
   function daysIn(y, m) { return new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
 
   /* ---------- natural-language due dates (no libraries) ----------
@@ -7750,24 +8225,47 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
   /* ---------- labels + tones (Living Garden, never Verity/Valence hues) ---------- */
   function tone(q) { return q.scale === 'quest' ? 'main' : q.scale; }
-  function scaleLabel(q) { return q.scale === 'era' ? 'Era' : q.scale === 'saga' ? 'Saga' : 'Quest'; }
+  function scaleKey(q) {
+    if (q.scale === 'era' || q.scale === 'saga') return q.scale;
+    return q.scale === 'side-quest' || (q.scale !== 'main-quest' && q.kind === 'side') ? 'side-quest' : 'main-quest';
+  }
+  function scaleLabel(q) { var k = scaleKey(q); return k === 'era' ? 'Era' : k === 'saga' ? 'Saga' : k === 'side-quest' ? 'Side Quest' : 'Main Quest'; }
+  function badgeTone(q) { return scaleKey(q) === 'side-quest' ? 'side' : tone(q); }
   function scopeKey(q) { return SCOPE_RANK.hasOwnProperty(q.scope) ? q.scope : 'community'; }
   function scopeLabel(q) { var k = scopeKey(q); for (var i = 0; i < SCOPES.length; i++) if (SCOPES[i][0] === k) return SCOPES[i][1]; return 'Community'; }
 
   /* ---------- tree + filters ---------- */
-  function index(all) {
-    var byId = {}, kids = {};
+  // Siblings sort by scale → (top level: scope) → start → title, then the user's saved order (app.moveQuest) wins.
+  function index(all, app) {
+    var byId = {}, kids = {}, order = {};
+    app = app || appRef;
+    if (app && app.getQuestOrder) order = app.getQuestOrder();
     all.forEach(function (q) { byId[q.id] = q; });
     all.forEach(function (q) {
       var p = q.parentId && byId[q.parentId] ? q.parentId : '';
       (kids[p] = kids[p] || []).push(q);
     });
     Object.keys(kids).forEach(function (k) {
-      kids[k].sort(function (a, b) { return (SCALE_RANK[a.scale] - SCALE_RANK[b.scale]) || (parseIso(a.start) - parseIso(b.start)) || a.title.localeCompare(b.title); });
+      kids[k].sort(function (a, b) { return (SCALE_RANK[a.scale] - SCALE_RANK[b.scale]) || (k === '' ? SCOPE_RANK[scopeKey(a)] - SCOPE_RANK[scopeKey(b)] : 0) || (parseIso(a.start) - parseIso(b.start)) || a.title.localeCompare(b.title); });
+      var saved = order[k] || [];
+      if (saved.length) {
+        var pos = {}; saved.forEach(function (id, i) { pos[id] = i; });
+        kids[k] = kids[k].map(function (q, i) { return { q: q, k: pos.hasOwnProperty(q.id) ? pos[q.id] : saved.length + i }; })
+          .sort(function (x, y) { return x.k - y.k; }).map(function (x) { return x.q; });
+      }
     });
     return { byId: byId, kids: kids };
   }
-  function matches(q) { return !!ui.scopes[scopeKey(q)] && !!ui.scales[q.scale]; }
+  function parentKey(q, idx) { return q.parentId && idx.byId[q.parentId] ? q.parentId : ''; }
+  // Start / End date filter: keep items whose [start, end] overlaps the chosen range (either end may be open).
+  function dateOk(q) {
+    var fs = parseIso(ui.dateFrom), fe = parseIso(ui.dateTo);
+    if (isNaN(fs) && isNaN(fe)) return true;
+    var s = parseIso(q.start), e = parseIso(q.end);
+    if (isNaN(s) || isNaN(e)) return false;
+    return (isNaN(fs) || e >= fs) && (isNaN(fe) || s <= fe);
+  }
+  function matches(q) { return !!ui.scopes[scopeKey(q)] && !!ui.scales[scaleKey(q)] && dateOk(q); }
   function countOn(set) { return Object.keys(set).filter(function (k) { return set[k]; }).length; }
   // Visible = every match plus its ancestors (ancestors that don't match render as quiet context rows).
   function visibility(all, idx) {
@@ -7789,8 +8287,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       out.push({ q: q, depth: depth, context: vis[q.id] === 'context' });
       (idx.kids[q.id] || []).forEach(function (c) { if (vis[c.id]) walk(c, depth + 1); });
     }
-    var roots = all.filter(function (q) { return vis[q.id] && !(q.parentId && vis[q.parentId]); });
-    roots.sort(function (a, b) { return (SCALE_RANK[a.scale] - SCALE_RANK[b.scale]) || (SCOPE_RANK[scopeKey(a)] - SCOPE_RANK[scopeKey(b)]) || (parseIso(a.start) - parseIso(b.start)); });
+    var roots = (idx.kids[''] || []).filter(function (q) { return vis[q.id]; });
+    all.forEach(function (q) { if (vis[q.id] && q.parentId && idx.byId[q.parentId] && !vis[q.parentId]) roots.push(q); });
     roots.forEach(function (r) { walk(r, 0); });
     return out;
   }
@@ -7806,7 +8304,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 
   /* ---------- shared item pieces ---------- */
   function badgesHtml(app, q) {
-    return '<span class="q-badge tone-' + tone(q) + '">' + scaleLabel(q) + '</span>' +
+    return '<span class="q-badge tone-' + badgeTone(q) + '">' + scaleLabel(q) + '</span>' +
       '<span class="pill q-scope" data-scope="' + scopeKey(q) + '">' + scopeLabel(q) + '</span>' +
       (q.sharedFrom ? '<span class="chip q-from">Shared by ' + app.esc(q.sharedFrom) + '</span>' : q.userAdded ? '<span class="chip">Added by you</span>' : '') +
       '<span class="mono q-dates">' + app.esc(fmtRange(q)) + '</span>';
@@ -7846,10 +8344,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function tasksHtml(app, q, prefix) {
     var n = q.tasks.length;
     var list = q.tasks.map(function (t, i) { return taskHtml(app, q, t, i, n, prefix); }).join('');
-    var add = q.scale === 'quest'
-      ? '<form class="q-addtask" data-q-addtask="' + app.esc(q.id) + '"><label class="sr-only" for="' + app.esc(prefix + '-add-' + q.id) + '">Add a task to ' + app.esc(q.title) + '</label>' +
+    var inline = q.scale !== 'quest';
+    var add = !inline || ui.addOpen[q.id]
+      ? '<form class="q-addtask' + (inline ? ' q-addtask-inline' : '') + '" data-q-addtask="' + app.esc(q.id) + '"><label class="sr-only" for="' + app.esc(prefix + '-add-' + q.id) + '">Add a task to ' + app.esc(q.title) + '</label>' +
         '<input type="text" id="' + app.esc(prefix + '-add-' + q.id) + '" maxlength="160" placeholder="A next step… add “by Dec 14” to put it on the Gantt" autocomplete="off">' +
-        '<button type="submit" class="btn btn-sm btn-ghost">+ Add task</button></form>'
+        '<button type="submit" class="btn btn-sm btn-ghost">+ Add task</button>' +
+        (inline ? '<button type="button" class="btn btn-sm btn-ghost" data-q-tap="' + app.esc(q.id) + '">Done</button>' : '') + '</form>'
       : '';
     return (list ? '<ul class="q-tasks" data-task-list="' + app.esc(q.id) + '">' + list + '</ul>' : '') + add;
   }
@@ -7858,28 +8358,63 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   }
 
   /* ---------- To Do List (hierarchy) ---------- */
-  function cardHtml(app, q, idx, vis) {
+  // Hidden = temporarily folded away (this session only); a hidden Era / Saga takes its whole subtree with it.
+  function hiddenSet(idx) {
+    ui.hidden = ui.hidden.filter(function (id) { return !!idx.byId[id]; });
+    var h = {}; ui.hidden.forEach(function (id) { h[id] = true; }); return h;
+  }
+  function cardTools(app, q, sibs) {
+    var i = sibs.indexOf(q.id), qa = app.esc(q.id), nm = app.esc(q.title);
+    var mv = function (dir, glyph, off) {
+      return '<button type="button" class="q-tool q-card-move" data-q-qmove="' + dir + '" data-q="' + qa + '" aria-label="Move ' + dir + ' “' + nm + '”" title="Move ' + dir + '"' + (off ? ' disabled' : '') + '>' + glyph + '</button>';
+    };
+    return '<span class="q-card-tools">' +
+      '<span class="q-card-grip" draggable="true" data-q-card-grip="' + qa + '" title="Drag to reorder ' + app.esc(scaleLabel(q)) + 's" aria-hidden="true">⠿</span>' +
+      mv('up', '↑', i <= 0) + mv('down', '↓', i === -1 || i >= sibs.length - 1) +
+      '<button type="button" class="btn btn-sm btn-ghost q-hide" data-q-hide="' + qa + '" aria-label="Hide “' + nm + '” for now" title="Hide for now — restore it from the Hidden bar">Hide</button></span>';
+  }
+  function cardHtml(app, q, idx, vis, hid, sibs) {
     var context = vis[q.id] === 'context';
-    var kids = (idx.kids[q.id] || []).filter(function (c) { return vis[c.id]; });
+    var kids = (idx.kids[q.id] || []).filter(function (c) { return vis[c.id] && !hid[c.id]; });
+    var kidIds = kids.map(function (c) { return c.id; });
     var parent = idx.byId[q.parentId];
     var crossScope = parent && scopeKey(parent) !== scopeKey(q);
-    var cls = 'quest-card tone-' + tone(q) + ' scale-' + q.scale + (context ? ' is-context' : '') + (ui.selectedId === q.id ? ' is-selected' : '');
-    var head = '<div class="q-card-head">' + badgesHtml(app, q) + '</div>' +
-      '<h3 class="q-title">' + app.esc(q.title) + '</h3>';
+    var tappable = !context && q.scale !== 'quest', open = tappable && !!ui.addOpen[q.id];
+    var cls = 'quest-card tone-' + tone(q) + ' scale-' + q.scale + (context ? ' is-context' : '') + (ui.selectedId === q.id ? ' is-selected' : '') + (tappable ? ' is-tappable' : '') + (open ? ' is-adding' : '');
+    var tapAttr = tappable ? ' data-q-tap="' + app.esc(q.id) + '"' : '';
+    var head = '<div class="q-card-head"' + tapAttr + '>' + badgesHtml(app, q) + cardTools(app, q, sibs) + '</div>' +
+      '<h3 class="q-title">' + (tappable
+        ? '<button type="button" class="q-title-btn" data-q-tap="' + app.esc(q.id) + '" aria-expanded="' + open + '" title="Tap to ' + (open ? 'close the' : 'add a') + ' task on this ' + scaleLabel(q) + '">' + app.esc(q.title) + '</button>'
+        : app.esc(q.title)) + '</h3>';
     var body = context
       ? '<p class="q-context-note panel-sub">Shown for context — it holds a match below.</p>'
       : (q.desc ? '<p class="q-desc">' + app.esc(q.desc) + '</p>' : '') +
         (crossScope ? '<p class="q-serves panel-sub">Serves the ' + scopeLabel(parent).toLowerCase() + ' ' + (parent.scale === 'era' ? 'era' : 'saga') + ' “' + app.esc(parent.title) + '”.</p>' : '') +
         progressHtml(q, idx) + tasksHtml(app, q, 'qh') +
         '<div class="q-actions">' + stakeBtn(app, q) + '</div>';
-    return '<article class="' + cls + '" data-quest-id="' + app.esc(q.id) + '" data-scope="' + scopeKey(q) + '" data-scale="' + q.scale + '" aria-label="' + app.esc(scaleLabel(q) + ': ' + q.title) + '">' +
+    return '<article class="' + cls + '" data-quest-id="' + app.esc(q.id) + '" data-parent-key="' + app.esc(parentKey(q, idx)) + '" data-scope="' + scopeKey(q) + '" data-scale="' + q.scale + '" data-scale-key="' + scaleKey(q) + '" aria-label="' + app.esc(scaleLabel(q) + ': ' + q.title) + '">' +
       head + body +
-      (kids.length ? '<div class="quest-children">' + kids.map(function (c) { return cardHtml(app, c, idx, vis); }).join('') + '</div>' : '') +
+      (kids.length ? '<div class="quest-children">' + kids.map(function (c) { return cardHtml(app, c, idx, vis, hid, kidIds); }).join('') + '</div>' : '') +
       '</article>';
   }
+  function hiddenBarHtml(app, idx) {
+    if (!ui.hidden.length) return '';
+    return '<div class="q-hidden-bar" id="q-hidden-bar" role="region" aria-label="Hidden for now">' +
+      '<span class="q-hidden-label mono">Hidden (' + ui.hidden.length + ')</span>' +
+      '<span class="q-hidden-chips">' + ui.hidden.map(function (id) {
+        var q = idx.byId[id];
+        return '<button type="button" class="chip q-unhide" data-q-unhide="' + app.esc(id) + '" aria-label="Show “' + app.esc(q.title) + '” again" title="Show again">' +
+          '<span class="q-unhide-kind mono">' + scaleLabel(q) + '</span> ' + app.esc(q.title) + ' <span aria-hidden="true">↺</span></button>';
+      }).join('') + '</span>' +
+      '<button type="button" class="btn btn-sm btn-ghost q-unhide-all" data-q-unhide-all="1">Show all</button></div>';
+  }
   function hierarchyHtml(app, all, idx, v) {
-    var roots = ordered(all, idx, v.vis).filter(function (r) { return r.depth === 0; });
-    return '<div class="q-hierarchy" id="q-hierarchy">' + roots.map(function (r) { return cardHtml(app, r.q, idx, v.vis); }).join('') + '</div>';
+    var hid = hiddenSet(idx);
+    var roots = ordered(all, idx, v.vis).filter(function (r) { return r.depth === 0 && !hid[r.q.id]; }).map(function (r) { return r.q; });
+    var rootIds = roots.map(function (q) { return q.id; });
+    return '<div class="q-hierarchy" id="q-hierarchy">' + hiddenBarHtml(app, idx) +
+      (roots.length ? roots.map(function (q) { return cardHtml(app, q, idx, v.vis, hid, rootIds); }).join('')
+        : '<p class="panel-sub q-all-hidden">Everything that matches is hidden for now — tap <strong>Show all</strong> to bring it back.</p>') + '</div>';
   }
 
   /* ---------- Gantt timeline ---------- */
@@ -7957,6 +8492,50 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       '<div class="q-actions q-ms-actions"><button type="submit" class="btn btn-sm btn-primary" id="q-ms-submit">Add milestone</button><button type="button" class="btn btn-sm btn-ghost" data-q-ms="cancel">Cancel</button></div>' +
       (ui.msError ? '<p class="q-form-error" role="alert">' + app.esc(ui.msError) + '</p>' : '') +
       '</form>';
+  }
+  /* Milestone label (popover): what the ◆ is, what it belongs to and its exact date. Lives outside .gantt-scroll so it
+   * never clips; positionPop() pins it under its diamond after every render and on sideways scroll. */
+  function popHtml(app, idx, milestones) {
+    var p = ui.msPop; if (!p) return '';
+    var title, type, iso, link, anchor, acts = '', done = false, owner = null;
+    if (p.type === 'task') {
+      var q = idx.byId[p.q], t = q && q.tasks.filter(function (x) { return x.id === p.t; })[0], due = t && taskDue(t);
+      if (!due) { ui.msPop = null; return ''; }
+      title = t.text; type = 'Task due date'; iso = due.iso; owner = q; done = t.done;
+      anchor = '.gantt-ms[data-ms-task="' + p.t + '"]';
+      acts = '<button type="button" class="btn btn-sm btn-primary" data-q-pop-open="1">Open in To Do</button>';
+    } else {
+      var m = milestones.filter(function (x) { return x.id === p.id; })[0];
+      if (!m) { ui.msPop = null; return ''; }
+      title = m.title; type = 'Milestone'; iso = m.date; owner = m.questId ? idx.byId[m.questId] : null;
+      anchor = '.gantt-ms[data-q-ms-pick="' + p.id + '"]';
+      acts = (owner ? '<button type="button" class="btn btn-sm btn-ghost" data-q-pop-open="1">Open in To Do</button>' : '') +
+        '<button type="button" class="btn btn-sm btn-ghost q-pop-del" data-q-ms-del="' + app.esc(m.id) + '">✕ Delete</button>';
+    }
+    link = owner ? (p.type === 'task' ? 'Task on ' : 'Linked to ') + scaleLabel(owner) + ' “' + app.esc(owner.title) + '”' : 'Standalone milestone';
+    return '<div class="gantt-pop" id="q-ms-pop" role="dialog" aria-labelledby="q-ms-pop-title" aria-describedby="q-ms-pop-date" data-pop-type="' + p.type + '" data-anchor="' + app.esc(anchor) + '">' +
+      '<span class="gantt-pop-arrow" aria-hidden="true"></span>' +
+      '<div class="gantt-pop-head"><span class="q-badge gantt-pop-type' + (p.type === 'task' ? ' is-task' : '') + '">◆ ' + type + '</span>' + (done ? '<span class="chip gantt-pop-done">Done</span>' : '') +
+        '<button type="button" class="q-tool gantt-pop-x" data-q-pop-close="1" aria-label="Close milestone label">✕</button></div>' +
+      '<p class="gantt-pop-title" id="q-ms-pop-title">' + app.esc(title) + '</p>' +
+      '<p class="gantt-pop-date mono" id="q-ms-pop-date"><time datetime="' + iso + '">' + fmtLong(parseIso(iso)) + ' · ' + iso + '</time></p>' +
+      '<p class="gantt-pop-link panel-sub">' + link + '</p>' +
+      '<div class="gantt-pop-actions">' + acts + '<button type="button" class="btn btn-sm btn-ghost" data-q-pop-close="1">Close</button></div></div>';
+  }
+  function positionPop(root) {
+    var pop = root && root.querySelector('#q-ms-pop'), g = root && root.querySelector('.q-gantt');
+    if (!pop || !g) return;
+    var anc = g.querySelector(pop.getAttribute('data-anchor'));
+    if (!anc) { pop.hidden = true; return; }
+    pop.hidden = false;
+    var gr = g.getBoundingClientRect(), ar = anc.getBoundingClientRect(), sc = g.querySelector('.gantt-scroll'), sr = sc ? sc.getBoundingClientRect() : gr;
+    var room = Math.min(g.clientWidth, innerWidth - Math.max(0, gr.left) - 8);
+    var pw = Math.min(pop.offsetWidth, room);
+    var cx = Math.max(sr.left + 6, Math.min(sr.right - 6, ar.left + ar.width / 2)) - gr.left;
+    var left = Math.max(0, Math.min(room - pw, cx - pw / 2));
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(ar.bottom - gr.top + 9) + 'px';
+    pop.style.setProperty('--arrow-x', Math.round(Math.max(14, Math.min(pw - 14, cx - left))) + 'px');
   }
   function ganttHtml(app, all, idx, v, milestones) {
     var rows = ordered(all, idx, v.vis), w = windowFor(all, v, milestones), span = w.b - w.a, trackPx = w.trackPx;
@@ -8037,7 +8616,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
           '<div class="gantt-row gantt-moon-row"><div class="gantt-label gantt-axis-corner mono">Moon</div><div class="gantt-moon" aria-label="Moon phases">' + moonHtml(w) + '</div></div>' +
           '<div class="gantt-row gantt-axis-row"><div class="gantt-label gantt-axis-corner mono">Arc</div><div class="gantt-axis">' + axisHtml(w) + '</div></div>' +
           msRow + grid + todayMarker +
-        '</div></div>' + detail + '</div>';
+        '</div></div>' + popHtml(app, idx, milestones) + detail + '</div>';
   }
 
   /* ---------- shared quests ---------- */
@@ -8065,11 +8644,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   /* ---------- + New Quest ---------- */
   function blankForm() {
     var t = todayMs();
-    return { title: '', scope: 'personal', scale: 'quest', parentId: '', start: isoOf(t), end: isoOf(t + 42 * DAY), desc: '' };
+    return { title: '', scope: 'personal', scale: 'main-quest', parentId: '', start: isoOf(t), end: isoOf(t + 42 * DAY), desc: '' };
   }
   function formHtml(app, all) {
     var f = ui.form || (ui.form = blankForm());
-    var parents = all.filter(function (q) { return f.scale === 'saga' ? q.scale === 'era' : f.scale === 'quest' ? (q.scale === 'saga' || q.scale === 'era') : false; });
+    var isQuest = f.scale === 'main-quest' || f.scale === 'side-quest';
+    var parents = all.filter(function (q) { return f.scale === 'saga' ? q.scale === 'era' : isQuest ? (q.scale === 'saga' || q.scale === 'era') : false; });
     parents.sort(function (a, b) { return (a.scope === f.scope ? 0 : 1) - (b.scope === f.scope ? 0 : 1) || SCALE_RANK[b.scale] - SCALE_RANK[a.scale]; });
     var opt = function (val, label, cur) { return '<option value="' + app.esc(val) + '"' + (val === cur ? ' selected' : '') + '>' + app.esc(label) + '</option>'; };
     var parentSel = f.scale === 'era'
@@ -8081,7 +8661,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       '<div class="q-new-grid">' +
         '<label class="q-field q-field-wide"><span>Title</span><input type="text" id="q-new-title" maxlength="90" required placeholder="e.g. Repair the tool library roof" value="' + app.esc(f.title) + '"></label>' +
         '<label class="q-field"><span>Scope</span><select id="q-new-scope">' + SCOPES.map(function (s) { return opt(s[0], s[1], f.scope); }).join('') + '</select></label>' +
-        '<label class="q-field"><span>Scale</span><select id="q-new-scale">' + opt('era', 'Era (years)', f.scale) + opt('saga', 'Saga (a season)', f.scale) + opt('quest', 'Quest (weeks)', f.scale) + '</select></label>' +
+        '<label class="q-field"><span>Scale</span><select id="q-new-scale">' + opt('era', 'Era (years)', f.scale) + opt('saga', 'Saga (a season)', f.scale) + opt('main-quest', 'Main Quest (weeks)', f.scale) + opt('side-quest', 'Side Quest (weeks)', f.scale) + '</select></label>' +
         '<label class="q-field q-field-wide"><span>Parent ' + (f.scale === 'saga' ? 'Era' : 'Era / Saga') + '</span>' + parentSel + '</label>' +
         '<label class="q-field"><span>Start</span><input type="date" id="q-new-start" required value="' + app.esc(f.start) + '"></label>' +
         '<label class="q-field"><span>End</span><input type="date" id="q-new-end" required value="' + app.esc(f.end) + '"></label>' +
@@ -8091,7 +8671,14 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       '<div class="q-actions"><button type="submit" class="btn btn-primary" id="q-new-submit">Add quest</button><button type="button" class="btn btn-ghost" data-q-new="cancel">Cancel</button></div>' +
       '</form>';
   }
-  function reveal(q) { ui.scopes[scopeKey(q)] = true; ui.scales[q.scale] = true; }
+  // Make a just-added quest visible: its scope + scale on, dates cleared, it and its ancestors un-hidden.
+  function reveal(q) {
+    ui.scopes[scopeKey(q)] = true; ui.scales[scaleKey(q)] = true; ui.dateFrom = ''; ui.dateTo = '';
+    var up = {}, all = appRef ? appRef.getQuests() : [], byId = {};
+    all.forEach(function (x) { byId[x.id] = x; });
+    for (var x = q; x && !up[x.id]; x = byId[x.parentId]) up[x.id] = true;
+    ui.hidden = ui.hidden.filter(function (id) { return !up[id]; });
+  }
   function submitForm(app) {
     var f = ui.form; if (!f) return;
     var s = parseIso(f.start), e = parseIso(f.end);
@@ -8117,7 +8704,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     if (ui.msError) { app.render(); var bad = document.getElementById(!f.title.trim() ? 'q-ms-title' : 'q-ms-date'); if (bad) bad.focus(); return; }
     var m = app.addQuestMilestone({ title: f.title, date: f.date, questId: f.questId || null });
     if (!m) { ui.msError = 'That milestone could not be saved.'; app.render(); return; }
-    ui.msOpen = false; ui.msForm = null; ui.selectedMs = m.id; ui.selectedId = null;
+    ui.msOpen = false; ui.msForm = null; ui.selectedMs = m.id; ui.selectedId = null; ui.msPop = null;
     var t = parseIso(m.date), w = ui.win;
     if (w && (t < w.a || t >= w.b)) ui.zoom = 'years';
     ui.zoomAnchor = { ms: t + DAY / 2, x: null }; ui.ganttScroll = null;
@@ -8130,13 +8717,13 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function yamlStr(s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
   function questsMarkdown(app) {
     app = app || appRef;
-    var all = app.getQuests(), idx = index(all), v = visibility(all, idx), rows = ordered(all, idx, v.vis);
+    var all = app.getQuests(), idx = index(all, app), v = visibility(all, idx), rows = ordered(all, idx, v.vis);
     var ms = app.getQuestMilestones ? app.getQuestMilestones() : [];
     var today = isoOf(todayMs()), community = (app.data && app.data.meta && app.data.meta.communityName) || 'Rhizome';
     var lines = ['---', 'title: ' + yamlStr('Rhizome Quests — ' + community), 'exported: ' + today, 'tags: [rhizome, arc1, quests]', '---', '',
       '# Rhizome Quests — ' + community, '',
       '> Exported ' + today + ' from Thoughtloom × A Rhizome Community (ARC 1). Scope: ' + SCOPES.filter(function (s) { return ui.scopes[s[0]]; }).map(function (s) { return s[1]; }).join(', ') +
-        ' · Scale: ' + SCALES.filter(function (s) { return ui.scales[s[0]]; }).map(function (s) { return s[1]; }).join(', ') + '. Tasks use Obsidian Tasks syntax (📅 = due).', ''];
+        (ui.dateFrom || ui.dateTo ? ' · Dates: ' + (ui.dateFrom || '…') + ' → ' + (ui.dateTo || '…') : '') + ' · Scale: ' + SCALES.filter(function (s) { return ui.scales[s[0]]; }).map(function (s) { return s[1]; }).join(', ') + '. Tasks use Obsidian Tasks syntax (📅 = due).', ''];
     var gantt = { era: [], saga: [], quest: [], ms: [] }, n = 0;
     rows.forEach(function (r) {
       var q = r.q, h = q.scale === 'era' ? '##' : q.scale === 'saga' ? '###' : '####';
@@ -8176,7 +8763,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var open = ui.dd === key, n = countOn(set);
     var menu = open
       ? '<div class="q-dd-menu" id="q-dd-' + key + '" role="group" aria-label="' + label + ' filter">' + opts.map(function (o) {
-          var c = all.filter(function (q) { return key === 'scope' ? scopeKey(q) === o[0] : q.scale === o[0]; }).length;
+          var c = all.filter(function (q) { return key === 'scope' ? scopeKey(q) === o[0] : scaleKey(q) === o[0]; }).length;
           return '<label class="q-dd-opt" for="q-dd-' + key + '-' + o[0] + '"><input type="checkbox" id="q-dd-' + key + '-' + o[0] + '" data-q-' + key + '-cb="' + o[0] + '"' + (set[o[0]] ? ' checked' : '') + '>' +
             '<span class="q-dd-name">' + o[1] + '</span><span class="q-dd-count mono">' + c + '</span></label>';
         }).join('') +
@@ -8189,6 +8776,10 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function filtersHtml(app, all) {
     return '<div class="q-filters" role="toolbar" aria-label="Filter and export quests">' +
       ddHtml(app, 'scope', 'Scope', SCOPES, ui.scopes, all) + ddHtml(app, 'scale', 'Scale', SCALES, ui.scales, all) +
+      '<div class="q-datefilter' + (ui.dateFrom || ui.dateTo ? ' is-filtered' : '') + '" role="group" aria-label="Filter by date range">' +
+        '<label class="q-df-field" for="q-df-from"><span>Start date</span><input type="date" id="q-df-from" value="' + app.esc(ui.dateFrom) + '"' + (ui.dateTo ? ' max="' + app.esc(ui.dateTo) + '"' : '') + '></label>' +
+        '<label class="q-df-field" for="q-df-to"><span>End date</span><input type="date" id="q-df-to" value="' + app.esc(ui.dateTo) + '"' + (ui.dateFrom ? ' min="' + app.esc(ui.dateFrom) + '"' : '') + '></label>' +
+        (ui.dateFrom || ui.dateTo ? '<button type="button" class="btn btn-sm btn-ghost q-df-clear" data-q-df-clear="1">Clear dates</button>' : '') + '</div>' +
       '<div class="q-export"><button type="button" class="btn btn-sm btn-ghost" data-q-export="download" title="Download an Obsidian-ready Markdown file: tasks with 📅 due dates + an editable Mermaid Gantt">⤓ Export .md</button>' +
       '<button type="button" class="btn btn-sm btn-ghost" data-q-export="copy" title="Copy the same Markdown to the clipboard">Copy .md</button></div>' +
       '</div>';
@@ -8200,7 +8791,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     if (ui.selectedId && !all.some(function (q) { return q.id === ui.selectedId; })) ui.selectedId = null;
     var milestones = app.getQuestMilestones ? app.getQuestMilestones() : [];
     if (ui.selectedMs && !milestones.some(function (m) { return m.id === ui.selectedMs; })) ui.selectedMs = null;
-    var idx = index(all), v = visibility(all, idx);
+    var idx = index(all, app), v = visibility(all, idx);
     var tot = { done: 0, total: 0 };
     all.forEach(function (q) { q.tasks.forEach(function (t) { tot.total++; if (t.done) tot.done++; }); });
     var counts = { era: 0, saga: 0, quest: 0 };
@@ -8242,6 +8833,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       ui.ganttScroll = { w: sc.clientWidth, x: sc.scrollLeft, zoom: ui.zoom };
       sc.addEventListener('scroll', function () { ui.ganttScroll = { w: sc.clientWidth, x: sc.scrollLeft, zoom: ui.zoom }; }, { passive: true });
       bindGestures(sc, app);
+      positionPop(container);
+      sc.addEventListener('scroll', function () { positionPop(container); }, { passive: true });
     }
     if (ui.editing) {
       var ed = container.querySelector('.q-tedit-input');
@@ -8261,7 +8854,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function zoomBy(app, dir, anchor) {
     var i = ZOOMS.indexOf(ui.zoom), j = Math.max(0, Math.min(ZOOMS.length - 1, i + dir));
     if (i === j) return false;
-    ui.zoom = ZOOMS[j]; ui.zoomAnchor = anchor || null; ui.ganttScroll = null;
+    ui.zoom = ZOOMS[j]; ui.zoomAnchor = anchor || null; ui.ganttScroll = null; ui.msPop = null;
     app.render();
     return true;
   }
@@ -8305,8 +8898,46 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || !appRef || appRef.state.activePhase !== 'quests') return;
-      if (ui.dd) { var k = ui.dd; ui.dd = null; appRef.render(); focusSel('#q-dd-btn-' + k); e.preventDefault(); }
+      if (ui.dd) { var k = ui.dd; ui.dd = null; appRef.render(); focusSel('#q-dd-btn-' + k); e.preventDefault(); return; }
+      if (ui.msPop) { closePop(appRef, true); e.preventDefault(); }
     });
+  }
+  function popAnchorSel(p) { return p.type === 'task' ? '.gantt-ms[data-ms-task="' + p.t + '"]' : '.gantt-ms[data-q-ms-pick="' + p.id + '"]'; }
+  function closePop(app, refocus) { var p = ui.msPop; ui.msPop = null; app.render(); if (p && refocus) focusSel(popAnchorSel(p)); }
+  function focusPop() { focusSel('#q-ms-pop [data-q-pop-open]') || focusSel('#q-ms-pop .gantt-pop-x'); }
+  function toggleAdd(app, id) {
+    ui.addOpen[id] = !ui.addOpen[id];
+    app.render();
+    if (ui.addOpen[id]) focusSel('#qh-add-' + id) || focusSel('[data-q-addtask="' + id + '"] input');
+    else focusSel('.q-title-btn[data-q-tap="' + id + '"]');
+  }
+  // Open a quest (and optionally one task) in the To Do List: un-hide it + its ancestors, select it, scroll to it.
+  function openInTodo(app, qid, tid) {
+    var all = app.getQuests(), byId = {}, up = {};
+    all.forEach(function (x) { byId[x.id] = x; });
+    for (var x = byId[qid]; x && !up[x.id]; x = byId[x.parentId]) up[x.id] = true;
+    ui.hidden = ui.hidden.filter(function (id) { return !up[id]; });
+    ui.view = 'hierarchy'; ui.msPop = null; ui.editing = null; ui.selectedId = qid; ui.selectedMs = null;
+    app.render();
+    var el = (tid && document.querySelector('#q-hierarchy li[data-task-row="' + tid + '"]')) || document.querySelector('#q-hierarchy [data-quest-id="' + qid + '"]');
+    if (el) {
+      try { el.scrollIntoView({ block: 'center' }); } catch (e) { /* old browsers */ }
+      el.classList.add('is-flash'); setTimeout(function () { el.classList.remove('is-flash'); }, 1600);
+      if (tid) focusSel('#qh-' + tid); else focusSel('[data-q-hide="' + qid + '"]');
+    }
+  }
+  // Move a card up / down past its neighbouring *visible* sibling (filtered or hidden siblings never make a click look dead).
+  function moveCard(app, b, dir) {
+    var qid = b.getAttribute('data-q'), card = b.closest('.quest-card'); if (!card) return;
+    var key = card.getAttribute('data-parent-key') || '';
+    var vis = Array.prototype.filter.call(card.parentElement.children, function (c) { return c.classList && c.classList.contains('quest-card') && (c.getAttribute('data-parent-key') || '') === key; })
+      .map(function (c) { return c.getAttribute('data-quest-id'); });
+    var vi = vis.indexOf(qid), nb = vis[vi + (dir === 'up' ? -1 : 1)]; if (vi === -1 || !nb) return;
+    var all = app.getQuests(), full = (index(all, app).kids[key] || []).map(function (q) { return q.id; });
+    if (app.moveQuest(qid, full.indexOf(nb), full)) {
+      app.render();
+      focusSel('[data-q-qmove="' + dir + '"][data-q="' + qid + '"]') || focusSel('[data-q-qmove="' + (dir === 'up' ? 'down' : 'up') + '"][data-q="' + qid + '"]');
+    }
   }
   function taskTarget(b) { return { q: b.getAttribute('data-q'), t: b.getAttribute('data-t') }; }
   function bind(root, app) {
@@ -8314,18 +8945,47 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       var b = e.target.closest('button');
       var inDd = e.target.closest('.q-dd');
       if (ui.dd && !inDd) { ui.dd = null; if (!b || !root.contains(b)) { app.render(); return; } }
-      if (!b || !root.contains(b)) return;
+      if (!b) {
+        // Tap an Era / Saga header (not its buttons or inputs) → inline Add task after its tasks.
+        var tap = e.target.closest && e.target.closest('[data-q-tap]');
+        if (tap && root.contains(tap) && !e.target.closest('input, select, textarea, a, label, [draggable="true"]')) toggleAdd(app, tap.getAttribute('data-q-tap'));
+        return;
+      }
+      if (!root.contains(b)) return;
       var a, tt;
       if ((a = b.getAttribute('data-q-dd'))) { ui.dd = ui.dd === a ? null : a; app.render(); focusSel(ui.dd ? '#q-dd-' + a + ' input' : '#q-dd-btn-' + a); }
       else if ((a = b.getAttribute('data-q-dd-all'))) { var set = a === 'scope' ? ui.scopes : ui.scales; Object.keys(set).forEach(function (k) { set[k] = true; }); app.render(); focusSel('[data-q-dd-all="' + a + '"]'); }
       else if (b.hasAttribute('data-q-dd-close')) { var k = ui.dd; ui.dd = null; app.render(); focusSel('#q-dd-btn-' + k); }
-      else if ((a = b.getAttribute('data-q-view'))) { ui.view = a === 'gantt' ? 'gantt' : 'hierarchy'; ui.editing = null; app.render(); }
+      else if ((a = b.getAttribute('data-q-view'))) { ui.view = a === 'gantt' ? 'gantt' : 'hierarchy'; ui.editing = null; ui.msPop = null; app.render(); }
+      else if ((a = b.getAttribute('data-q-tap'))) toggleAdd(app, a);
+      else if ((a = b.getAttribute('data-q-hide'))) {
+        var hq = app.findQuest(a);
+        if (ui.hidden.indexOf(a) === -1) ui.hidden.push(a);
+        if (ui.selectedId === a) ui.selectedId = null;
+        app.render();
+        focusSel('[data-q-unhide="' + a + '"]');
+        if (hq) app.showToast('Hid “' + hq.title + '” for now — it’s in the Hidden bar.');
+      }
+      else if ((a = b.getAttribute('data-q-unhide'))) {
+        var hi = ui.hidden.indexOf(a); ui.hidden = ui.hidden.filter(function (id) { return id !== a; });
+        app.render();
+        focusSel('[data-q-unhide="' + (ui.hidden[hi] || ui.hidden[hi - 1]) + '"]') || focusSel('[data-q-hide="' + a + '"]');
+      }
+      else if (b.hasAttribute('data-q-unhide-all')) { var first = ui.hidden[0]; ui.hidden = []; app.render(); focusSel('[data-q-hide="' + first + '"]'); }
+      else if ((a = b.getAttribute('data-q-qmove'))) moveCard(app, b, a);
+      else if (b.hasAttribute('data-q-df-clear')) { ui.dateFrom = ''; ui.dateTo = ''; app.render(); focusSel('#q-df-from'); }
+      else if (b.hasAttribute('data-q-pop-close')) closePop(app, true);
+      else if (b.hasAttribute('data-q-pop-open')) {
+        var pp = ui.msPop; if (!pp) return;
+        if (pp.type === 'task') openInTodo(app, pp.q, pp.t);
+        else { var pm = (app.getQuestMilestones() || []).filter(function (m) { return m.id === pp.id; })[0]; if (pm && pm.questId) openInTodo(app, pm.questId, null); }
+      }
       else if ((a = b.getAttribute('data-q-zoom'))) {
         var sc = root.querySelector('.gantt-scroll');
         zoomBy(app, a === 'in' ? 1 : -1, sc ? anchorAt(sc, null) : null);
         focusSel('[data-q-zoom="' + a + '"]') || focusSel('[data-q-zoom]:not([disabled])');
       }
-      else if (b.hasAttribute('data-q-reset')) { Object.keys(ui.scopes).forEach(function (k) { ui.scopes[k] = true; }); Object.keys(ui.scales).forEach(function (k) { ui.scales[k] = true; }); app.render(); }
+      else if (b.hasAttribute('data-q-reset')) { ui.dateFrom = ''; ui.dateTo = ''; Object.keys(ui.scopes).forEach(function (k) { ui.scopes[k] = true; }); Object.keys(ui.scales).forEach(function (k) { ui.scales[k] = true; }); app.render(); }
       else if ((a = b.getAttribute('data-q-shared'))) { ui.sharedOpen = !ui.sharedOpen; app.render(); focusSel(ui.sharedOpen ? '#q-shared-panel [data-q-shared-add]' : '[data-q-shared="toggle"]') || focusSel('[data-q-shared="toggle"]'); }
       else if ((a = b.getAttribute('data-q-shared-add'))) {
         var nq = app.acceptSharedQuest(a);
@@ -8343,12 +9003,21 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         app.render();
         if (ui.msOpen) focusSel('#q-ms-title'); else focusSel('[data-q-ms="toggle"]');
       }
-      else if ((a = b.getAttribute('data-q-ms-pick'))) { ui.selectedMs = ui.selectedMs === a ? null : a; ui.selectedId = null; app.render(); }
-      else if ((a = b.getAttribute('data-q-ms-del'))) { app.deleteQuestMilestone(a); ui.selectedMs = null; app.render(); app.showToast('Milestone removed from the Gantt.'); }
-      else if ((a = b.getAttribute('data-q-pick'))) { ui.selectedId = a; ui.selectedMs = null; app.render(); }
+      else if ((a = b.getAttribute('data-q-ms-pick'))) {
+        // First tap opens its label (even when the new milestone is already selected); a second tap on the open one closes it.
+        var showing = ui.selectedMs === a && ui.msPop && ui.msPop.type === 'ms' && ui.msPop.id === a;
+        ui.selectedMs = showing ? null : a; ui.selectedId = null; ui.msPop = showing ? null : { type: 'ms', id: a };
+        app.render(); if (ui.msPop) focusPop();
+      }
+      else if ((a = b.getAttribute('data-q-ms-del'))) { app.deleteQuestMilestone(a); ui.selectedMs = null; ui.msPop = null; app.render(); app.showToast('Milestone removed from the Gantt.'); }
+      else if ((a = b.getAttribute('data-q-pick'))) {
+        var tid = b.getAttribute('data-ms-task'), same = ui.msPop && ui.msPop.type === 'task' && ui.msPop.t === tid;
+        ui.selectedId = a; ui.selectedMs = null; ui.msPop = tid && !same ? { type: 'task', q: a, t: tid } : null;
+        app.render(); if (ui.msPop) focusPop();
+      }
       else if (b.hasAttribute('data-q-select')) {
         var id = b.getAttribute('data-q-select');
-        ui.selectedId = id && ui.selectedId !== id ? id : null; ui.selectedMs = null;
+        ui.selectedId = id && ui.selectedId !== id ? id : null; ui.selectedMs = null; ui.msPop = null;
         app.render();
         if (ui.selectedId) { var d = document.getElementById('q-detail'); if (d && d.getBoundingClientRect().top > innerHeight - 80) d.scrollIntoView({ block: 'nearest' }); }
       }
@@ -8385,6 +9054,11 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       if (el.hasAttribute && el.hasAttribute('data-q-task')) {
         app.setQuestTask(el.getAttribute('data-q-task'), el.getAttribute('data-task-id'), el.checked);
         app.render(); return;
+      }
+      if (el.id === 'q-df-from' || el.id === 'q-df-to') {
+        var val = /^\d{4}-\d{2}-\d{2}$/.test(el.value || '') ? el.value : '';
+        if (el.id === 'q-df-from') ui.dateFrom = val; else ui.dateTo = val;
+        var did = el.id; app.render(); focusSel('#' + did); return;
       }
       if (el.hasAttribute && ((a = el.getAttribute('data-q-scope-cb')) || (a = el.getAttribute('data-q-scale-cb')))) {
         var set = el.hasAttribute('data-q-scope-cb') ? ui.scopes : ui.scales;
@@ -8447,14 +9121,36 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     });
     /* drag-and-drop reorder within one quest's task list */
     function rowOf(e) { var li = e.target.closest && e.target.closest('li[data-task-row]'); return li && root.contains(li) ? li : null; }
-    function clearDrop() { Array.prototype.forEach.call(root.querySelectorAll('.is-drop-before, .is-drop-after, .is-dragging'), function (x) { x.classList.remove('is-drop-before', 'is-drop-after', 'is-dragging'); }); }
+    function clearDrop() { Array.prototype.forEach.call(root.querySelectorAll('.is-drop-before, .is-drop-after, .is-dragging, .is-cdrop-before, .is-cdrop-after, .is-card-dragging'), function (x) { x.classList.remove('is-drop-before', 'is-drop-after', 'is-dragging', 'is-cdrop-before', 'is-cdrop-after', 'is-card-dragging'); }); }
+    // Card reorder (Eras / Sagas / Quests among siblings): dragged by the ⠿ grip in each card head.
+    function siblingCard(e) {
+      var c = e.target.closest && e.target.closest('.quest-card');
+      while (c && root.contains(c) && (c.getAttribute('data-parent-key') || '') !== cdrag.parent) c = c.parentElement && c.parentElement.closest('.quest-card');
+      return c && root.contains(c) ? c : null;
+    }
+    function cardAfter(c, e) { var r = c.getBoundingClientRect(); return e.clientY > r.top + Math.min(r.height / 2, 60); }
     root.addEventListener('dragstart', function (e) {
+      var grip = !rowOf(e) && e.target.closest && e.target.closest('[data-q-card-grip]');
+      if (grip && root.contains(grip)) {
+        var card = grip.closest('.quest-card');
+        cdrag.id = grip.getAttribute('data-q-card-grip'); cdrag.parent = card ? card.getAttribute('data-parent-key') || '' : '';
+        if (card) card.classList.add('is-card-dragging');
+        try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', cdrag.id); if (card && e.dataTransfer.setDragImage) e.dataTransfer.setDragImage(card, 24, 18); } catch (err) { /* synthetic events */ }
+        return;
+      }
       var li = rowOf(e); if (!li || li.classList.contains('is-editing')) return;
       drag.questId = li.getAttribute('data-task-quest'); drag.taskId = li.getAttribute('data-task-row');
       li.classList.add('is-dragging');
       try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag.taskId); } catch (err) { /* synthetic events */ }
     });
     root.addEventListener('dragover', function (e) {
+      if (cdrag.id) {
+        var c = siblingCard(e); if (!c) return;
+        e.preventDefault();
+        try { e.dataTransfer.dropEffect = 'move'; } catch (err) { /* synthetic events */ }
+        clearDrop(); if (c.getAttribute('data-quest-id') !== cdrag.id) c.classList.add(cardAfter(c, e) ? 'is-cdrop-after' : 'is-cdrop-before');
+        return;
+      }
       var li = rowOf(e); if (!li || !drag.taskId || li.getAttribute('data-task-quest') !== drag.questId) return;
       e.preventDefault();
       try { e.dataTransfer.dropEffect = 'move'; } catch (err) { /* synthetic events */ }
@@ -8462,6 +9158,18 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       clearDrop(); li.classList.add(after ? 'is-drop-after' : 'is-drop-before');
     });
     root.addEventListener('drop', function (e) {
+      if (cdrag.id) {
+        var c = siblingCard(e), moved = cdrag.id, key = cdrag.parent;
+        cdrag.id = cdrag.parent = null;
+        if (!c) { clearDrop(); return; }
+        e.preventDefault();
+        var target = c.getAttribute('data-quest-id');
+        var full = (index(app.getQuests(), app).kids[key] || []).map(function (q) { return q.id; });
+        var rest = full.filter(function (id) { return id !== moved; });
+        var to = target === moved ? -1 : rest.indexOf(target) + (cardAfter(c, e) ? 1 : 0);
+        if (to >= 0 && app.moveQuest(moved, to, full)) { app.render(); focusSel('[data-q-hide="' + moved + '"]'); } else clearDrop();
+        return;
+      }
       var li = rowOf(e); if (!li || !drag.taskId || li.getAttribute('data-task-quest') !== drag.questId) return;
       e.preventDefault();
       var q = app.findQuest(drag.questId); if (!q) return;
@@ -8473,12 +9181,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       if (to >= 0 && app.moveQuestTask(q.id, moved, to)) { app.render(); focusSel('[data-q-tedit][data-t="' + moved + '"]'); }
       else clearDrop();
     });
-    root.addEventListener('dragend', function () { drag.questId = drag.taskId = null; clearDrop(); });
+    root.addEventListener('dragend', function () { drag.questId = drag.taskId = null; cdrag.id = cdrag.parent = null; clearDrop(); });
   }
 
   window.CognicistQuests = {
     renderQuests: renderQuests, parseTaskDueDate: parseTaskDueDate, markdown: function () { return questsMarkdown(appRef || window.CognicistApp); },
-    exportName: exportName, moonMarkers: moonMarkers, _ui: ui, _drag: drag
+    exportName: exportName, moonMarkers: moonMarkers, scaleKey: scaleKey, _ui: ui, _drag: drag
   };
 })();
 
@@ -8848,10 +9556,17 @@ window.COGNICIST_ROOM_PHOTOS = [
   var ui = {
     idx: 0, openPin: null, draft: null, renaming: false, renameVal: '', renameErr: '', confirmDel: false,
     adding: false, addName: '', addErr: '', busy: false, confirmClear: false,
-    color: CHALK[0][0], size: 'chalk', eraser: false
+    color: CHALK[0][0], size: 'chalk', eraser: false,
+    editing: false, poolOpen: false, photoBusy: false, photoErr: '', confirmHide: false, enter: 0
   };
   var history = []; // chalk undo history for this session: {t:'add'} | {t:'erase', items:[[i, stroke]]} | {t:'clear', strokes}
   var draw = null; // live pointer stroke
+  // Round 5 · Wave 5B: one live stage gesture (module-level: bind() re-runs on every paint).
+  // {mode:'swipe'|'pan', id, x0, y0, ...}; swipeAt = time of the last swipe, so the click that follows it never drops a pin.
+  var gesture = null, swipeAt = 0;
+  var SWIPE_PX = 45, SWIPE_RATIO = 1.2, SWIPE_EAT_MS = 450;
+  var T_LIM = { scale: [0.5, 2.5], pan: [-50, 50] };
+  var SLIDERS = { 'ms-t-scale': 'scale', 'ms-t-panx': 'panX', 'ms-t-pany': 'panY' };
 
   /* ---------- tiny utils ---------- */
   function esc(s) {
@@ -9023,6 +9738,43 @@ window.COGNICIST_ROOM_PHOTOS = [
       '</svg>';
   }
   function svgUri(svg) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+  /* ---------- Wave 5B: room photo transform (only the <img> moves; pins stay in frame space) ---------- */
+  function normT(t) {
+    t = t || {};
+    return { scale: Math.round(clampN(t.scale === undefined ? 1 : t.scale, T_LIM.scale[0], T_LIM.scale[1]) * 100) / 100,
+      panX: r1(clampN(t.panX || 0, T_LIM.pan[0], T_LIM.pan[1])), panY: r1(clampN(t.panY || 0, T_LIM.pan[0], T_LIM.pan[1])), flipX: t.flipX === true };
+  }
+  function roomT(room) { return normT(room && room.transform); }
+  // translate first, then scale, then mirror: pan is never mirrored and the flip stays centred.
+  function tCss(t) { return 'translate(' + t.panX + '%, ' + t.panY + '%) scale(' + t.scale + ')' + (t.flipX ? ' scaleX(-1)' : ''); }
+  // The <img> box keeps the photo's own aspect ratio and covers the 16:10 frame, so Size < 1 and panning reveal the whole photo
+  // (object-fit: cover alone would crop before the transform). Art is 800x500; pool entries carry w/h; uploads store ar.
+  function validAr(a) { a = Number(a); return isFinite(a) && a >= 0.2 && a <= 5 ? a : 0; }
+  function roomAr(room) {
+    if (room.art === 'pool') { var pp = poolPhoto(room.pid); if (pp && validAr(pp.w / pp.h)) return pp.w / pp.h; }
+    if (room.art === 'photo' && validAr(room.ar)) return room.ar;
+    return 1.6;
+  }
+  function fitCss(ar) {
+    var F = 1.6, w = 100, h = 100;
+    if (ar < F) h = r1(F / ar * 100); else if (ar > F) w = r1(ar / F * 100);
+    return 'width:' + w + '%;height:' + h + '%;left:' + r1((100 - w) / 2) + '%;top:' + r1((100 - h) / 2) + '%;';
+  }
+  function photoSnap(room) { // the reserve slot: everything needed to show this photo again
+    return { kind: room.art, src: room.art === 'photo' ? room.src : undefined, ar: room.art === 'photo' && validAr(room.ar) ? room.ar : undefined, poolId: room.art === 'pool' ? room.pid : undefined, tint: room.tint,
+      name: photoName(room), transform: roomT(room) };
+  }
+  function photoName(room) {
+    if (room.art === 'pool' && poolPhoto(room.pid)) return String(poolPhoto(room.pid).name).slice(0, 40);
+    return { photo: 'Your uploaded photo', reading: 'Reading nook illustration', garden: 'Garden studio illustration' }[room.art] || 'Blank tinted room';
+  }
+  function cleanPrev(p) {
+    if (!p || typeof p !== 'object' || !/^(reading|garden|photo|blank|pool)$/.test(p.kind)) return undefined;
+    var src = p.kind === 'photo' ? safePhoto(p.src) : undefined;
+    if (p.kind === 'photo' && !src) return undefined;
+    return { kind: p.kind, src: src, ar: p.kind === 'photo' && validAr(p.ar) ? Number(p.ar) : undefined, poolId: p.kind === 'pool' && typeof p.poolId === 'string' ? p.poolId : undefined, tint: /^#[0-9a-f]{6}$/i.test(p.tint || '') ? p.tint : undefined,
+      name: String(p.name || 'Previous photo').slice(0, 40), transform: normT(p.transform) };
+  }
   var ART_CACHE = {};
   /* ---------- default room photos (window.COGNICIST_ROOM_PHOTOS, files in dist/rooms/) ---------- */
   function poolList() {
@@ -9115,12 +9867,14 @@ window.COGNICIST_ROOM_PHOTOS = [
       m.rooms = m.rooms.filter(function (r) { return r && typeof r.id === 'string' && typeof r.name === 'string'; }).map(function (r) {
         return { id: r.id, name: r.name.slice(0, 40) || 'Room', art: /^(reading|garden|photo|blank|pool)$/.test(r.art) ? r.art : 'blank', tint: r.tint, src: r.art === 'photo' ? safePhoto(r.src) : undefined,
           pid: r.art === 'pool' && typeof r.pid === 'string' ? r.pid : undefined,
+          ar: r.art === 'photo' && validAr(r.ar) ? Number(r.ar) : undefined, transform: r.transform ? normT(r.transform) : undefined, prevPhoto: cleanPrev(r.prevPhoto), hidePinsForVisitors: r.hidePinsForVisitors === true,
           pins: (Array.isArray(r.pins) ? r.pins : []).filter(validPin).map(function (p) {
             return { id: p.id, x: clampN(p.x, 0, 100), y: clampN(p.y, 0, 100), name: String(p.name).slice(0, 80), url: safeHref(p.url), kind: KINDS.some(function (k) { return k[0] === p.kind; }) ? p.kind : 'link', note: String(p.note || '').slice(0, 140) };
           }) };
       });
       if (!m.rooms.length) return seedModel();
       m.viewer = m.viewer === 'visitor' ? 'visitor' : 'owner';
+      m.hideListWarningSeen = m.hideListWarningSeen === true; // one global flag: the hide warning shows once, ever, not per room
       m.active = clampN(m.active, 0, m.rooms.length) | 0;
       var st = m.chalk && Array.isArray(m.chalk.strokes) ? m.chalk.strokes : [];
       m.chalk = { strokes: st.filter(function (s) { return s && Array.isArray(s.pts) && s.pts.length; }).map(function (s) {
@@ -9154,6 +9908,7 @@ window.COGNICIST_ROOM_PHOTOS = [
   function findPin(room, id) { if (!room) return null; for (var i = 0; i < room.pins.length; i++) if (room.pins[i].id === id) return room.pins[i]; return null; }
   function resetTransient() {
     ui.openPin = null; ui.draft = null; ui.renaming = false; ui.renameErr = ''; ui.confirmDel = false; ui.confirmClear = false; ui.eraser = false;
+    ui.editing = false; ui.poolOpen = false; ui.photoErr = ''; ui.confirmHide = false; gesture = null;
   }
 
   /* ---------- HTML ---------- */
@@ -9181,6 +9936,7 @@ window.COGNICIST_ROOM_PHOTOS = [
     if (room && owner && !ui.renaming) {
       var first = ui.idx === 0, last = ui.idx === M.rooms.length - 1, only = M.rooms.length <= 1;
       h += '<div class="ms-tools" role="group" aria-label="Manage this room">' +
+        '<button type="button" class="btn btn-sm btn-ghost' + (ui.editing ? ' is-active' : '') + '" id="ms-edit-photo" data-ms="edit-photo" aria-expanded="' + ui.editing + '" aria-controls="ms-editor">⛶ Edit photo</button>' +
         '<button type="button" class="btn btn-sm btn-ghost" id="ms-rename" data-ms="rename">✎ Rename</button>' +
         '<button type="button" class="btn btn-sm btn-ghost" id="ms-move-left" data-ms="move" data-d="-1"' + (first ? ' disabled' : '') + '>← Move left</button>' +
         '<button type="button" class="btn btn-sm btn-ghost" id="ms-move-right" data-ms="move" data-d="1"' + (last ? ' disabled' : '') + ' title="The Chalkboard always stays last">Move right →</button>' +
@@ -9201,10 +9957,11 @@ window.COGNICIST_ROOM_PHOTOS = [
     return '<span class="ms-pin-tag" style="top:' + pin.y + '%;' + style + '" aria-hidden="true">' + esc(pin.name) + '</span>';
   }
   function photoHtml(room) {
-    var owner = isOwner();
-    var h = '<div class="ms-photo' + (owner ? ' is-owner' : '') + '" id="ms-photo"' +
-      (owner ? ' role="group" tabindex="0" aria-label="' + esc(room.name) + ' room. Tap anywhere to pin a favorite link here (Enter pins at the center)."' : ' role="img" aria-label="' + esc(roomAlt(room)) + '"') + '>' +
-      '<img class="ms-img" src="' + esc(roomSrc(room)) + '" alt="' + (owner ? esc(roomAlt(room)) : '') + '" draggable="false">';
+    var owner = isOwner(), editing = owner && ui.editing;
+    var label = editing ? esc(room.name) + ' room photo. Drag to move the photo inside the frame.' : esc(room.name) + ' room. Tap anywhere to pin a favorite link here (Enter pins at the center).';
+    var h = '<div class="ms-photo' + (owner ? ' is-owner' : '') + (editing ? ' is-editing' : '') + '" id="ms-photo"' +
+      (owner ? ' role="group" tabindex="0" aria-label="' + label + '"' : ' role="img" aria-label="' + esc(roomAlt(room)) + '"') + '>' +
+      '<img class="ms-img" id="ms-img" src="' + esc(roomSrc(room)) + '" alt="' + (owner ? esc(roomAlt(room)) : '') + '" draggable="false" style="' + fitCss(roomAr(room)) + 'transform:' + tCss(roomT(room)) + '">';
     room.pins.forEach(function (p, i) {
       var on = ui.openPin === p.id || (ui.draft && ui.draft.mode === 'edit' && ui.draft.pinId === p.id);
       h += '<button type="button" class="ms-pin' + (on ? ' is-open' : '') + '" id="ms-pin-' + esc(p.id) + '" data-ms="pin" data-pin="' + esc(p.id) + '" style="left:' + p.x + '%;top:' + p.y + '%"' +
@@ -9215,7 +9972,46 @@ window.COGNICIST_ROOM_PHOTOS = [
     if (ui.draft && ui.draft.mode === 'new') h += '<span class="ms-pin is-draft" style="left:' + ui.draft.x + '%;top:' + ui.draft.y + '%" aria-hidden="true"><span class="ms-pin-dot">●</span></span>';
     return h + '</div>';
   }
+  function sliderRow(id, label, min, max, step, val, unit) {
+    return '<div class="ms-field ms-slider"><label for="' + id + '">' + label + ' <output class="ms-out mono" id="' + id + '-out" for="' + id + '">' + val + unit + '</output></label>' +
+      '<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></div>';
+  }
+  function editorHtml(room) {
+    var t = roomT(room), pool = poolList(), prev = room.prevPhoto;
+    var h = '<section class="ms-pop ms-editor" id="ms-editor" aria-labelledby="ms-editor-title">' +
+      '<div class="ms-pop-head"><strong id="ms-editor-title">Edit photo</strong>' +
+      '<button type="button" class="btn btn-sm btn-ghost ms-pop-close" data-ms="edit-done" aria-label="Close photo editor">×</button></div>' +
+      '<p class="panel-sub ms-editor-note">Drag the photo to move it. Smaller than the frame leaves a black border.</p>' +
+      sliderRow('ms-t-scale', 'Size', T_LIM.scale[0], T_LIM.scale[1], 0.05, t.scale, '×') +
+      sliderRow('ms-t-panx', 'Left · right', T_LIM.pan[0], T_LIM.pan[1], 1, t.panX, '%') +
+      sliderRow('ms-t-pany', 'Up · down', T_LIM.pan[0], T_LIM.pan[1], 1, t.panY, '%') +
+      '<div class="ms-actions">' +
+      '<button type="button" class="btn btn-sm btn-ghost' + (t.flipX ? ' is-active' : '') + '" id="ms-t-flip" data-ms="flip" aria-pressed="' + t.flipX + '">⇋ Flip horizontally</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" id="ms-t-reset" data-ms="reset-crop">Reset crop</button></div>' +
+      '<div class="ms-editor-change"><h4 class="ms-editor-sub">Change photo</h4><div class="ms-actions">' +
+      '<label class="btn btn-sm btn-primary ms-file-btn' + (ui.photoBusy ? ' is-busy' : '') + '" for="ms-photo-file">' + (ui.photoBusy ? 'Preparing photo…' : '⇪ Upload a new photo') + '</label>' +
+      '<input class="sr-only" id="ms-photo-file" type="file" accept="image/*"' + (ui.photoBusy ? ' disabled' : '') + '>' +
+      (pool.length ? '<button type="button" class="btn btn-sm btn-ghost" id="ms-pool-toggle" data-ms="pool-toggle" aria-expanded="' + ui.poolOpen + '" aria-controls="ms-pool-grid">' + (ui.poolOpen ? 'Hide room photos' : 'Pick from room photos') + '</button>' : '') +
+      '</div>' +
+      '<p class="ms-err" role="alert"' + (ui.photoErr ? '' : ' hidden') + '>' + esc(ui.photoErr) + '</p>';
+    if (pool.length && ui.poolOpen) {
+      h += '<div class="ms-pool-grid" id="ms-pool-grid" role="group" aria-label="Room photos">' + pool.map(function (p) {
+        var on = room.art === 'pool' && room.pid === p.id;
+        return '<button type="button" class="ms-pool-pick' + (on ? ' is-active' : '') + '" data-ms="pool-pick" data-pid="' + esc(p.id) + '" aria-pressed="' + on + '" title="' + esc(p.name) + '">' +
+          '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" draggable="false"></button>';
+      }).join('') + '</div>';
+    }
+    h += '</div>';
+    if (prev) {
+      var pt = normT(prev.transform);
+      h += '<button type="button" class="ms-prev-photo" id="ms-prev-photo" data-ms="swap-prev" aria-label="Previous photo: ' + esc(prev.name) + '. Tap to swap it with the current photo.">' +
+        '<span class="ms-prev-thumb"><img src="' + esc(roomSrc({ art: prev.kind, src: prev.src, pid: prev.poolId, tint: prev.tint, name: prev.name })) + '" alt="" draggable="false" style="transform:' + tCss(pt) + '"></span>' +
+        '<span class="ms-prev-text"><strong>Previous photo · tap to swap</strong><span>' + esc(prev.name) + '</span></span></button>';
+    }
+    return h + '<div class="ms-actions"><button type="button" class="btn btn-sm btn-primary" id="ms-edit-done" data-ms="edit-done">Done</button></div></section>';
+  }
   function popHtml(room) {
+    if (ui.editing && isOwner()) return editorHtml(room);
     var d = ui.draft;
     if (d && isOwner()) {
       var ax = d.mode === 'new' ? d.x : (findPin(room, d.pinId) || { x: 50 }).x;
@@ -9246,8 +10042,22 @@ window.COGNICIST_ROOM_PHOTOS = [
       (isOwner() ? '<button type="button" class="btn btn-sm btn-ghost" id="ms-pin-edit" data-ms="pin-edit">Edit</button><button type="button" class="btn btn-sm btn-ghost ms-del" id="ms-pin-del" data-ms="pin-del">Delete</button>' : '') +
       '</div></div>';
   }
+  function hideControlsHtml(room) {
+    var hidden = room.hidePinsForVisitors === true;
+    var h = '<div class="ms-pins-vis">' + (hidden ? '<span class="chip ms-hidden-badge" id="ms-hidden-badge">Hidden from visitors</span>' : '') +
+      '<button type="button" class="btn btn-sm btn-ghost ms-hide-toggle" id="ms-hide-toggle" data-ms="hide-toggle" aria-pressed="' + hidden + '">' + (hidden ? 'Show list to visitors' : 'Hide list from visitors') + '</button></div>';
+    if (ui.confirmHide && !hidden) {
+      h += '<div class="ms-confirm ms-hide-warn" id="ms-hide-warn" role="alertdialog" aria-labelledby="ms-hide-warn-title" aria-describedby="ms-hide-warn-text">' +
+        '<span><strong id="ms-hide-warn-title">Hide this list from visitors?</strong> <span id="ms-hide-warn-text">Visitors won’t see the list of pinned media in a room until you show it again. They can still find each pin by exploring the photo. This note only appears once.</span></span>' +
+        '<button type="button" class="btn btn-sm btn-primary" id="ms-hide-yes" data-ms="hide-yes">Hide list</button><button type="button" class="btn btn-sm btn-ghost" id="ms-hide-no" data-ms="hide-no">Cancel</button></div>';
+    }
+    return h;
+  }
   function pinListHtml(room) {
-    var h = '<section class="ms-pins" aria-labelledby="ms-pins-title"><h3 class="ms-pins-title" id="ms-pins-title">Pinned media in this room (' + room.pins.length + ')</h3>';
+    if (!isOwner() && room.hidePinsForVisitors === true) {
+      return '<section class="ms-pins is-discover" aria-label="Pinned media"><p class="panel-sub ms-pins-discover" id="ms-pins-discover">Explore the room to discover pinned links.</p></section>';
+    }
+    var h = '<section class="ms-pins" aria-labelledby="ms-pins-title"><h3 class="ms-pins-title" id="ms-pins-title">Pinned media in this room (' + room.pins.length + ')</h3>' + (isOwner() ? hideControlsHtml(room) : '');
     if (!room.pins.length) return h + '<p class="panel-sub ms-pins-empty">' + (isOwner() ? 'No pins yet. Tap anywhere on the room to pin a favorite book, song or link.' : 'No pins in this room yet.') + '</p></section>';
     h += '<ul class="ms-pin-list">';
     room.pins.forEach(function (p) {
@@ -9289,11 +10099,10 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
   function navHtml() {
     var room = curRoom();
-    var hint = room ? (isOwner() ? 'Tap anywhere on the room to pin a favorite' : 'Tap a ● to see what is pinned') : 'Draw with a finger, stylus or mouse';
-    return '<div class="ms-navwrap"><div class="ms-nav-row">' +
-      '<button type="button" class="btn btn-sm btn-ghost ms-nav" id="ms-prev" data-ms="prev" aria-label="Previous room">‹ Previous</button>' +
-      '<span class="ms-hint">' + hint + '</span>' +
-      '<button type="button" class="btn btn-sm btn-ghost ms-nav" id="ms-next" data-ms="next" aria-label="Next room">Next ›</button></div>' +
+    var swipe = room ? 'Swipe room image to move between rooms' : 'Use the room chips or ← → keys to change rooms (or swipe the wooden frame)';
+    var extra = room ? (ui.editing && isOwner() ? 'drag to move the photo' : isOwner() ? 'tap anywhere to pin a favorite' : 'tap a ● to see what is pinned') : 'draw with a finger, stylus or mouse';
+    return '<div class="ms-navwrap"><p class="ms-hint" id="ms-swipe-hint"><span aria-hidden="true">‹ </span>' + swipe + '<span aria-hidden="true"> ›</span>' +
+      '<span class="ms-hint-extra"> · ' + extra + '</span></p>' +
       '<div class="ms-chips" role="group" aria-label="Rooms">' +
       M.rooms.map(function (r, i) { return chipBtn(i, r.name, false); }).join('') + chipBtn(M.rooms.length, 'Chalkboard', true) + '</div></div>';
   }
@@ -9323,17 +10132,18 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
   function html() {
     var room = curRoom(), owner = isOwner();
+    var enter = ui.enter > 0 ? ' is-enter-next' : ui.enter < 0 ? ' is-enter-prev' : ''; ui.enter = 0; // one-shot slide-in after a swipe
     var h = '<div class="surface-root ms-root" data-viewer="' + (owner ? 'owner' : 'visitor') + '">' +
       '<section class="panel ms-head"><div class="ms-head-text"><p class="ms-lede">Rooms you return to, the media you keep close, and a chalkboard your people can draw on.</p></div>' + viewerSwitch() + '</section>' +
       '<section class="panel ms-carousel' + (room ? '' : ' is-chalk') + '" aria-roledescription="carousel" aria-label="My Space rooms">' +
       barHtml(room);
     if (room) {
       h += '<div class="ms-body">' +
-        '<div class="ms-stage" aria-roledescription="slide" aria-label="' + esc(room.name) + ', ' + (ui.idx + 1) + ' of ' + stops() + '">' + photoHtml(room) + '</div>' +
+        '<div class="ms-stage' + enter + '" id="ms-stage" aria-roledescription="slide" aria-label="' + esc(room.name) + ', ' + (ui.idx + 1) + ' of ' + stops() + '">' + photoHtml(room) + '</div>' +
         popHtml(room) + navHtml() + pinListHtml(room) + '</div>';
     } else {
       h += '<div class="ms-body is-chalk"><div class="ms-chalk-side">' + chalkToolsHtml() + '</div>' +
-        '<div class="ms-stage ms-stage-chalk" aria-roledescription="slide" aria-label="Chalkboard, ' + stops() + ' of ' + stops() + '">' + boardHtml() + '</div>' + navHtml() + '</div>';
+        '<div class="ms-stage ms-stage-chalk' + enter + '" id="ms-stage" aria-roledescription="slide" aria-label="Chalkboard, ' + stops() + ' of ' + stops() + '">' + boardHtml() + '</div>' + navHtml() + '</div>';
     }
     h += '</section>' + addHtml() + '</div>';
     return h;
@@ -9416,7 +10226,7 @@ window.COGNICIST_ROOM_PHOTOS = [
   function addRoom(spec) {
     var name = String(ui.addName || '').trim().slice(0, 40) || ('Room ' + (M.rooms.length + 1));
     var room = { id: uid('room'), name: name, art: spec.src ? 'photo' : 'blank', tint: TINTS[M.rooms.length % TINTS.length], pins: [] };
-    if (spec.src) room.src = spec.src;
+    if (spec.src) { room.src = spec.src; if (validAr(spec.ar)) room.ar = spec.ar; }
     M.rooms.push(room);
     var prevActive = M.active;
     M.active = M.rooms.length - 1;
@@ -9449,7 +10259,7 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
   function addPhotoFromFile(file) {
     ui.busy = true; ui.addErr = ''; paint();
-    return downscale(file).then(function (r) { return addRoom({ src: r.src }) ? r : null; }, function (e) {
+    return downscale(file).then(function (r) { return addRoom({ src: r.src, ar: r.w / r.h }) ? r : null; }, function (e) {
       ui.busy = false; ui.addErr = e.message || 'That photo could not be read.'; paint(); return null;
     });
   }
@@ -9466,7 +10276,7 @@ window.COGNICIST_ROOM_PHOTOS = [
       if (j < starters.length) {
         var r = M.rooms[starters[j]], old = r.art === 'pool' ? poolPhoto(r.pid) : null;
         var defaultName = (old && r.name === old.name) || (r.art === 'reading' && r.name === 'Reading Nook') || (r.art === 'garden' && r.name === 'Garden Studio');
-        r.art = 'pool'; r.pid = ph.id; if (defaultName) r.name = String(ph.name).slice(0, 40);
+        r.art = 'pool'; r.pid = ph.id; r.transform = undefined; if (defaultName) r.name = String(ph.name).slice(0, 40);
       } else M.rooms.splice(starters.length ? starters[starters.length - 1] + 1 + (j - starters.length) : M.rooms.length, 0, poolRoom(ph, j));
     });
     resetTransient();
@@ -9474,6 +10284,115 @@ window.COGNICIST_ROOM_PHOTOS = [
     paint('ms-shuffle');
     toast('Starter rooms shuffled', 'Undo', function () { M.rooms = JSON.parse(before); ui.idx = Math.min(prevIdx, M.rooms.length); resetTransient(); save(); paint(); });
   }
+
+  /* ---------- Wave 5B: photo editor, previous-photo reserve, hide list ---------- */
+  function restoreRoom(room, json) { var o = JSON.parse(json), k; for (k in room) if (Object.prototype.hasOwnProperty.call(room, k)) delete room[k]; for (k in o) room[k] = o[k]; }
+  // Live view update for slider input and drag-pan: never paint() here, it would replace the element under the gesture.
+  function applyView(room, skipId) {
+    var t = roomT(room), img = document.getElementById('ms-img');
+    if (img) img.style.transform = tCss(t);
+    [['ms-t-scale', t.scale, '×'], ['ms-t-panx', t.panX, '%'], ['ms-t-pany', t.panY, '%']].forEach(function (s) {
+      var el = document.getElementById(s[0]), out = document.getElementById(s[0] + '-out');
+      if (el && s[0] !== skipId) el.value = s[1];
+      if (out) out.textContent = s[1] + s[2];
+    });
+  }
+  function setT(room, patch, commit, skipId) {
+    var before = room.transform, t = roomT(room);
+    for (var k in patch) t[k] = patch[k];
+    room.transform = normT(t);
+    applyView(room, skipId);
+    if (commit && !saveOrWarn(function () { room.transform = before; })) { applyView(room); return false; }
+    return true;
+  }
+  // Swap in a new photo (upload or pool) and keep the old one in the room's single reserve slot.
+  function changePhoto(room, next) {
+    var before = JSON.stringify(room), prev = photoSnap(room), dropped = false;
+    room.prevPhoto = prev;
+    room.art = next.art; room.src = next.art === 'photo' ? next.src : undefined; room.ar = next.art === 'photo' && validAr(next.ar) ? next.ar : undefined; room.pid = next.art === 'pool' ? next.pid : undefined;
+    room.transform = undefined;
+    var r = save();
+    if (r !== 'ok') {
+      if (r === 'quota' && prev.kind === 'photo') { room.prevPhoto = undefined; dropped = true; } // an uploaded reserve is the big one: drop it first
+      if (!saveOrWarn(function () { restoreRoom(room, before); }, 'That photo is too large to keep in this browser’s storage. Try a smaller image, or delete an older photo room first.')) { paint(); return false; }
+    }
+    ui.photoErr = '';
+    paint(room.prevPhoto ? 'ms-prev-photo' : null);
+    toast(dropped ? 'New photo kept. The previous photo was too large to hold in reserve.' : 'Photo changed · the previous one is kept in reserve');
+    return true;
+  }
+  function swapPrev(room) {
+    var p = room.prevPhoto; if (!p) return;
+    var before = JSON.stringify(room), cur = photoSnap(room);
+    room.art = p.kind; room.src = p.kind === 'photo' ? p.src : undefined; room.ar = p.kind === 'photo' && validAr(p.ar) ? p.ar : undefined; room.pid = p.kind === 'pool' ? p.poolId : undefined;
+    if (p.tint) room.tint = p.tint;
+    room.transform = normT(p.transform); room.prevPhoto = cur;
+    if (!saveOrWarn(function () { restoreRoom(room, before); })) { paint(); return; }
+    paint('ms-prev-photo');
+  }
+  function replacePhotoFromFile(file) {
+    var room = curRoom(); if (!room || !isOwner()) return Promise.resolve(null);
+    ui.photoBusy = true; ui.photoErr = ''; paint();
+    return downscale(file).then(function (r) {
+      ui.photoBusy = false;
+      if (M.rooms.indexOf(room) < 0) { paint(); return null; } // the room was deleted while the photo was being prepared
+      return changePhoto(room, { art: 'photo', src: r.src, ar: r.w / r.h }) ? r : null;
+    }, function (e) { ui.photoBusy = false; ui.photoErr = e.message || 'That photo could not be read.'; paint(); return null; });
+  }
+  function setHidden(room, hide) {
+    var was = room.hidePinsForVisitors === true, seen = M.hideListWarningSeen;
+    room.hidePinsForVisitors = hide; ui.confirmHide = false;
+    if (hide) M.hideListWarningSeen = true;
+    if (!saveOrWarn(function () { room.hidePinsForVisitors = was; M.hideListWarningSeen = seen; })) { paint('ms-hide-toggle'); return; }
+    paint('ms-hide-toggle');
+    toast(hide ? 'Pinned list hidden from visitors in ' + room.name : 'Pinned list visible to visitors again in ' + room.name);
+  }
+  function toggleHide() {
+    var room = curRoom(); if (!room || !isOwner()) return;
+    if (room.hidePinsForVisitors) { setHidden(room, false); return; }
+    if (!M.hideListWarningSeen) { ui.confirmHide = true; paint('ms-hide-yes'); return; } // first time ever, in any room
+    setHidden(room, true);
+  }
+  function cancelHide() { ui.confirmHide = false; M.hideListWarningSeen = true; save(); paint('ms-hide-toggle'); } // seen once = never again
+
+  /* ---------- Wave 5B: swipe between rooms + drag-to-pan (pointer events; no capture for swipes so taps still reach pins) ---------- */
+  function onStageDown(e) {
+    if (gesture || draw) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var t = e.target;
+    if (t.closest && t.closest('#ms-canvas')) return; // chalk strokes always draw, never swipe
+    var photo = t.closest && t.closest('#ms-photo');
+    if (ui.editing && isOwner()) { // Edit photo open: dragging the photo pans it, never swipes
+      var room = curRoom(); if (!photo || !room) return;
+      var img = document.getElementById('ms-img'), iw = img ? img.offsetWidth : 0, ih = img ? img.offsetHeight : 0; if (!iw || !ih) return;
+      e.preventDefault();
+      var t0 = roomT(room);
+      gesture = { mode: 'pan', id: e.pointerId, x0: e.clientX, y0: e.clientY, w: iw, h: ih, px: t0.panX, py: t0.panY, moved: false };
+      try { photo.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
+      return;
+    }
+    gesture = { mode: 'swipe', id: e.pointerId, x0: e.clientX, y0: e.clientY };
+  }
+  window.addEventListener('pointermove', function (e) {
+    var g = gesture; if (!g || g.mode !== 'pan' || e.pointerId !== g.id) return;
+    var room = curRoom(); if (!room || !ui.editing) { gesture = null; return; }
+    var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    if (Math.abs(dx) + Math.abs(dy) > 2) g.moved = true;
+    setT(room, { panX: g.px + dx / g.w * 100, panY: g.py + dy / g.h * 100 }, false);
+  });
+  function endGesture(e) {
+    var g = gesture; if (!g || e.pointerId !== g.id) return;
+    gesture = null;
+    if (g.mode === 'pan') { var room = curRoom(); if (room && g.moved) setT(room, {}, true); swipeAt = g.moved ? Date.now() : swipeAt; return; }
+    if (e.type === 'pointercancel' || !A || A.state.activePhase !== 'myspace') return;
+    var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+    if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+      swipeAt = Date.now(); ui.enter = dx < 0 ? 1 : -1;
+      go(ui.idx + (dx < 0 ? 1 : -1));
+    }
+  }
+  window.addEventListener('pointerup', endGesture);
+  window.addEventListener('pointercancel', endGesture);
 
   /* ---------- chalkboard drawing ---------- */
   function canvasEl() { return document.getElementById('ms-canvas'); }
@@ -9600,9 +10519,12 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
   function onClick(e) {
     var t = e.target;
+    // the click a browser fires after a swipe (or a drag-pan) must never drop a pin or open one
+    if (Date.now() - swipeAt < SWIPE_EAT_MS && (!t.isConnected || (t.closest && t.closest('#ms-stage')))) return;
     var b = t.closest && t.closest('[data-ms]');
     var photo = t.closest && t.closest('#ms-photo');
     if (!b && photo) {
+      if (ui.editing && isOwner()) return; // Edit photo open: taps and drags move the photo, never pin
       if (isOwner()) {
         var r = photo.getBoundingClientRect();
         if (!r.width || !r.height) return;
@@ -9612,13 +10534,31 @@ window.COGNICIST_ROOM_PHOTOS = [
     }
     if (!b) return;
     var k = b.getAttribute('data-ms'), room = curRoom();
-    if (k === 'prev') go(ui.idx - 1);
-    else if (k === 'next') go(ui.idx + 1);
-    else if (k === 'go') go(+b.getAttribute('data-i'));
+    if (k === 'go') go(+b.getAttribute('data-i'));
     else if (k === 'viewer') setViewer(b.getAttribute('data-v'));
+    else if (k === 'edit-photo') {
+      if (!room || !isOwner()) return;
+      ui.editing = !ui.editing; ui.poolOpen = false; ui.photoErr = '';
+      if (ui.editing) { ui.openPin = null; ui.draft = null; ui.confirmDel = false; ui.renaming = false; }
+      paint('ms-edit-photo');
+    }
+    else if (k === 'edit-done') { ui.editing = false; ui.poolOpen = false; ui.photoErr = ''; paint('ms-edit-photo'); }
+    else if (k === 'flip') { if (room && setT(room, { flipX: !roomT(room).flipX }, true)) paint('ms-t-flip'); }
+    else if (k === 'reset-crop') { if (room && setT(room, { scale: 1, panX: 0, panY: 0 }, true)) paint('ms-t-reset'); }
+    else if (k === 'pool-toggle') { ui.poolOpen = !ui.poolOpen; paint('ms-pool-toggle'); }
+    else if (k === 'pool-pick') {
+      var pid = b.getAttribute('data-pid');
+      if (!room || !isOwner() || !poolPhoto(pid) || (room.art === 'pool' && room.pid === pid)) return;
+      changePhoto(room, { art: 'pool', pid: pid });
+    }
+    else if (k === 'swap-prev') { if (room && isOwner()) swapPrev(room); }
+    else if (k === 'hide-toggle') toggleHide();
+    else if (k === 'hide-yes') { if (room && isOwner()) setHidden(room, true); }
+    else if (k === 'hide-no') cancelHide();
     else if (k === 'pin') {
       var id = b.getAttribute('data-pin');
       if (ui.draft) ui.draft = null;
+      ui.editing = false;
       ui.openPin = ui.openPin === id && b.classList.contains('ms-pin') ? null : id;
       paint(b.id);
     }
@@ -9661,12 +10601,17 @@ window.COGNICIST_ROOM_PHOTOS = [
       else if (d && t.id === 'ms-pin-note') d.note = t.value;
       else if (t.id === 'ms-rename-input') ui.renameVal = t.value;
       else if (t.id === 'ms-add-name') ui.addName = t.value;
+      else if (SLIDERS[t.id] && curRoom()) { var p = {}; p[SLIDERS[t.id]] = +t.value; setT(curRoom(), p, false, t.id); }
     });
     root.addEventListener('change', function (e) {
       var t = e.target;
       if (t.id === 'ms-pin-kind' && ui.draft) ui.draft.kind = t.value;
       else if (t.id === 'ms-add-file' && t.files && t.files[0]) addPhotoFromFile(t.files[0]);
+      else if (t.id === 'ms-photo-file' && t.files && t.files[0]) replacePhotoFromFile(t.files[0]);
+      else if (SLIDERS[t.id] && curRoom()) setT(curRoom(), {}, true);
     });
+    var stage = root.querySelector('#ms-stage');
+    if (stage) stage.addEventListener('pointerdown', onStageDown);
     root.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = e.target.getAttribute('data-ms-form');
@@ -9677,14 +10622,21 @@ window.COGNICIST_ROOM_PHOTOS = [
     root.addEventListener('keydown', function (e) {
       var t = e.target;
       if (e.key === 'Escape') {
+        if (ui.confirmHide) { cancelHide(); e.stopPropagation(); return; }
+        if (ui.editing) { ui.editing = false; ui.poolOpen = false; ui.photoErr = ''; paint('ms-edit-photo'); e.stopPropagation(); return; }
         if (t.id === 'ms-rename-input' || ui.renaming) { ui.renaming = false; ui.renameErr = ''; paint('ms-rename'); e.stopPropagation(); return; }
         if (ui.draft) { var back = ui.draft.mode === 'edit' ? ui.draft.pinId : null; ui.draft = null; ui.openPin = back; paint(back ? 'ms-pin-' + back : 'ms-photo'); e.stopPropagation(); return; }
         if (ui.openPin) { var was = ui.openPin; ui.openPin = null; paint('ms-pin-' + was); e.stopPropagation(); return; }
         if (ui.confirmDel || ui.confirmClear || ui.adding) { ui.confirmDel = false; ui.confirmClear = false; ui.adding = false; paint(); e.stopPropagation(); }
         return;
       }
-      if (t.id === 'ms-photo' && (e.key === 'Enter' || e.key === ' ') && isOwner()) { e.preventDefault(); placeDraft(50, 50); }
+      if (t.id === 'ms-photo' && (e.key === 'Enter' || e.key === ' ') && isOwner() && !ui.editing) { e.preventDefault(); placeDraft(50, 50); }
     });
+    var img = root.querySelector('#ms-img'), r0 = curRoom();
+    if (img && r0 && r0.art === 'photo' && !validAr(r0.ar)) {
+      var fit = function () { if (img.naturalWidth && img.naturalHeight) img.style.cssText = fitCss(img.naturalWidth / img.naturalHeight) + 'transform:' + tCss(roomT(r0)); };
+      if (img.complete) fit(); else img.addEventListener('load', fit);
+    }
     var cv = root.querySelector('#ms-canvas');
     if (cv) { bindCanvas(cv); sizeCanvas(); }
   }
@@ -9707,7 +10659,7 @@ window.COGNICIST_ROOM_PHOTOS = [
   document.addEventListener('keydown', function (e) {
     if (!A || A.state.activePhase !== 'myspace' || A.state.reviewerDrawerOpen) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || draw) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || draw || gesture) return;
     var t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], [role="tab"], [role="slider"], .cg-drawer, #cg-drawer')) return;
     e.preventDefault();
@@ -9726,8 +10678,10 @@ window.COGNICIST_ROOM_PHOTOS = [
     storeKey: KEY,
     _sanitizeUrl: sanitizeUrl,
     _addPhotoFromFile: function (file, name) { if (name) ui.addName = name; return addPhotoFromFile(file); },
-    _state: function () { return { model: M ? JSON.parse(JSON.stringify(M)) : null, idx: ui.idx, openPin: ui.openPin, draft: ui.draft ? JSON.parse(JSON.stringify(ui.draft)) : null, eraser: ui.eraser, history: history.length }; },
-    _reset: function () { M = null; ui.idx = 0; resetTransient(); ui.adding = false; ui.addName = ''; ui.addErr = ''; ui.busy = false; history = []; draw = null; }
+    _replacePhotoFromFile: function (file) { return replacePhotoFromFile(file); },
+    _state: function () { return { model: M ? JSON.parse(JSON.stringify(M)) : null, idx: ui.idx, openPin: ui.openPin, draft: ui.draft ? JSON.parse(JSON.stringify(ui.draft)) : null, eraser: ui.eraser, history: history.length,
+      editing: ui.editing, confirmHide: ui.confirmHide }; },
+    _reset: function () { M = null; ui.idx = 0; resetTransient(); ui.adding = false; ui.addName = ''; ui.addErr = ''; ui.busy = false; ui.photoBusy = false; history = []; draw = null; swipeAt = 0; }
   };
 })();
 
@@ -9743,7 +10697,7 @@ window.COGNICIST_ROOM_PHOTOS = [
   var D = window.COGNICIST_DATA || {};
   var META = D.meta || {};
   var PHASES = (D.phases && D.phases.length) ? D.phases : [
-    { id: 'grounding', step: 1, time: '7:00 AM', slot: 'Morning ritual', label: 'Morning Grounding Ritual', shortLabel: 'Morning Grounding Ritual', subtitle: '' },
+    { id: 'grounding', step: 1, time: '7:00 AM', slot: 'Morning ritual', label: 'ARC Morning Grounding Ritual', shortLabel: 'ARC Morning Grounding Ritual', subtitle: '' },
     { id: 'whether', step: 2, time: '7:30 AM', slot: 'Morning briefing', label: 'Whether Report', shortLabel: 'Whether Report', subtitle: '' },
     { id: 'speakers', step: 3, time: '8:15 AM', slot: 'Commute', label: 'Speakers In Focus', shortLabel: 'Speakers In Focus', subtitle: '' },
     { id: 'fourthought', step: 4, time: '12:15 PM', slot: 'Lunch', label: 'FourThought Ritual', shortLabel: 'FourThought Ritual', subtitle: '' },
@@ -9964,8 +10918,29 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
 
   /* ---------- audio (Web Audio, gesture-gated) ---------- */
+  /* Independent output channels (Round 5): radio (Mossline 9–5), track (playlist / speaker audio) and live (CRT livestream).
+   * Each drone's own master gain carries its fade + LFO; the channel gain on top is the user's volume, so a slider never
+   * fights a fade and 0% is a true 0. Starting one channel never stops another. */
   var audio = {
-    ctx: null, drones: {},
+    ctx: null, drones: {}, channels: {}, vol: { radio: 0.8, track: 0.8, live: 0.6 }, muted: {},
+    channel: function (name) {
+      var c = this.ensure(); if (!c) return null;
+      if (!this.channels[name]) {
+        var g = c.createGain(); g.gain.value = this.effective(name); g.connect(c.destination);
+        this.channels[name] = g;
+      }
+      return this.channels[name];
+    },
+    effective: function (name) { return this.muted[name] ? 0 : (this.vol[name] != null ? this.vol[name] : 1); },
+    applyChannel: function (name) {
+      var g = this.channels[name]; if (!g || !this.ctx) return;
+      var v = this.effective(name), t = this.ctx.currentTime;
+      try { g.gain.cancelScheduledValues(t); if (v <= 0) g.gain.setValueAtTime(0, t); else { g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + 0.06); } }
+      catch (e) { g.gain.value = v; }
+    },
+    setVolume: function (name, v) { this.vol[name] = clamp(v, 0, 1); this.applyChannel(name); return this.vol[name]; },
+    setMuted: function (name, m) { this.muted[name] = !!m; this.applyChannel(name); },
+    gainOf: function (name) { var g = this.channels[name]; return g ? g.gain.value : null; },
     ensure: function () {
       if (!this.ctx) {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -9988,13 +10963,13 @@ window.COGNICIST_ROOM_PHOTOS = [
         o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 3.4);
       });
     },
-    startDrone: function (key, freqs, gain) {
+    startDrone: function (key, freqs, gain, channelName) {
       this.stop(key, true);
       var c = this.ensure(); if (!c) return false;
       var master = c.createGain(), t = c.currentTime;
       master.gain.setValueAtTime(0.0001, t);
       master.gain.linearRampToValueAtTime(gain || 0.04, t + 2);
-      master.connect(c.destination);
+      master.connect((channelName && this.channel(channelName)) || c.destination);
       var lfo = c.createOscillator(), lfoGain = c.createGain();
       lfo.frequency.value = 0.08; lfoGain.gain.value = (gain || 0.04) * 0.35;
       lfo.connect(lfoGain); lfoGain.connect(master.gain); lfo.start();
@@ -10124,6 +11099,7 @@ window.COGNICIST_ROOM_PHOTOS = [
     archiveSearch: '', archiveFormat: 'all',
     livestreamReminders: {},
     ambientPlaying: false,
+    track: { pieceId: null, playing: false },
     thoughts: initialThoughts,
     drafts: [],
     composer: { text: '', type: 'statement', systemTags: ['statement'], timePos: 0, spacePos: 0, verityTouched: false, charLimit: 'open', batch: [], verity: 0.5, valence: 0, privacy: 'private', privacyTouched: false, confirmPrivate: false, parentId: null, creditedPerson: '', activeDraftId: null, topic: topicChoices[0] || 'Energy & Resilience', questId: null, sourceSurface: 'fourthought', sourceLabel: '', scheduleOpen: false, schedule: { date: '', time: '09:00', tz: 'local', review: true } },
@@ -10181,7 +11157,8 @@ window.COGNICIST_ROOM_PHOTOS = [
   /* ---------- Quests store (seeded D.quests + this browser's additions, task ticks) ---------- */
   // Stored shape (cognicist_quests_v1): { added: [quest], taskDone: { taskId: bool }, extraTasks: { questId: [task] },
   //   taskEdits: { taskId: { text, at } }, taskDeleted: { taskId: true }, taskOrder: { questId: [taskId] },
-  //   milestones: [{ id, title, date, questId|null }], shared: { added: [sharedId], dismissed: [sharedId] } }.
+  //   milestones: [{ id, title, date, questId|null }], shared: { added: [sharedId], dismissed: [sharedId] },
+  //   questOrder: { parentId|'': [questId] } (user order of sibling Eras / Sagas / Quests; '' = top level) }.
   // task.at = ISO day the text was written, so relative due dates ("tomorrow", "in 5 days") stay put.
   var QUESTS_KEY = 'cognicist_quests_v1';
   var QUEST_SCOPES = ['community', 'personal', 'connections', 'global'];
@@ -10195,7 +11172,7 @@ window.COGNICIST_ROOM_PHOTOS = [
       added: arr(s.added).filter(function (q) { return q && q.id && q.title; }), taskDone: objOr(s.taskDone), extraTasks: objOr(s.extraTasks),
       taskEdits: objOr(s.taskEdits), taskDeleted: objOr(s.taskDeleted), taskOrder: objOr(s.taskOrder),
       milestones: arr(s.milestones).filter(function (m) { return m && m.id && m.title && /^\d{4}-\d{2}-\d{2}$/.test(m.date || ''); }),
-      shared: { added: arr(sh.added), dismissed: arr(sh.dismissed) }
+      shared: { added: arr(sh.added), dismissed: arr(sh.dismissed) }, questOrder: objOr(s.questOrder)
     };
   })();
   function saveQuests() { storeSet(QUESTS_KEY, JSON.stringify(questStore)); }
@@ -10258,10 +11235,12 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
   function addQuest(q) {
     var parent = q.parentId ? findQuest(q.parentId) : null;
-    var scale = ['era', 'saga', 'quest'].indexOf(q.scale) !== -1 ? q.scale : 'quest';
+    // Scale keys from the form: era · saga · main-quest · side-quest (stored as scale 'quest' + kind 'main' | 'side').
+    var side = q.scale === 'side-quest' || (q.scale === 'quest' && q.kind === 'side');
+    var scale = ['era', 'saga'].indexOf(q.scale) !== -1 ? q.scale : 'quest';
     var rec = {
       id: q.id || uid('q-u'), title: String(q.title || '').trim().slice(0, 90), scope: QUEST_SCOPES.indexOf(q.scope) !== -1 ? q.scope : 'community',
-      scale: scale, status: 'active',
+      scale: scale, kind: scale === 'quest' && side ? 'side' : 'main', status: 'active',
       start: q.start, end: q.end, topic: q.topic || (parent && parent.topic) || topicChoices[0] || 'Energy & Resilience',
       parentId: parent ? parent.id : null, desc: String(q.desc || '').trim().slice(0, 240),
       tasks: arr(q.tasks).map(function (t) { return { id: uid('qt'), text: String(t.text || t).slice(0, 160), done: false, at: localDateKey() }; }).filter(function (t) { return t.text.trim(); })
@@ -10270,6 +11249,20 @@ window.COGNICIST_ROOM_PHOTOS = [
     if (!rec.title) return null;
     questStore.added.push(rec); saveQuests();
     return findQuest(rec.id);
+  }
+  /* Sibling order of Eras / Sagas / Quests. siblingIds = the full sibling list in its current display order (the surface
+   * sorts it); the quest moves to toIndex (clamped) and the whole list is saved under its parent ('' = top level). */
+  function getQuestOrder() { var o = {}; for (var k in questStore.questOrder) if (has(questStore.questOrder, k)) o[k] = arr(questStore.questOrder[k]).slice(); return o; }
+  function moveQuest(id, toIndex, siblingIds) {
+    var q = findQuest(id); if (!q) return false;
+    var key = q.parentId && findQuest(q.parentId) ? q.parentId : '';
+    var ids = arr(siblingIds).length ? arr(siblingIds).slice() : arr(questStore.questOrder[key]).slice();
+    if (ids.indexOf(id) === -1) ids.push(id);
+    var from = ids.indexOf(id);
+    toIndex = Math.max(0, Math.min(ids.length - 1, toIndex | 0));
+    if (toIndex === from) return false;
+    ids.splice(from, 1); ids.splice(toIndex, 0, id);
+    questStore.questOrder[key] = ids; saveQuests(); return true;
   }
   /* Standalone milestones (Gantt ◆): { id, title, date: ISO, questId | null }. */
   function getQuestMilestones() { return questStore.milestones.slice(); }
@@ -10375,13 +11368,14 @@ window.COGNICIST_ROOM_PHOTOS = [
     var sel = document.getElementById('cg-theme-select'); if (sel) sel.value = state.theme;
     var wt = document.getElementById('cg-wake-time'); if (wt) wt.value = state.wakeTime;
     syncSettingsDialog();
-    state.settingsOpen = true;
+    state.settingsOpen = true; syncSettingsTab();
     try { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); } catch (e) { dlg.setAttribute('open', ''); }
     try { if (sel) sel.focus(); } catch (e) { /* ignore */ }
   }
   function closeSettings() {
     var dlg = document.getElementById('cg-settings'); if (!dlg) return;
     try { if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else { dlg.removeAttribute('open'); state.settingsOpen = false; } } catch (e) { dlg.removeAttribute('open'); state.settingsOpen = false; }
+    syncSettingsTab();
   }
   function settingsDialogHtml() {
     return '<form method="dialog" class="cg-settings-form">' +
@@ -10650,13 +11644,35 @@ window.COGNICIST_ROOM_PHOTOS = [
       '<span class="brand-sub">' + escapeHtml(META.communityName || 'Community') + ' · <span id="cg-live-date">' + escapeHtml(liveDateLabel()) + '</span></span></span></div>' +
       '<div class="top-actions">' +
       '<nav class="top-tabs" aria-label="Global spaces">' +
-      topTab('myspace', 'top-myspace', 'Open My Space (rooms, media pins, shared chalkboard)', '<span aria-hidden="true">⌂</span> My Space') +
-      topTab('quests', 'top-quests', 'Open Quests &amp; Tasks (Era / Saga / Quest)', '<span aria-hidden="true">⚑</span> Quests') +
-      topTab('fourthought', 'top-fourthought', 'Open global FourThought drafting &amp; review space', 'FourThought' + (n ? '<span class="top-count mono" aria-hidden="true"> · ' + n + '</span>' : ''),
-        'FourThought' + (n ? ', ' + n + ' draft' + (n === 1 ? '' : 's') : '')) +
+      TOP_TABS.map(function (t) {
+        var extra = t.id === 'fourthought' && n ? '<span class="top-count mono" aria-hidden="true"> · ' + n + '</span>' : '';
+        var aria = t.id === 'fourthought' && n ? 'FourThought, ' + n + ' draft' + (n === 1 ? '' : 's') : '';
+        return topTab(t.id, t.cls, t.title, t.icon + t.label + extra, aria);
+      }).join('') +
+      settingsTabHtml() + // pinned-last slot: rendered after every TOP_TABS entry, so new tabs can never displace it
       '</nav>' +
-      '<button type="button" class="btn btn-sm btn-ghost top-settings" data-top="settings" aria-haspopup="dialog" aria-label="Settings" title="Appearance and wake time"><span aria-hidden="true">⚙</span><span class="top-settings-label"> Settings</span></button>' +
       '</div>';
+  }
+  /* Top nav (Round 5): My Space | Quests | Whether Report | Speakers In Focus | FourThought | Settings.
+   * Add new spaces to TOP_TABS only; Settings lives in its own pinned-last slot (settingsTabHtml) and is never in this list. */
+  var HUB_ICON = '<svg class="top-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">' +
+    '<circle cx="8" cy="8" r="2.2"/><path d="M8 5.8V2.9M10.1 7.3l2.7-.9M9.3 9.8l1.7 2.3M6.7 9.8l-1.7 2.3M5.9 7.3l-2.7-.9"/>' +
+    '<circle cx="8" cy="2" r="1.1"/><circle cx="13.7" cy="6.1" r="1.1"/><circle cx="11.6" cy="13" r="1.1"/><circle cx="4.4" cy="13" r="1.1"/><circle cx="2.3" cy="6.1" r="1.1"/></svg>';
+  var TOP_TABS = [
+    { id: 'myspace', cls: 'top-myspace', title: 'Open My Space (rooms, media pins, shared chalkboard)', icon: '<span aria-hidden="true">⌂</span> ', label: 'My Space' },
+    { id: 'quests', cls: 'top-quests', title: 'Open Quests &amp; Tasks (Era / Saga / Quest)', icon: '<span aria-hidden="true">⚑</span> ', label: 'Quests' },
+    { id: 'whether', cls: 'top-whether', title: 'Open the Whether Report (morning briefing)', icon: '', label: 'Whether Report' },
+    { id: 'speakers', cls: 'top-speakers', title: 'Open Speakers In Focus (radio, playlists, tonight’s livestream)', icon: '', label: 'Speakers In Focus' },
+    { id: 'fourthought', cls: 'top-fourthought', title: 'Open global FourThought drafting &amp; review space', icon: HUB_ICON, label: 'FourThought' }
+  ];
+  function settingsTabHtml() {
+    var on = !!state.settingsOpen;
+    return '<button type="button" class="top-tab top-settings' + (on ? ' is-active' : '') + '" data-top="settings" aria-haspopup="dialog" aria-expanded="' + on + '" aria-label="Settings" title="Appearance and wake time">' +
+      '<span aria-hidden="true">⚙</span><span class="top-settings-label"> Settings</span></button>';
+  }
+  function syncSettingsTab() {
+    var t = document.querySelector('[data-top="settings"]'); if (!t) return;
+    t.classList.toggle('is-active', !!state.settingsOpen); t.setAttribute('aria-expanded', String(!!state.settingsOpen));
   }
   // Connected folder-style tabs for the global spaces (plain links/buttons, not role="tab": they switch views).
   function topTab(id, cls, title, inner, aria) {
@@ -10684,7 +11700,12 @@ window.COGNICIST_ROOM_PHOTOS = [
     var r = SPK.ambientRadio || {};
     return '<span class="ambient-eq' + (state.ambientPlaying ? ' is-playing' : '') + '" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
       '<span class="ambient-text"><strong>' + escapeHtml(r.title || '9–5 Regenerative Radio') + '</strong> <span class="ambient-track">' + escapeHtml(state.ambientPlaying ? (r.track || '') : 'Paused · ' + (r.curator || '')) + '</span></span>' +
-      '<button type="button" class="btn btn-sm ' + (state.ambientPlaying ? 'btn-ghost' : 'btn-iris') + '" data-ambient="toggle" aria-pressed="' + state.ambientPlaying + '">' + (state.ambientPlaying ? '❚❚ Pause radio' : '▶ Play radio') + '</button>';
+      '<button type="button" class="btn btn-sm ' + (state.ambientPlaying ? 'btn-ghost' : 'btn-iris') + '" data-ambient="toggle" aria-pressed="' + state.ambientPlaying + '">' + (state.ambientPlaying ? '❚❚ Pause radio' : '▶ Play radio') + '</button>' +
+      (state.track.pieceId ? (function () {
+        var ti = trackInfo();
+        return '<span class="ambient-sep" aria-hidden="true"></span><span class="ambient-text ambient-track-ch"><strong>♪</strong> <span class="ambient-track">' + escapeHtml(ti.title) + '</span></span>' +
+          '<button type="button" class="btn btn-sm ' + (ti.playing ? 'btn-ghost' : 'btn-iris') + '" data-ambient="track" aria-pressed="' + ti.playing + '" aria-label="' + (ti.playing ? 'Pause' : 'Play') + ' track: ' + escapeHtml(ti.title) + '">' + (ti.playing ? '❚❚' : '▶') + '<span class="ambient-btn-label"> Track</span></button>';
+      })() : '');
   }
   function drawerHtml() {
     var p = findPhase(state.activePhase);
@@ -10733,7 +11754,7 @@ window.COGNICIST_ROOM_PHOTOS = [
       if (b && b.getAttribute('data-set') === 'close') closeSettings();
     });
     setDlg.addEventListener('close', function () {
-      state.settingsOpen = false;
+      state.settingsOpen = false; syncSettingsTab();
       var t = document.querySelector('[data-top="settings"]'); if (t) { try { t.focus({ preventScroll: true }); } catch (e2) { t.focus(); } }
     });
 
@@ -10745,6 +11766,8 @@ window.COGNICIST_ROOM_PHOTOS = [
       else if (k === 'fourthought' || k === 'drafts') setPhase('fourthought');
       else if (k === 'quests') setPhase('quests');
       else if (k === 'myspace') setPhase('myspace');
+      else if (k === 'whether' || k === 'briefing') setPhase('whether');
+      else if (k === 'speakers') setPhase('speakers');
       else if (k === 'notes') { state.reviewerDrawerOpen = !state.reviewerDrawerOpen; render(); }
       else if (k === 'settings') openSettings();
     });
@@ -10757,7 +11780,8 @@ window.COGNICIST_ROOM_PHOTOS = [
       if (e.target.closest && e.target.closest('button, .pill-btn, input[type="range"], select')) markDone(state.activePhase);
     });
     document.getElementById('cg-ambient').addEventListener('click', function (e) {
-      if (e.target.closest('[data-ambient]')) toggleAmbient();
+      var ab = e.target.closest('[data-ambient]'); if (!ab) return;
+      if (ab.getAttribute('data-ambient') === 'track') trackToggle(); else toggleAmbient();
     });
     document.getElementById('cg-fab').addEventListener('click', function () { state.reviewerDrawerOpen = !state.reviewerDrawerOpen; render(); });
     var drawer = document.getElementById('cg-drawer');
@@ -10806,11 +11830,63 @@ window.COGNICIST_ROOM_PHOTOS = [
   function toggleAmbient() {
     state.ambientPlaying = !state.ambientPlaying;
     if (state.ambientPlaying) {
-      var ok = audio.startDrone('radio', [216, 324, 432, 540], 0.028);
+      var ok = audio.startDrone('radio', [216, 324, 432, 540], 0.028, 'radio');
       if (!ok) showToast('Audio is unavailable in this browser — showing the radio state visually.');
     } else audio.stop('radio');
     render();
   }
+
+  /* ---------- Channel 2: playlist / speaker track (app-level so it survives re-renders and phase changes) ---------- */
+  var trackPos = {}, trackTimer = null, trackTickFn = null;
+  function pieceTotal(p) { return Math.max(60, (Number(p && p.durationMin) || 10) * 60); }
+  // The track Channel 2 would play: the current one, else the first piece queued in the active time slot (e.g. Morning Commute).
+  function trackPieceId() {
+    if (state.track.pieceId && findPiece(state.track.pieceId)) return state.track.pieceId;
+    var q = arr(state.playlists[state.activeSlotId]).filter(function (id) { return !!findPiece(id); });
+    if (q.length) return q[0];
+    var keys = Object.keys(state.playlists);
+    for (var i = 0; i < keys.length; i++) { var q2 = arr(state.playlists[keys[i]]).filter(function (id) { return !!findPiece(id); }); if (q2.length) return q2[0]; }
+    return headline ? headline.id : null;
+  }
+  function trackSlotLabel(id) {
+    var keys = Object.keys(state.playlists);
+    for (var i = 0; i < keys.length; i++) if (arr(state.playlists[keys[i]]).indexOf(id) !== -1) {
+      var sl = arr(SPK.timeSlots).filter(function (x) { return x.id === keys[i]; })[0]; if (sl) return sl.label;
+    }
+    return 'Speaker piece';
+  }
+  function trackInfo() {
+    var id = trackPieceId(), p = id ? findPiece(id) : null;
+    return { pieceId: id, title: p ? p.title : '', speaker: p ? p.speakerName : '', slot: id ? trackSlotLabel(id) : '', playing: !!state.track.playing && state.track.pieceId === id,
+      pos: id ? (trackPos[id] || 0) : 0, total: p ? pieceTotal(p) : 0, volume: audio.vol.track };
+  }
+  function stopTrackTimer() { if (trackTimer) { clearInterval(trackTimer); trackTimer = null; } }
+  function trackPause(silent) {
+    stopTrackTimer();
+    state.track.playing = false; audio.stop('track');
+    if (!silent) render();
+  }
+  function trackPlay(id) {
+    id = id || trackPieceId(); var p = findPiece(id); if (!p) return false;
+    stopTrackTimer();
+    state.track.pieceId = id; state.track.playing = true;
+    var total = pieceTotal(p);
+    if ((trackPos[id] || 0) >= total) trackPos[id] = 0;
+    var ok = audio.startDrone('track', [196, 293.66, 392, 587.33], 0.03, 'track');
+    if (!ok) showToast('Audio is unavailable in this browser — showing the track state visually.');
+    trackTimer = setInterval(function () {
+      trackPos[id] = Math.min(total, (trackPos[id] || 0) + 6);
+      if (trackTickFn) { try { trackTickFn(id, trackPos[id]); } catch (e) { /* surface gone */ } }
+      if (trackPos[id] >= total) trackPause(false);
+    }, 250);
+    render();
+    return true;
+  }
+  function trackToggle(id) {
+    id = id || trackPieceId();
+    if (state.track.playing && state.track.pieceId === id) trackPause(false); else trackPlay(id);
+  }
+  function trackSeek(id, sec) { var p = findPiece(id); if (!p) return; trackPos[id] = clamp(sec, 0, pieceTotal(p)); }
 
   var RENDERERS = {
     grounding: function (c, a) { return window.CognicistMorning && window.CognicistMorning.renderGrounding(c, a); },
@@ -10973,6 +12049,8 @@ window.COGNICIST_ROOM_PHOTOS = [
     editQuestTask: editQuestTask,
     deleteQuestTask: deleteQuestTask,
     moveQuestTask: moveQuestTask,
+    getQuestOrder: getQuestOrder,
+    moveQuest: moveQuest,
     getQuestMilestones: getQuestMilestones,
     addQuestMilestone: addQuestMilestone,
     deleteQuestMilestone: deleteQuestMilestone,
@@ -11000,6 +12078,13 @@ window.COGNICIST_ROOM_PHOTOS = [
     showToast: showToast,
     render: render,
     toggleAmbient: toggleAmbient,
+    trackInfo: trackInfo,
+    trackPlay: trackPlay,
+    trackPause: trackPause,
+    trackToggle: trackToggle,
+    trackSeek: trackSeek,
+    trackPosOf: function (id) { return trackPos[id] || 0; },
+    onTrackTick: function (fn) { trackTickFn = fn || null; },
     markDone: markDone,
     onLeave: onLeave,
     audio: audio,
