@@ -2038,7 +2038,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .ms-err { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--text); padding-left: 10px; border-left: 3px solid var(--rules); }
 .ms-err[hidden] { display: none; }
 /* stage */
-.ms-stage { position: relative; min-width: 0; }
+.ms-stage { position: relative; min-width: 0; touch-action: pan-y; }
 .ms-photo {
   position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: var(--r-md);
   background: #000; border: 1px solid var(--border); box-shadow: var(--shadow-1); user-select: none; -webkit-user-select: none;
@@ -2049,7 +2049,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
 .ms-photo.is-editing:active { cursor: grabbing; }
 .ms-photo.is-editing .ms-pin { pointer-events: none; opacity: 0.55; }
 .ms-photo:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.ms-img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform-origin: 50% 50%; } /* inline size keeps the photo's own aspect (Wave 5B) */
+.ms-img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; transform-origin: 50% 50%; } /* inline size keeps the photo's own aspect (Wave 5B) */
 .ms-pin {
   position: absolute; width: 44px; height: 44px; margin: 0; padding: 0; transform: translate(-50%, -50%);
   display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; cursor: pointer; z-index: 2;
@@ -4443,7 +4443,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     el.onerror = null;
     try { el.pause(); } catch (e) { /* ignore */ }
     el.onerror = function () { guided.lastError = 'load'; if (guided.idx === idx) { guided.failed[idx] = true; guidedFallback(app, idx, text); } };
-    el.src = 'audio/guided-' + idx + '.mp3';
+    el.src = 'audio/guided-' + idx + '.mp3?v=lyan';
     el.volume = num(m.volume, 0, 1, 0.5);
     el.muted = false;
     var pr;
@@ -4597,7 +4597,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     persist(app); // addDraft re-renders, so the record is saved first
     var dr = app.addDraft({ type: 'reflection', text: gratitudeText(rec) + ' (Recorded by You, crediting ' + person + '.)', creditedPerson: person,
       topic: guessTopic(app, contribution + ' ' + enabled), privacy: 'private', sourceSurface: 'grounding', sourceLabel: 'Moment of gratitude · crediting ' + person });
-    if (dr) { rec.draftId = dr.id; persist(app); }
+    if (dr) { rec.draftId = dr.id; persist(app); app.render(); }
   }
   function deleteGratitude(app, id) {
     var s = app.state, G = g(app);
@@ -5721,7 +5721,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     return '<section class="panel playlist-panel"><h2 class="panel-title">Your day, by time slot</h2>' +
       '<div class="meta-row spk-slot-row"><label class="panel-sub" for="spk-slot-select">Time slot</label><span class="inline-select"><select id="spk-slot-select">' + slotOpts + '</select></span></div>' +
       '<div class="meta-row"><span class="panel-sub">' + esc(sl.window || '') + ' · ' + esc(sl.kind || '') + '</span><span class="mono">' + mins + ' min queued</span></div>' +
-      (rows ? '<ol class="playlist-list">' + rows + '</ol>' : '<p class="panel-sub">Nothing here yet. Add a piece with “+ Add”, or adopt a community playlist below.</p>') +
+      (rows ? '<ol class="playlist-list">' + rows + '</ol>' : '<p class="panel-sub">Nothing here yet. Add a piece with “+ Add”, or add a community playlist below.</p>') +
       '</section>';
   }
   function communityPlaylistsHtml(app) {
@@ -5840,7 +5840,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     msBind(root, { key: 'spfmt', label: 'Format', off: formatsOff(app), onChange: function () { var list = document.getElementById('sp-archive-results'); if (list) list.innerHTML = archiveRowsHtml(app); } });
     root.addEventListener('change', function (e) {
       var el = e.target;
-      if (el && el.id === 'spk-slot-select') { s.activeSlotId = el.value; app.render(); var ss = document.getElementById('spk-slot-select'); if (ss) ss.focus({ preventScroll: true }); }
+      if (el && el.id === 'spk-slot-select') { s.activeSlotId = el.value; if (!s.track.playing) s.track.pieceId = null; app.render(); var ss = document.getElementById('spk-slot-select'); if (ss) ss.focus({ preventScroll: true }); }
     });
     var react = root.querySelector('#rd-react');
     if (react) react.addEventListener('input', function () { reactDraft = react.value; });
@@ -5873,7 +5873,9 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         else app.showToast('Already in ' + (sl ? sl.label : slot) + '.');
         s.activeSlotId = slot; app.render();
       } else if ((a = b.getAttribute('data-sp-remove'))) {
-        s.playlists[s.activeSlotId] = app.arr(s.playlists[s.activeSlotId]).filter(function (x) { return x !== a; }); app.render();
+        s.playlists[s.activeSlotId] = app.arr(s.playlists[s.activeSlotId]).filter(function (x) { return x !== a; });
+        if (s.track.pieceId === a && !s.track.playing) s.track.pieceId = null;
+        app.render();
       } else if ((a = b.getAttribute('data-sp-room'))) { app.jumpToRoom(a); }
       else if (b.getAttribute('data-sp-radio')) { app.toggleAmbient(); }
       else if (b.getAttribute('data-mx-track')) { app.trackToggle(); }
@@ -5910,7 +5912,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         if (s.selectedPassageId !== a) reactDraft = '';
         s.selectedPassageId = s.selectedPassageId === a ? null : a;
         var ps = app.arr(active.passages).filter(function (x) { return x.id === a; })[0];
-        if (ps && !s.track.playing) app.trackSeek(active.id, tsToSec(ps.timestamp));
+        if (ps && !(s.track.playing && s.track.pieceId === active.id)) app.trackSeek(active.id, tsToSec(ps.timestamp));
         if (!(s.selectedPassageId && engagePassage(app, active, a))) app.render();
       } else if (active && (a = b.getAttribute('data-rd-stake'))) {
         var p2 = app.arr(active.passages).filter(function (x) { return x.id === a; })[0]; if (!p2) return;
@@ -5978,7 +5980,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     }
     var vol = Math.round(t.volume * 100);
     return '<section class="panel crt-section" aria-labelledby="crt-heading"><div class="meta-row"><h2 class="panel-title" id="crt-heading">Tonight’s Livestream · 5–8 PM PST</h2>' +
-      '<span class="panel-sub" id="crt-status" aria-live="polite">' + (t.on ? 'Live · channel ' + (t.channel + 1) + ' of ' + n : 'TV off · tonight’s lineup on screen') + '</span></div>' +
+      '<span class="panel-sub" id="crt-status" aria-live="polite">' + (t.on ? (t.paused ? 'Paused · ' : 'Live · ') + 'channel ' + (t.channel + 1) + ' of ' + n : 'TV off · tonight’s lineup on screen') + '</span></div>' +
       '<div class="crt-tv' + (t.on ? ' is-on' : '') + (t.paused ? ' is-paused' : '') + (t.muted ? ' is-muted' : '') + '" id="crt-tv">' +
         '<div class="crt-cabinet"><div class="crt-bezel"><div class="crt-screen" id="crt-screen">' +
           '<div class="crt-lineup" id="crt-lineup"' + (showLineup ? '' : ' hidden') + '><div class="crt-lineup-head"><span>Tonight on Mossline</span><span>5–8 PM PST</span></div>' + crtLineupHtml(app) + '</div>' +
@@ -6006,7 +6008,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     if ((el = document.getElementById('crt-status'))) el.textContent = t.on ? (t.paused ? 'Paused · ' : 'Live · ') + 'channel ' + (t.channel + 1) + ' of ' + n : 'TV off · tonight’s lineup on screen';
     if ((el = document.getElementById('crt-knob-power'))) { el.setAttribute('aria-checked', String(t.on)); el.style.setProperty('--rot', (t.on ? 45 : -45) + 'deg'); }
     if ((el = document.getElementById('crt-knob-channel'))) { el.setAttribute('aria-valuenow', t.channel); el.setAttribute('aria-valuetext', 'Channel ' + (t.channel + 1) + ': ' + (ch.artist || '')); el.style.setProperty('--rot', knobRot(t.channel, 0, Math.max(0, n - 1)) + 'deg'); }
-    if ((el = document.getElementById('crt-knob-volume'))) { el.setAttribute('aria-valuenow', vol); el.setAttribute('aria-valuetext', vol <= 0 ? 'Muted' : vol + '%'); el.style.setProperty('--rot', knobRot(vol, 0, 100) + 'deg'); }
+    if ((el = document.getElementById('crt-knob-volume'))) { el.setAttribute('aria-valuenow', vol); el.setAttribute('aria-valuetext', (t.muted || vol <= 0) ? 'Muted' : vol + '%'); el.style.setProperty('--rot', knobRot(vol, 0, 100) + 'deg'); }
     if ((el = document.getElementById('crt-btn-power'))) el.setAttribute('aria-pressed', String(t.on));
     if ((el = document.getElementById('crt-btn-play'))) { el.disabled = !t.on; el.setAttribute('aria-pressed', String(t.on && !t.paused)); el.textContent = t.paused ? '▶ Play' : '❚❚ Pause'; }
     if ((el = document.getElementById('crt-btn-mute'))) { el.setAttribute('aria-pressed', String(!!t.muted)); el.textContent = t.muted ? 'Unmute' : 'Mute'; }
@@ -6021,7 +6023,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var t = tvState(app), n = Math.max(1, lineupList(app).length);
     if (a === 'power') { t.on = !t.on; t.paused = false; t.showLineup = false; if (t.on) tv.t = 0; }
     else if (a === 'play' && t.on) t.paused = !t.paused;
-    else if (a === 'mute') t.muted = !t.muted;
+    else if (a === 'mute') { t.muted = !t.muted; if (!t.muted && t.volume <= 0) t.volume = 0.6; }
     else if (a === 'lineup' && t.on) t.showLineup = !t.showLineup;
     else if (a === 'channel') { t.channel = (t.channel + 1) % n; tv.t = 0; }
     syncTv(app);
@@ -6029,11 +6031,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function setKnob(app, kind, v) {
     var t = tvState(app), n = Math.max(1, lineupList(app).length);
     if (kind === 'channel') { var c = ((Math.round(v) % n) + n) % n; if (c !== t.channel) { t.channel = c; tv.t = 0; } }
-    else t.volume = Math.max(0, Math.min(1, Math.round(v) / 100));
+    else { t.volume = Math.max(0, Math.min(1, Math.round(v) / 100)); if (t.volume > 0) t.muted = false; }
     syncTv(app);
   }
   function bindTv(app, root) {
     var t = tvState(app);
+    tv.drag = null;
     root.querySelectorAll('[data-knob]').forEach(function (k) {
       var kind = k.getAttribute('data-knob');
       k.addEventListener('keydown', function (e) {
@@ -6052,23 +6055,25 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       });
       // drag up/down (or around) to turn; a tap without movement steps the channel or nudges the volume by 10
       k.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
         e.preventDefault(); try { k.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
         try { k.focus({ preventScroll: true }); } catch (err) { k.focus(); }
         var r = k.getBoundingClientRect();
-        tv.drag = { id: e.pointerId, y: e.clientY, x: e.clientX, moved: false, start: kind === 'channel' ? t.channel : Math.round(t.volume * 100), right: e.clientX >= r.left + r.width / 2 };
+        tv.drag = { id: e.pointerId, kind: kind, y: e.clientY, x: e.clientX, moved: false, start: kind === 'channel' ? t.channel : Math.round(t.volume * 100), right: e.clientX >= r.left + r.width / 2 };
       });
       k.addEventListener('pointermove', function (e) {
-        var d = tv.drag; if (!d || d.id !== e.pointerId) return;
+        var d = tv.drag; if (!d || d.id !== e.pointerId || d.kind !== kind) return;
+        if (e.pointerType === 'mouse' && !(e.buttons & 1)) { tv.drag = null; return; }
         var delta = (d.y - e.clientY) + (e.clientX - d.x) * 0.5;
         if (Math.abs(delta) > 4) d.moved = true;
         if (d.moved) setKnob(app, kind, kind === 'channel' ? d.start + Math.round(delta / 28) : Math.max(0, Math.min(100, d.start + delta * 0.8)));
       });
       function end(e) {
-        var d = tv.drag; if (!d || d.id !== e.pointerId) return;
+        var d = tv.drag; if (!d || d.id !== e.pointerId || d.kind !== kind) return;
         tv.drag = null;
         if (!d.moved && e.type === 'pointerup') setKnob(app, kind, kind === 'channel' ? t.channel + 1 : Math.max(0, Math.min(100, Math.round(t.volume * 100) + (d.right ? 10 : -10))));
       }
-      k.addEventListener('pointerup', end); k.addEventListener('pointercancel', end);
+      k.addEventListener('pointerup', end); k.addEventListener('pointercancel', end); k.addEventListener('lostpointercapture', end);
     });
     syncTv(app); // re-acquire the canvas after any re-render; resumes the broadcast if the set was left on
   }
@@ -6549,7 +6554,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     var shown = s.drafts.filter(function (d) { return !off[draftSrc(d)]; });
     if (!shown.length) return '<p class="panel-sub draft-empty-filter">No drafts from the selected sources.</p>' + JUMP_LINKS;
     var rows = shown.map(function (d) {
-      return '<li class="draft-card' + (s.composer.activeDraftId === d.id ? ' is-active' : '') + '"><div class="meta-row">' + app.ui.typeBadge(d.type) + '<span class="mono">' + esc(d.createdAt) + '</span></div>' +
+      var privBadge = (!d.privacy || d.privacy === 'private' || d.privacyExplicit === false) ? ' ' + app.ui.privacyBadge('private') : '';
+      return '<li class="draft-card' + (s.composer.activeDraftId === d.id ? ' is-active' : '') + '"><div class="meta-row">' + app.ui.typeBadge(d.type) + privBadge + '<span class="mono">' + esc(d.createdAt) + '</span></div>' +
         '<div class="panel-sub">' + esc(d.sourceLabel) + '</div><p>' + esc(excerpt(d.text, 160)) + '</p>' +
         (d.creditedPerson ? '<div class="panel-sub">credits ' + esc(d.creditedPerson) + '</div>' : '') +
         '<div class="meta-row"><button type="button" class="btn btn-sm btn-iris" data-ft-load="' + esc(d.id) + '">Load into composer</button>' +
@@ -8261,6 +8267,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
   function dateOk(q) {
     var fs = parseIso(ui.dateFrom), fe = parseIso(ui.dateTo);
     if (isNaN(fs) && isNaN(fe)) return true;
+    if (!isNaN(fs) && !isNaN(fe) && fs > fe) return false;
     var s = parseIso(q.start), e = parseIso(q.end);
     if (isNaN(s) || isNaN(e)) return false;
     return (isNaN(fs) || e >= fs) && (isNaN(fe) || s <= fe);
@@ -8363,6 +8370,11 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     ui.hidden = ui.hidden.filter(function (id) { return !!idx.byId[id]; });
     var h = {}; ui.hidden.forEach(function (id) { h[id] = true; }); return h;
   }
+  function isHiddenSubtree(q, idx, hid) {
+    for (var x = q, guard = 0; x && guard < 20; x = idx.byId[x.parentId], guard++) if (hid[x.id]) return true;
+    return false;
+  }
+  function escSel(s) { return (window.CSS && CSS.escape) ? CSS.escape(String(s)) : String(s).replace(/["\\]/g, '\\$&'); }
   function cardTools(app, q, sibs) {
     var i = sibs.indexOf(q.id), qa = app.esc(q.id), nm = app.esc(q.title);
     var mv = function (dir, glyph, off) {
@@ -8388,8 +8400,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         : app.esc(q.title)) + '</h3>';
     var body = context
       ? '<p class="q-context-note panel-sub">Shown for context — it holds a match below.</p>'
-      : (q.desc ? '<p class="q-desc">' + app.esc(q.desc) + '</p>' : '') +
-        (crossScope ? '<p class="q-serves panel-sub">Serves the ' + scopeLabel(parent).toLowerCase() + ' ' + (parent.scale === 'era' ? 'era' : 'saga') + ' “' + app.esc(parent.title) + '”.</p>' : '') +
+      : (q.desc ? '<p class="q-desc"' + tapAttr + '>' + app.esc(q.desc) + '</p>' : '') +
+        (crossScope ? '<p class="q-serves panel-sub"' + tapAttr + '>Serves the ' + scopeLabel(parent).toLowerCase() + ' ' + (parent.scale === 'era' ? 'era' : 'saga') + ' “' + app.esc(parent.title) + '”.</p>' : '') +
         progressHtml(q, idx) + tasksHtml(app, q, 'qh') +
         '<div class="q-actions">' + stakeBtn(app, q) + '</div>';
     return '<article class="' + cls + '" data-quest-id="' + app.esc(q.id) + '" data-parent-key="' + app.esc(parentKey(q, idx)) + '" data-scope="' + scopeKey(q) + '" data-scale="' + q.scale + '" data-scale-key="' + scaleKey(q) + '" aria-label="' + app.esc(scaleLabel(q) + ': ' + q.title) + '">' +
@@ -8502,13 +8514,13 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       var q = idx.byId[p.q], t = q && q.tasks.filter(function (x) { return x.id === p.t; })[0], due = t && taskDue(t);
       if (!due) { ui.msPop = null; return ''; }
       title = t.text; type = 'Task due date'; iso = due.iso; owner = q; done = t.done;
-      anchor = '.gantt-ms[data-ms-task="' + p.t + '"]';
+      anchor = popAnchorSel(p);
       acts = '<button type="button" class="btn btn-sm btn-primary" data-q-pop-open="1">Open in To Do</button>';
     } else {
       var m = milestones.filter(function (x) { return x.id === p.id; })[0];
       if (!m) { ui.msPop = null; return ''; }
       title = m.title; type = 'Milestone'; iso = m.date; owner = m.questId ? idx.byId[m.questId] : null;
-      anchor = '.gantt-ms[data-q-ms-pick="' + p.id + '"]';
+      anchor = popAnchorSel(p);
       acts = (owner ? '<button type="button" class="btn btn-sm btn-ghost" data-q-pop-open="1">Open in To Do</button>' : '') +
         '<button type="button" class="btn btn-sm btn-ghost q-pop-del" data-q-ms-del="' + app.esc(m.id) + '">✕ Delete</button>';
     }
@@ -8538,7 +8550,12 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     pop.style.setProperty('--arrow-x', Math.round(Math.max(14, Math.min(pw - 14, cx - left))) + 'px');
   }
   function ganttHtml(app, all, idx, v, milestones) {
-    var rows = ordered(all, idx, v.vis), w = windowFor(all, v, milestones), span = w.b - w.a, trackPx = w.trackPx;
+    var hid = hiddenSet(idx);
+    var rows = ordered(all, idx, v.vis).filter(function (r) { return !isHiddenSubtree(r.q, idx, hid); }), w = windowFor(all, v, milestones), span = w.b - w.a, trackPx = w.trackPx;
+    if (ui.msPop) {
+      var pq = ui.msPop.type === 'task' ? idx.byId[ui.msPop.q] : (function () { var pm = milestones.filter(function (m) { return m.id === ui.msPop.id; })[0]; return pm && pm.questId ? idx.byId[pm.questId] : null; })();
+      if (pq && (!v.vis[pq.id] || isHiddenSubtree(pq, idx, hid))) ui.msPop = null;
+    }
     ui.win = { a: w.a, b: w.b, trackPx: trackPx, zoom: ui.zoom };
     var today = todayMs(), todayFrac = (today - w.a) / span;
     var linked = {}, loose = [];
@@ -8581,7 +8598,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       '<span class="gantt-zoom-label mono" id="q-zoom-label" aria-live="polite">' + ZOOM_LABEL[ui.zoom] + '</span>' +
       '<button type="button" class="gantt-zoom-btn" data-q-zoom="in" aria-label="Zoom in' + (zi < ZOOMS.length - 1 ? ' to ' + ZOOM_LABEL[ZOOMS[zi + 1]] : '') + '"' + (zi === ZOOMS.length - 1 ? ' disabled' : '') + '>+</button></div>';
     var legend = '<div class="gantt-legend" aria-label="Legend">' +
-      [['era', 'Era'], ['saga', 'Saga'], ['main', 'Quest']].map(function (l) { return '<span class="gantt-key tone-' + l[0] + '"><i aria-hidden="true"></i>' + l[1] + '</span>'; }).join('') +
+      [['era', 'Era'], ['saga', 'Saga'], ['main', 'Main / Side Quest']].map(function (l) { return '<span class="gantt-key tone-' + l[0] + '"><i aria-hidden="true"></i>' + l[1] + '</span>'; }).join('') +
       '<span class="gantt-key gantt-key-ms"><b aria-hidden="true">◆</b>Milestone</span>' +
       '<span class="gantt-key gantt-key-today"><i aria-hidden="true"></i>Today</span>' +
       '<span class="gantt-key-note panel-sub">Pinch or Ctrl + scroll to zoom</span></div>';
@@ -8607,6 +8624,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       detail = '<p class="gantt-hint panel-sub" id="q-detail">Click any bar, name or ◆ to open its tasks and stake a FourThought about it.</p>';
     }
     return '<div class="q-gantt" id="q-gantt" data-zoom="' + ui.zoom + '">' +
+      hiddenBarHtml(app, idx) +
       '<div class="gantt-toolbar">' + zoom +
         '<button type="button" class="btn btn-sm btn-ghost q-ms-toggle" data-q-ms="toggle" aria-expanded="' + ui.msOpen + '" aria-controls="q-ms-form">' + (ui.msOpen ? '× Close' : '+ Add Milestone') + '</button>' +
         legend + '</div>' +
@@ -8902,7 +8920,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       if (ui.msPop) { closePop(appRef, true); e.preventDefault(); }
     });
   }
-  function popAnchorSel(p) { return p.type === 'task' ? '.gantt-ms[data-ms-task="' + p.t + '"]' : '.gantt-ms[data-q-ms-pick="' + p.id + '"]'; }
+  function popAnchorSel(p) { return p.type === 'task' ? '.gantt-ms[data-ms-task="' + escSel(p.t) + '"]' : '.gantt-ms[data-q-ms-pick="' + escSel(p.id) + '"]'; }
   function closePop(app, refocus) { var p = ui.msPop; ui.msPop = null; app.render(); if (p && refocus) focusSel(popAnchorSel(p)); }
   function focusPop() { focusSel('#q-ms-pop [data-q-pop-open]') || focusSel('#q-ms-pop .gantt-pop-x'); }
   function toggleAdd(app, id) {
@@ -8919,7 +8937,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     ui.hidden = ui.hidden.filter(function (id) { return !up[id]; });
     ui.view = 'hierarchy'; ui.msPop = null; ui.editing = null; ui.selectedId = qid; ui.selectedMs = null;
     app.render();
-    var el = (tid && document.querySelector('#q-hierarchy li[data-task-row="' + tid + '"]')) || document.querySelector('#q-hierarchy [data-quest-id="' + qid + '"]');
+    var el = (tid && document.querySelector('#q-hierarchy li[data-task-row="' + escSel(tid) + '"]')) || document.querySelector('#q-hierarchy [data-quest-id="' + escSel(qid) + '"]');
     if (el) {
       try { el.scrollIntoView({ block: 'center' }); } catch (e) { /* old browsers */ }
       el.classList.add('is-flash'); setTimeout(function () { el.classList.remove('is-flash'); }, 1600);
@@ -8946,9 +8964,9 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
       var inDd = e.target.closest('.q-dd');
       if (ui.dd && !inDd) { ui.dd = null; if (!b || !root.contains(b)) { app.render(); return; } }
       if (!b) {
-        // Tap an Era / Saga header (not its buttons or inputs) → inline Add task after its tasks.
+        // Tap an Era / Saga header or description (not its tool strip, buttons or inputs) → inline Add task after its tasks.
         var tap = e.target.closest && e.target.closest('[data-q-tap]');
-        if (tap && root.contains(tap) && !e.target.closest('input, select, textarea, a, label, [draggable="true"]')) toggleAdd(app, tap.getAttribute('data-q-tap'));
+        if (tap && root.contains(tap) && !e.target.closest('.q-card-tools, input, select, textarea, a, label, [draggable="true"]')) toggleAdd(app, tap.getAttribute('data-q-tap'));
         return;
       }
       if (!root.contains(b)) return;
@@ -8962,6 +8980,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         var hq = app.findQuest(a);
         if (ui.hidden.indexOf(a) === -1) ui.hidden.push(a);
         if (ui.selectedId === a) ui.selectedId = null;
+        if (ui.editing && ui.editing.q === a) ui.editing = null;
+        ui.msPop = null;
         app.render();
         focusSel('[data-q-unhide="' + a + '"]');
         if (hq) app.showToast('Hid “' + hq.title + '” for now — it’s in the Hidden bar.');
@@ -9130,6 +9150,7 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
     }
     function cardAfter(c, e) { var r = c.getBoundingClientRect(); return e.clientY > r.top + Math.min(r.height / 2, 60); }
     root.addEventListener('dragstart', function (e) {
+      cdrag.id = cdrag.parent = null; drag.questId = drag.taskId = null;
       var grip = !rowOf(e) && e.target.closest && e.target.closest('[data-q-card-grip]');
       if (grip && root.contains(grip)) {
         var card = grip.closest('.quest-card');
@@ -9166,7 +9187,8 @@ body.cx-zen .room-folder > .folder-tabs { opacity: 0.08; transition: opacity 600
         var target = c.getAttribute('data-quest-id');
         var full = (index(app.getQuests(), app).kids[key] || []).map(function (q) { return q.id; });
         var rest = full.filter(function (id) { return id !== moved; });
-        var to = target === moved ? -1 : rest.indexOf(target) + (cardAfter(c, e) ? 1 : 0);
+        var ti = rest.indexOf(target);
+        var to = target === moved || ti < 0 ? -1 : ti + (cardAfter(c, e) ? 1 : 0);
         if (to >= 0 && app.moveQuest(moved, to, full)) { app.render(); focusSel('[data-q-hide="' + moved + '"]'); } else clearDrop();
         return;
       }
@@ -9741,7 +9763,8 @@ window.COGNICIST_ROOM_PHOTOS = [
   /* ---------- Wave 5B: room photo transform (only the <img> moves; pins stay in frame space) ---------- */
   function normT(t) {
     t = t || {};
-    return { scale: Math.round(clampN(t.scale === undefined ? 1 : t.scale, T_LIM.scale[0], T_LIM.scale[1]) * 100) / 100,
+    var sc = t.scale == null || t.scale === '' || !isFinite(Number(t.scale)) ? 1 : Number(t.scale);
+    return { scale: Math.round(clampN(sc, T_LIM.scale[0], T_LIM.scale[1]) * 100) / 100,
       panX: r1(clampN(t.panX || 0, T_LIM.pan[0], T_LIM.pan[1])), panY: r1(clampN(t.panY || 0, T_LIM.pan[0], T_LIM.pan[1])), flipX: t.flipX === true };
   }
   function roomT(room) { return normT(room && room.transform); }
@@ -9772,7 +9795,8 @@ window.COGNICIST_ROOM_PHOTOS = [
     if (!p || typeof p !== 'object' || !/^(reading|garden|photo|blank|pool)$/.test(p.kind)) return undefined;
     var src = p.kind === 'photo' ? safePhoto(p.src) : undefined;
     if (p.kind === 'photo' && !src) return undefined;
-    return { kind: p.kind, src: src, ar: p.kind === 'photo' && validAr(p.ar) ? Number(p.ar) : undefined, poolId: p.kind === 'pool' && typeof p.poolId === 'string' ? p.poolId : undefined, tint: /^#[0-9a-f]{6}$/i.test(p.tint || '') ? p.tint : undefined,
+    if (p.kind === 'pool' && !(typeof p.poolId === 'string' && p.poolId && poolPhoto(p.poolId))) return undefined;
+    return { kind: p.kind, src: src, ar: p.kind === 'photo' && validAr(p.ar) ? Number(p.ar) : undefined, poolId: p.kind === 'pool' ? p.poolId : undefined, tint: /^#[0-9a-f]{6}$/i.test(p.tint || '') ? p.tint : undefined,
       name: String(p.name || 'Previous photo').slice(0, 40), transform: normT(p.transform) };
   }
   var ART_CACHE = {};
@@ -10298,11 +10322,15 @@ window.COGNICIST_ROOM_PHOTOS = [
     });
   }
   function setT(room, patch, commit, skipId) {
-    var before = room.transform, t = roomT(room);
+    if (!room._tOrig) room._tOrig = { has: room.transform !== undefined, val: room.transform };
+    var t = roomT(room);
     for (var k in patch) t[k] = patch[k];
     room.transform = normT(t);
     applyView(room, skipId);
-    if (commit && !saveOrWarn(function () { room.transform = before; })) { applyView(room); return false; }
+    if (commit) {
+      var orig = room._tOrig; delete room._tOrig;
+      if (!saveOrWarn(function () { if (orig && orig.has) room.transform = orig.val; else delete room.transform; })) { applyView(room); return false; }
+    }
     return true;
   }
   // Swap in a new photo (upload or pool) and keep the old one in the room's single reserve slot.
@@ -10331,11 +10359,11 @@ window.COGNICIST_ROOM_PHOTOS = [
     paint('ms-prev-photo');
   }
   function replacePhotoFromFile(file) {
-    var room = curRoom(); if (!room || !isOwner()) return Promise.resolve(null);
+    var room = curRoom(); if (!room || !isOwner() || ui.photoBusy) return Promise.resolve(null);
     ui.photoBusy = true; ui.photoErr = ''; paint();
     return downscale(file).then(function (r) {
       ui.photoBusy = false;
-      if (M.rooms.indexOf(room) < 0) { paint(); return null; } // the room was deleted while the photo was being prepared
+      if (!M || !isOwner() || M.rooms.indexOf(room) < 0) { paint(); return null; } // switched to visitor, reset, or deleted while resizing
       return changePhoto(room, { art: 'photo', src: r.src, ar: r.w / r.h }) ? r : null;
     }, function (e) { ui.photoBusy = false; ui.photoErr = e.message || 'That photo could not be read.'; paint(); return null; });
   }
@@ -10353,11 +10381,39 @@ window.COGNICIST_ROOM_PHOTOS = [
     if (!M.hideListWarningSeen) { ui.confirmHide = true; paint('ms-hide-yes'); return; } // first time ever, in any room
     setHidden(room, true);
   }
-  function cancelHide() { ui.confirmHide = false; M.hideListWarningSeen = true; save(); paint('ms-hide-toggle'); } // seen once = never again
+  function cancelHide() { ui.confirmHide = false; paint('ms-hide-toggle'); } // cancelling never burns the first-time warning
 
-  /* ---------- Wave 5B: swipe between rooms + drag-to-pan (pointer events; no capture for swipes so taps still reach pins) ---------- */
+  /* ---------- Wave 5B: swipe between rooms + drag-to-pan (pointer + touch fallback for iOS/iPadOS Safari) ---------- */
+  var touchSwipe = null, lastPtrSwipeAt = 0, lastTouchSwipeAt = 0;
+  function commitSwipe(dx, dy, fromTouch) {
+    var now = Date.now();
+    // Deduplicate paired touch+pointer events in BOTH orders (iOS Safari fires touchend before pointerup!) without blocking rapid desktop pointer swipes.
+    if (fromTouch && now - lastPtrSwipeAt < 220) return;
+    if (!fromTouch && now - lastTouchSwipeAt < 220) return;
+    if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+      swipeAt = now;
+      if (fromTouch) lastTouchSwipeAt = now; else lastPtrSwipeAt = now;
+      ui.enter = dx < 0 ? 1 : -1;
+      go(ui.idx + (dx < 0 ? 1 : -1));
+    }
+  }
+  function onStageTouchStart(e) {
+    if (draw || (ui.editing && isOwner()) || !e.touches || e.touches.length !== 1) { touchSwipe = null; if (gesture && gesture.mode === 'swipe') gesture = null; return; }
+    var t = e.target;
+    if (t && t.closest && t.closest('#ms-canvas')) { touchSwipe = null; return; }
+    touchSwipe = { x0: e.touches[0].clientX, y0: e.touches[0].clientY };
+  }
+  function onStageTouchEnd(e) {
+    var g = touchSwipe; touchSwipe = null;
+    if (!g || draw || (ui.editing && isOwner()) || !A || A.state.activePhase !== 'myspace') return;
+    var ct = e.changedTouches && e.changedTouches[0]; if (!ct) return;
+    commitSwipe(ct.clientX - g.x0, ct.clientY - g.y0, true);
+  }
+  function onStageTouchCancel() { touchSwipe = null; if (gesture && gesture.mode === 'swipe') gesture = null; }
   function onStageDown(e) {
-    if (gesture || draw) return;
+    if (draw) return;
+    if (gesture && gesture.mode === 'swipe') gesture = null;
+    if (gesture) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     var t = e.target;
     if (t.closest && t.closest('#ms-canvas')) return; // chalk strokes always draw, never swipe
@@ -10383,16 +10439,20 @@ window.COGNICIST_ROOM_PHOTOS = [
   function endGesture(e) {
     var g = gesture; if (!g || e.pointerId !== g.id) return;
     gesture = null;
-    if (g.mode === 'pan') { var room = curRoom(); if (room && g.moved) setT(room, {}, true); swipeAt = g.moved ? Date.now() : swipeAt; return; }
-    if (e.type === 'pointercancel' || !A || A.state.activePhase !== 'myspace') return;
-    var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
-    if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
-      swipeAt = Date.now(); ui.enter = dx < 0 ? 1 : -1;
-      go(ui.idx + (dx < 0 ? 1 : -1));
+    if (g.mode === 'pan') {
+      var room = curRoom();
+      if (room && g.moved) {
+        if (e.type === 'pointercancel') { var orig = room._tOrig; delete room._tOrig; if (orig && orig.has) room.transform = orig.val; else delete room.transform; applyView(room); }
+        else setT(room, {}, true);
+      }
+      swipeAt = g.moved ? Date.now() : swipeAt; return;
     }
+    if (e.type === 'pointercancel' || !A || A.state.activePhase !== 'myspace') return;
+    commitSwipe(e.clientX - g.x0, e.clientY - g.y0, false);
   }
   window.addEventListener('pointerup', endGesture);
   window.addEventListener('pointercancel', endGesture);
+  window.addEventListener('blur', function () { touchSwipe = null; if (gesture && gesture.mode === 'swipe') gesture = null; });
 
   /* ---------- chalkboard drawing ---------- */
   function canvasEl() { return document.getElementById('ms-canvas'); }
@@ -10611,7 +10671,12 @@ window.COGNICIST_ROOM_PHOTOS = [
       else if (SLIDERS[t.id] && curRoom()) setT(curRoom(), {}, true);
     });
     var stage = root.querySelector('#ms-stage');
-    if (stage) stage.addEventListener('pointerdown', onStageDown);
+    if (stage) {
+      stage.addEventListener('pointerdown', onStageDown);
+      stage.addEventListener('touchstart', onStageTouchStart, { passive: true });
+      stage.addEventListener('touchend', onStageTouchEnd, { passive: true });
+      stage.addEventListener('touchcancel', onStageTouchCancel, { passive: true });
+    }
     root.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = e.target.getAttribute('data-ms-form');
@@ -10634,7 +10699,7 @@ window.COGNICIST_ROOM_PHOTOS = [
     });
     var img = root.querySelector('#ms-img'), r0 = curRoom();
     if (img && r0 && r0.art === 'photo' && !validAr(r0.ar)) {
-      var fit = function () { if (img.naturalWidth && img.naturalHeight) img.style.cssText = fitCss(img.naturalWidth / img.naturalHeight) + 'transform:' + tCss(roomT(r0)); };
+      var fit = function () { var ar = img.naturalHeight ? validAr(img.naturalWidth / img.naturalHeight) : 0; if (ar) { r0.ar = ar; img.style.cssText = fitCss(ar) + 'transform:' + tCss(roomT(r0)); } };
       if (img.complete) fit(); else img.addEventListener('load', fit);
     }
     var cv = root.querySelector('#ms-canvas');
@@ -10938,7 +11003,7 @@ window.COGNICIST_ROOM_PHOTOS = [
       try { g.gain.cancelScheduledValues(t); if (v <= 0) g.gain.setValueAtTime(0, t); else { g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + 0.06); } }
       catch (e) { g.gain.value = v; }
     },
-    setVolume: function (name, v) { this.vol[name] = clamp(v, 0, 1); this.applyChannel(name); return this.vol[name]; },
+    setVolume: function (name, v) { v = Number(v); if (!isFinite(v)) return this.vol[name]; this.vol[name] = clamp(v, 0, 1); this.applyChannel(name); return this.vol[name]; },
     setMuted: function (name, m) { this.muted[name] = !!m; this.applyChannel(name); },
     gainOf: function (name) { var g = this.channels[name]; return g ? g.gain.value : null; },
     ensure: function () {
@@ -11228,6 +11293,7 @@ window.COGNICIST_ROOM_PHOTOS = [
     var q = findQuest(questId); if (!q) return false;
     var ids = q.tasks.map(function (t) { return t.id; }), from = ids.indexOf(taskId);
     if (from === -1) return false;
+    if (typeof toIndex !== 'number' || !isFinite(toIndex) || toIndex < 0) return false;
     toIndex = Math.max(0, Math.min(ids.length - 1, toIndex | 0));
     if (toIndex === from) return false;
     ids.splice(from, 1); ids.splice(toIndex, 0, taskId);
@@ -11259,6 +11325,7 @@ window.COGNICIST_ROOM_PHOTOS = [
     var ids = arr(siblingIds).length ? arr(siblingIds).slice() : arr(questStore.questOrder[key]).slice();
     if (ids.indexOf(id) === -1) ids.push(id);
     var from = ids.indexOf(id);
+    if (typeof toIndex !== 'number' || !isFinite(toIndex) || toIndex < 0) return false;
     toIndex = Math.max(0, Math.min(ids.length - 1, toIndex | 0));
     if (toIndex === from) return false;
     ids.splice(from, 1); ids.splice(toIndex, 0, id);
@@ -11374,7 +11441,8 @@ window.COGNICIST_ROOM_PHOTOS = [
   }
   function closeSettings() {
     var dlg = document.getElementById('cg-settings'); if (!dlg) return;
-    try { if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else { dlg.removeAttribute('open'); state.settingsOpen = false; } } catch (e) { dlg.removeAttribute('open'); state.settingsOpen = false; }
+    state.settingsOpen = false;
+    try { if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else dlg.removeAttribute('open'); } catch (e) { dlg.removeAttribute('open'); }
     syncSettingsTab();
   }
   function settingsDialogHtml() {
@@ -11877,7 +11945,10 @@ window.COGNICIST_ROOM_PHOTOS = [
     trackTimer = setInterval(function () {
       trackPos[id] = Math.min(total, (trackPos[id] || 0) + 6);
       if (trackTickFn) { try { trackTickFn(id, trackPos[id]); } catch (e) { /* surface gone */ } }
-      if (trackPos[id] >= total) trackPause(false);
+      if (trackPos[id] >= total) {
+        if (state.activePhase === 'speakers') trackPause(false);
+        else { trackPause(true); var bar = document.getElementById('cg-ambient'); if (bar) bar.innerHTML = ambientHtml(); }
+      }
     }, 250);
     render();
     return true;
